@@ -1,121 +1,121 @@
-# Security task, fix task and report formats
+# Formatos de tarefa de segurança, tarefa de correção e relatório
 
-Keep every heading, label, level and state exactly as written here, in English, whatever language the content is in. The other skills read them.
+Mantenha todo cabeçalho, rótulo, nível e estado exatamente como escrito aqui, em português do Brasil. As outras skills os leem.
 
-## A `security` task
+## Uma tarefa `security`
 
 ```markdown
-# T53: Security: only the owner can switch a device
+# T53: Segurança: só o dono pode ligar ou desligar um dispositivo
 
-Milestone: M6 · Type: security · Depends on: T15
+Marco: M6 · Tipo: security · Depende de: T15
 
-## What to review
-The area, and what to try to break, as a list. Say what applies to this app and what does not.
+## O que revisar
+A área, e o que tentar quebrar, como lista. Diga o que se aplica a este app e o que não se aplica.
 
-## Blocks to check
-- [ ] (<Block name>) <its check, copied from the part file>
+## Blocos a verificar
+- [ ] (<Nome do bloco>) <a verificação dele, copiada do arquivo de parte>
 - ...
 
-## How to rate a finding
-Rate each finding against this app as it is really used: <who uses it and where it runs, from the plan>.
-What would hurt most: <the user's answer>. Who might try: <the user's answer>.
+## Como avaliar um achado
+Avalie cada achado contra este app como ele é realmente usado: <quem usa e onde ele roda, do plano>.
+O que mais doeria: <a resposta do usuário>. Quem poderia tentar: <a resposta do usuário>.
 
-- **high:** someone who should not be able to can do that damage, or reach private data, money or another person's account, and needs nothing special to do it.
-- **medium:** real damage, but only under a special condition: a setting left wrong, a login the attacker must already have, exact timing, or a second mistake.
-- **low:** hardening. No way was found to do harm with it in this app.
+- **alta:** alguém que não deveria conseguir consegue causar esse dano, ou alcançar dados privados, dinheiro ou a conta de outra pessoa, e não precisa de nada especial para isso.
+- **média:** dano real, mas apenas sob uma condição especial: uma configuração deixada errada, um login que o atacante já precisa ter, sincronização exata, ou um segundo erro.
+- **baixa:** endurecimento. Nenhum caminho de causar dano foi encontrado neste app.
 
-Every finding says what an attacker gains. A good practice that was skipped, with nothing to gain, is low at most. If you cannot say what could go wrong, it is not a finding: put it under "Noted" in one line, or leave it out.
+Todo achado diz o que um atacante ganha. Uma boa prática pulada, sem nada a ganhar, é baixa no máximo. Se você não consegue dizer o que poderia dar errado, não é um achado: coloque em "Observações" em uma linha, ou deixe de fora.
 
-## What to do with a finding
-- **high or medium:** write a test that fails for the right reason, and mark it as an expected failure so the check command still passes. Then add the finding under "Findings".
-- **low:** add the finding under "Findings". No test.
-- Create no fix task and fix nothing. The user reads the report first and chooses what gets fixed.
-- A box under "Blocks to check" that does not hold is a finding. Tick the ones that hold.
+## O que fazer com um achado
+- **alta ou média:** escreva um teste que falha pelo motivo certo, e marque-o como falha esperada para o comando de verificação continuar passando. Depois adicione o achado em "Achados".
+- **baixa:** adicione o achado em "Achados". Sem teste.
+- Não crie tarefa de correção e não corrija nada. O usuário lê o relatório primeiro e escolhe o que é corrigido.
+- Uma caixa em "Blocos a verificar" que não se sustenta é um achado. Marque as que se sustentam.
 
-## Findings
-Filled in by the reviewer, worst first. "None" when nothing was found.
+## Achados
+Preenchido pelo revisor, do pior para o melhor. "Nenhum" quando nada foi encontrado.
 
-### F1 · medium · <a short title that states the problem>
-- What could happen: one line, from the attacker's side.
-- What it takes: one line on what the attacker needs first.
-- Shown by: <test name>, marked as an expected failure.
-- A fix must: one to three points a test can prove.
+### F1 · média · <um título curto que enuncia o problema>
+- O que poderia acontecer: uma linha, do lado do atacante.
+- O que é preciso: uma linha sobre o que o atacante precisa ter antes.
+- Mostrado por: <nome do teste>, marcado como falha esperada.
+- Uma correção precisa: de um a três pontos que um teste consegue provar.
 
-### F2 · low · <a short title that states the problem>
-- What could happen: one line.
-- A fix would: one line.
+### F2 · baixa · <um título curto que enuncia o problema>
+- O que poderia acontecer: uma linha.
+- Uma correção faria: uma linha.
 
-## Tried and held
-Filled in by the reviewer: what was tried and did not break, in a few lines.
+## O que foi testado e resistiu
+Preenchido pelo revisor: o que foi tentado e não quebrou, em poucas linhas.
 
-## Noted
-Filled in by the reviewer: things seen that are not findings, one line each.
+## Observações
+Preenchido pelo revisor: coisas vistas que não são achados, uma linha cada.
 
-## Not tested
-Filled in by the reviewer: what this task did not cover.
+## Não testado
+Preenchido pelo revisor: o que esta tarefa não cobriu.
 ```
 
-- "How to rate a finding" and "What to do with a finding" go into every security task word for word, with the three `<>` parts filled in. The reviewer reads only the task.
-- When the plan says the app uses the user's own accounts or controls real devices, add one line to "What to review": test with fakes, or with a throwaway copy of the app that has made-up keys, and never with the keys in the project's env file.
+- "Como avaliar um achado" e "O que fazer com um achado" vão para toda tarefa de segurança, palavra por palavra, com as três partes em `<>` preenchidas. O revisor lê apenas a tarefa.
+- Quando o plano disser que o app usa as contas do próprio usuário ou controla dispositivos reais, adicione uma linha em "O que revisar": teste com fakes, ou com uma cópia descartável do app com chaves inventadas, e nunca com as chaves do arquivo env do projeto.
 
-## A `fix` task from a finding
+## Uma tarefa `fix` a partir de um achado
 
 ```markdown
-# T90: <what holds once the finding is fixed>
+# T90: <o que se sustenta depois que o achado é corrigido>
 
-Milestone: M6 · Type: fix · Depends on: T53
+Marco: M6 · Tipo: fix · Depende de: T53
 
-## What to build
-The finding in two lines: what could happen and what it takes. Then what holds once it is fixed.
+## O que construir
+O achado em duas linhas: o que poderia acontecer e o que é preciso. Depois, o que se sustenta depois da correção.
 
-## Done when
-- [ ] <each point from the finding's "A fix must", or from "A fix would" for a low finding>
-- [ ] The expected-failure mark on <test name> is removed, and the test passes
+## Pronto quando
+- [ ] <cada ponto de "Uma correção precisa" do achado, ou de "Uma correção faria" para um achado baixo>
+- [ ] A marca de falha esperada em <nome do teste> é removida, e o teste passa
 
-## How to test
-- Code tests: the finding's own test, and the cases around it
+## Como testar
+- Testes de código: o teste do próprio achado, e os casos ao redor
 ```
 
-- The task depends on the security task that found the problem. Its note in the index says where it came from and its level, for example "from T53, medium".
-- A low finding has no test yet. Leave out the last box, and say under "How to test": write the test first and see it fail.
+- A tarefa depende da tarefa de segurança que encontrou o problema. A nota dela no índice diz de onde veio e o nível, por exemplo "de T53, média".
+- Um achado baixo ainda não tem teste. Deixe de fora a última caixa, e diga em "Como testar": escreva o teste primeiro e veja-o falhar.
 
-## The report: `docs/security-report.md`
+## O relatório: `docs/security-report.md`
 
 ```markdown
-Covers commit: <commit id>
-Security tasks: T53, T54, T55
-Waiting for fixes: T90, T91
+Cobre o commit: <id do commit>
+Tarefas de segurança: T53, T54, T55
+Aguardando correções: T90, T91
 
-# Security report
+# Relatório de segurança
 
-Two or three lines: what was checked, when, which parts of the app, and what the user said matters most.
+Duas ou três linhas: o que foi verificado, quando, quais partes do app, e o que o usuário disse que mais importa.
 
-This check lowers risk. It does not replace a professional security review, which an app that handles money or sensitive data should have.
+Esta verificação reduz risco. Ela não substitui uma revisão profissional de segurança, que um app que lida com dinheiro ou dados sensíveis deveria ter.
 
-## Found
-One line with the count at each level.
+## Encontrados
+Uma linha com a contagem em cada nível.
 
-### High
-1. **<title>.** What could happen. What it takes. Recommended: fix now. State: <state>.
+### Altos
+1. **<título>.** O que poderia acontecer. O que é preciso. Recomendação: corrigir agora. Estado: <estado>.
 
-### Medium
-2. **<title>.** What could happen. What it takes. Recommended: fix before going live. State: <state>.
+### Médios
+2. **<título>.** O que poderia acontecer. O que é preciso. Recomendação: corrigir antes de ir ao ar. Estado: <estado>.
 
-### Low
-3. **<title>.** What could happen. Recommended: leave. State: <state>.
+### Baixos
+3. **<título>.** O que poderia acontecer. Recomendação: deixar. Estado: <estado>.
 
-## Noted
-Things seen that are not findings, one line each.
+## Observações
+Coisas vistas que não são achados, uma linha cada.
 
-## Tested
-Each area, and what was tried.
+## Testado
+Cada área, e o que foi tentado.
 
-## Not tested
-What this check did not cover, such as the hosting setup, the live site, and anything that needs a person to try.
+## Não testado
+O que esta verificação não cobriu, como a configuração de hospedagem, o site ao vivo e tudo o que precisa de uma pessoa para tentar.
 ```
 
-- The first three lines keep exactly this form. `Waiting for fixes` is `none` when no chosen fix is open.
-- Findings are numbered once, across the three levels, and keep their numbers.
-- A state is one of: `open`, `to fix: <task id>`, `fixed: <task id>`, `left by your choice`.
-- A level with no findings says "None found."
-- A later check adds its tasks to the `Security tasks` line, adds its findings with the next numbers, and moves `Covers commit` forward. Earlier findings stay.
+- As três primeiras linhas mantêm exatamente esta forma. "Aguardando correções" é `none` quando nenhuma correção escolhida está aberta.
+- Os achados são numerados uma vez, nos três níveis, e mantêm os números.
+- Um estado é um de: `aberto`, `corrigir: <id da tarefa>`, `corrigido: <id da tarefa>`, `deixado por sua escolha`.
+- Um nível sem achados diz "Nenhum encontrado."
+- Uma verificação posterior adiciona as tarefas dela à linha `Tarefas de segurança`, adiciona os achados com os próximos números e avança `Cobre o commit`. Achados anteriores permanecem.

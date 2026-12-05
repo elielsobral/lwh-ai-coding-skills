@@ -1,7 +1,7 @@
 {
   "name": "lwh-ai-coding",
-  "version": "0.1.1",
-  "description": "Plan an app, stress-test the plan, design its screens, split it into tested tasks, and security-check the result, learning each building block along the way. Uses lwh-core to run the tasks.",
+  "version": "0.1.1-ptbr.1",
+  "description": "Planeja um app, testa o plano, desenha as telas, divide em tarefas testadas e verifica a segurança do resultado, aprendendo cada bloco de construção pelo caminho. Usa o lwh-core para executar as tarefas.",
   "author": {
     "name": "Hasan Aboul Hasan"
   },
@@ -10,9 +10,10 @@
     "lwh-core"
   ],
   "keywords": [
-    "planning",
-    "beginners",
-    "testing",
-    "security"
+    "planejamento",
+    "iniciantes",
+    "testes",
+    "seguranca",
+    "pt-br"
   ]
 }

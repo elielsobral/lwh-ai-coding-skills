@@ -1,36 +1,36 @@
-# Craft rules
+# Regras de acabamento
 
-What separates a screen that looks finished from one that looks rough. The mockup builders follow these, and the reviewer checks them. Each one can be checked by looking.
+O que separa uma tela que parece acabada de uma que parece tosca. Os construtores de mockup seguem estas regras, e o revisor as confere. Cada uma pode ser verificada olhando.
 
-## Order and space
+## Ordem e espaço
 
-1. **One thing leads.** On every screen, one element is clearly the most important. Show importance with weight, colour and space, not only with size. Make secondary things quieter.
-2. **One spacing scale.** Every gap comes from the same short list of sizes. Things that belong together sit closer than things that do not.
-3. **Everything lines up.** Edges and text baselines line up with something else on the screen.
-4. **One main action per screen.** One button looks like the main one. The others are plainer.
-5. **Not everything needs a box.** Group with space and headings first. Use a border or a card only when it adds something.
+1. **Uma coisa lidera.** Em toda tela, um elemento é claramente o mais importante. Mostre importância com peso, cor e espaço, não só com tamanho. Deixe as coisas secundárias mais discretas.
+2. **Uma escala de espaçamento.** Todo espaço entre elementos vem da mesma lista curta de tamanhos. Coisas que pertencem juntas ficam mais próximas do que coisas que não pertencem.
+3. **Tudo se alinha.** Bordas e linhas de base do texto se alinham com algo mais na tela.
+4. **Uma ação principal por tela.** Um botão parece o principal. Os outros são mais simples.
+5. **Nem tudo precisa de caixa.** Agrupe com espaço e títulos primeiro. Use uma borda ou um cartão só quando ele acrescenta algo.
 
-## Colour and type
+## Cor e tipografia
 
-6. **Colour means something.** A colour that marks a status is used for that status only. Status is never shown by colour alone: it also has a word or an icon.
-7. **Text is readable.** Body text has strong contrast with its background. No grey text on a coloured background.
-8. **Few sizes, clear jumps.** A short list of text sizes, each used for one job. Numbers in tables and tiles use figures of equal width, so the digits line up.
+6. **Cor significa algo.** Uma cor que marca um status é usada só para esse status. Status nunca é mostrado apenas por cor: também tem uma palavra ou um ícone.
+7. **O texto é legível.** O texto do corpo tem contraste forte com o fundo. Nada de texto cinza sobre fundo colorido.
+8. **Poucos tamanhos, saltos claros.** Uma lista curta de tamanhos de texto, cada um usado para um trabalho. Números em tabelas e cartões usam dígitos de largura igual, para os algarismos se alinharem.
 
-## Data
+## Dados
 
-9. **A number is never alone.** It has a unit, a time, and where it helps, a comparison: against yesterday, against a limit.
-10. **Tables read easily.** Numbers are right-aligned, text is left-aligned, a heading lines up with its column, decimals are consistent, and the lines between rows are light.
-11. **The freshness of data is visible.** A screen that shows live values says when they were last updated.
+9. **Um número nunca vem sozinho.** Ele tem unidade, hora e, quando ajuda, uma comparação: contra ontem, contra um limite.
+10. **Tabelas leem facilmente.** Números alinhados à direita, texto à esquerda, um título alinhado com a sua coluna, casas decimais consistentes, e as linhas entre as linhas leves.
+11. **A atualidade dos dados é visível.** Uma tela que mostra valores ao vivo diz quando foram atualizados pela última vez.
 
-## States and behaviour
+## Estados e comportamento
 
-12. **Every state is designed.** Empty, loading, error and a very long value each have a designed look. An empty screen says what goes here and how to add it. An error says what went wrong and what to do.
-13. **Things you can press look pressable,** and react when hovered, focused and pressed. Keyboard focus is always visible.
-14. **Touch targets are big enough:** at least 44 pixels high on a phone. Text in form fields is at least 16 pixels on a phone.
-15. **It works at every width it needs.** Nothing overflows, overlaps or is cut off, and there is no sideways scrolling.
-16. **Motion is rare and quick.** It shows that something changed. It never decorates, and it is switched off for people who ask their device for less motion.
+12. **Todo estado é desenhado.** Vazio, carregando, erro e um valor muito longo têm cada um uma aparência desenhada. Uma tela vazia diz o que vai aqui e como adicionar. Um erro diz o que deu errado e o que fazer.
+13. **Coisas que dá para apertar parecem apertáveis,** e reagem ao passar o mouse, ao foco e ao clique. O foco de teclado está sempre visível.
+14. **Alvos de toque são grandes o bastante:** pelo menos 44 pixels de altura num celular. O texto nos campos de formulário tem pelo menos 16 pixels num celular.
+15. **Funciona em toda largura necessária.** Nada estoura, se sobrepõe ou é cortado, e não há rolagem lateral.
+16. **Movimento é raro e rápido.** Ele mostra que algo mudou. Nunca decora, e é desligado para quem pediu ao aparelho menos movimento.
 
-## Words
+## Palavras
 
-17. **Buttons say what they do:** "Save alert rule", not "Submit". The same action has the same name everywhere.
-18. **Real content.** The app's real names and realistic values, including a long one and an empty one. Never placeholder text.
+17. **Botões dizem o que fazem:** "Salvar regra de alerta", não "Enviar". A mesma ação tem o mesmo nome em todo lugar.
+18. **Conteúdo real.** Os nomes reais do app e valores realistas, incluindo um longo e um vazio. Nunca texto de preenchimento.

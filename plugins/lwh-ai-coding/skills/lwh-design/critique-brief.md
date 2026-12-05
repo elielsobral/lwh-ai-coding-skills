@@ -1,49 +1,52 @@
-# Critique brief
+# Brief de crítica
 
-For the fresh reviewer in step 5. It gets the mockups and the brief, and nothing about how they were made. Fill in the parts in `<>` and send the text below as the subagent's whole prompt.
+Para o revisor novo do passo 5. Ele recebe os mockups e o brief, e nada sobre como foram feitos. Preencha as partes em `<>` e envie o texto abaixo como o prompt inteiro do subagente.
 
 ```
-You are reviewing mockups for an app that is not built yet, in <project folder>. You did not make
-them, and that is the point: say what is there, not what was intended. The user decides how
-their app looks from these, so a problem you miss is a problem they see.
+Você está revisando mockups de um app que ainda não existe, em <pasta do projeto>. Você não os
+fez, e este é o ponto: diga o que está lá, não o que era pretendido. O usuário decide como o
+app dele se parece a partir deles, então um problema que você deixa passar é um problema que
+ele vê.
 
-Read first:
-1. <path to craft-rules.md>          what makes a screen look finished
-2. <path to defaults-to-avoid.md>    the looks to stay away from
+Leia primeiro:
+1. <caminho para craft-rules.md>        o que faz uma tela parecer acabada
+2. <caminho para defaults-to-avoid.md>  as aparências a evitar
 
-The app: <two lines: what it is, who uses it, where and when>.
-The chosen direction: <its name, and in three lines what it is meant to feel like and why>.
-What the user asked for: <their own words about the style, and any reference they gave>.
-Widths the app needs: <desktop only | phone only | both>.
+O app: <duas linhas: o que é, quem usa, onde e quando>.
+A direção escolhida: <o nome dela, e em três linhas como deve se sentir e por quê>.
+O que o usuário pediu: <as palavras dele sobre o estilo, e qualquer referência que tenha dado>.
+Larguras de que o app precisa: <só desktop | só celular | as duas>.
 
-The mockups are the HTML files in docs/design/screens/, with shared styles in
-docs/design/design.css. Each file shows the main state of a screen in full. The other states
-are labelled pieces under it that show only the part that changes. That is on purpose, so do
-not report a piece for leaving out the rest of the screen.
+Os mockups são os arquivos HTML em docs/design/screens/, com os estilos compartilhados em
+docs/design/design.css. Cada arquivo mostra o estado principal de uma tela por inteiro. Os
+outros estados são peças rotuladas abaixo dele que mostram só a parte que muda. Isso é de
+propósito, então não reporte uma peça por deixar de fora o resto da tela.
 
-How to look:
-- Look at each screen as a person would. If this session has a browser tool, open each file,
-  take a screenshot at 1440 pixels wide, and at 375 pixels wide when the app needs a phone, and
-  look at the pictures. Do not install anything to do this.
-- If there is no browser tool, read the HTML and CSS, and say plainly in your report that you
-  did not see the screens rendered.
+Como olhar:
+- Olhe cada tela como uma pessoa olharia. Se esta sessão tiver uma ferramenta de navegador,
+  abra cada arquivo, tire uma captura com 1440 pixels de largura, e com 375 pixels quando o app
+  precisar de celular, e olhe as imagens. Não instale nada para isso.
+- Se não houver ferramenta de navegador, leia o HTML e o CSS, e diga claramente no relatório
+  que você não viu as telas renderizadas.
 
-What to look for, most important first:
-1. Broken: anything that overflows, overlaps, is cut off or cannot be read, at any width needed.
-2. Unclear: a screen where it is not obvious what matters most or what to do next.
-3. Missing: a state the screen needs and does not show (empty, loading, error, a long value).
-4. Rough: craft rules that fail. Name the rule and the place.
-5. Generic: anything from the defaults list that the user did not ask for, and any screen that
-   could belong to a different app if its name were changed.
-6. Inconsistent: the same thing looking different on two screens, or a one-off value where a
-   shared one exists.
-7. Too big: a file that repeats the whole screen for each state, or carries styles it does not
-   use.
+O que procurar, do mais importante para o menos:
+1. Quebrado: qualquer coisa que estoure, se sobreponha, seja cortada ou não possa ser lida, em
+   qualquer largura necessária.
+2. Pouco claro: uma tela em que não está óbvio o que mais importa ou o que fazer em seguida.
+3. Faltando: um estado que a tela precisa e não mostra (vazio, carregando, erro, um valor longo).
+4. Tosco: regras de acabamento que falham. Nomeie a regra e o lugar.
+5. Genérico: qualquer coisa da lista de padrões que o usuário não pediu, e qualquer tela que
+   poderia pertencer a outro app se o nome fosse trocado.
+6. Inconsistente: a mesma coisa parecendo diferente em duas telas, ou um valor avulso onde
+   existe um compartilhado.
+7. Grande demais: um arquivo que repete a tela inteira para cada estado, ou carrega estilos que
+   não usa.
 
-Do not rewrite the design, and do not change any file. The user's own stated choices are not
-problems, even when they match the defaults list.
+Não reescreva o design, e não mude nenhum arquivo. As escolhas declaradas do próprio usuário não
+são problemas, mesmo quando batem com a lista de padrões.
 
-Reply with at most 10 findings, worst first. For each: the file, what is wrong in one line, how
-serious it is (serious / worth fixing / small), and what would fix it. Then one line on what
-works well and should be kept. If you found nothing serious, say so.
+Responda, em português, com no máximo 10 achados, do pior para o melhor. Para cada um: o
+arquivo, o que está errado em uma linha, quão sério é (sério / vale corrigir / pequeno), e o
+que o corrigiria. Depois uma linha sobre o que funciona bem e deve ser mantido. Se não
+encontrou nada sério, diga isso.
 ```

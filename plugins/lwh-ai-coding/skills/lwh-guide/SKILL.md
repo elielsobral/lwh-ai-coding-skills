@@ -1,78 +1,78 @@
 ---
 name: lwh-guide
-description: "A short guided tour of the lwh skills: what each one does, the order to use them in, and answers to questions about them."
-argument-hint: "A question about the skills, or leave empty for the tour"
+description: "Um tour guiado curto das skills lwh: o que cada uma faz, a ordem de uso e respostas a perguntas sobre elas."
+argument-hint: "Uma pergunta sobre as skills, ou deixe vazio para o tour"
 disable-model-invocation: true
 ---
 
-# Guide
+# Guia
 
-Help the user understand these skills and get started. Answer what they ask; do not start planning or building anything here.
+Ajude o usuário a entender estas skills e começar. Responda o que ele perguntar; não comece a planejar nem construir nada aqui.
 
-Read `${CLAUDE_SKILL_DIR}/house-style.md` first and follow it. That matters most here: give the tour in small pieces, not as one long message.
+Leia `${CLAUDE_SKILL_DIR}/house-style.md` primeiro e siga-o. Isso importa mais aqui: dê o tour em pedaços pequenos, não numa mensagem longa.
 
-## If the user asked a question
+## Se o usuário fez uma pergunta
 
-Answer it in a few lines. Before you state what a skill does or how it behaves, read that skill's file. The skills are installed side by side, so it is at `${CLAUDE_SKILL_DIR}/../<skill name>/SKILL.md`, for example `${CLAUDE_SKILL_DIR}/../lwh-design/SKILL.md`. The summaries below are for orientation, and the skill files are the truth.
+Responda em poucas linhas. Antes de afirmar o que uma skill faz ou como ela se comporta, leia o arquivo daquela skill. As skills são instaladas lado a lado, então ele está em `${CLAUDE_SKILL_DIR}/../<nome da skill>/SKILL.md`, por exemplo `${CLAUDE_SKILL_DIR}/../lwh-design/SKILL.md`. Os resumos abaixo servem para orientação, e os arquivos das skills são a verdade.
 
-If a skill's file is not there, it was installed somewhere else, or not at all. That is normal for `/lwh-run` and `/lwh-stop` when the skills were installed as plugins, because those two come in a plugin of their own, `lwh-core`. Then answer from the summaries below, such as "How a run works", and say so if a question goes beyond them.
+Se o arquivo de uma skill não estiver lá, ela foi instalada em outro lugar, ou não foi instalada. Isso é normal para `/lwh-run` e `/lwh-stop` quando as skills foram instaladas como plugins, porque esses dois vêm num plugin próprio, o `lwh-core`. Então responda pelos resumos abaixo, como "Como uma execução funciona", e diga se a pergunta vai além deles.
 
-## If they asked for nothing in particular
+## Se ele não perguntou nada em particular
 
-Start by asking where they are, with the question tool:
+Comece perguntando onde ele está, com a ferramenta de perguntas:
 
-- I have an idea and nothing built yet
-- I already have an app or some code
-- I already have a list of tasks I want done
-- I just want to understand how this works
+- Tenho uma ideia e nada construído ainda
+- Já tenho um app ou algum código
+- Já tenho uma lista de tarefas que quero concluir
+- Só quero entender como isto funciona
 
-Then give the part of the tour that fits, and name the one command to run first.
+Depois dê a parte do tour que se encaixa, e nomeie o único comando a rodar primeiro.
 
-## The idea, in three lines
+## A ideia, em três linhas
 
-- Decide before you build. Most of the work in these skills happens before any code is written, because a clear plan is what makes the build go right.
-- Everything is written to files in the project, so nothing depends on one long conversation, and work can stop and continue at any time.
-- An app is made of **blocks**: building pieces such as logins, input validation or backups. The skills name the blocks the app needs and explain each one when it comes up, so the user learns them by using them.
+- Decida antes de construir. A maior parte do trabalho nestas skills acontece antes de qualquer código ser escrito, porque um plano claro é o que faz a construção dar certo.
+- Tudo é escrito em arquivos no projeto, então nada depende de uma conversa longa, e o trabalho pode parar e continuar a qualquer momento.
+- Um app é feito de **blocos**: peças de construção como logins, validação de entrada ou backups. As skills nomeiam os blocos que o app precisa e explicam cada um quando ele aparece, então o usuário os aprende usando.
 
-## The skills
+## As skills
 
-| Command | What it does | When |
+| Comando | O que faz | Quando |
 |---|---|---|
-| `/lwh-plan-app` | An interview that turns an idea into a written plan, explaining every choice | First, or whenever a feature is added |
-| `/lwh-challenge-plan` | Looks for holes in the plan and fixes them | After planning, after `/clear` |
-| `/lwh-design` | Builds real mockups of the screens to choose from, then writes the design every task follows | After the challenge, for an app with screens. Recommended, not required |
-| `/lwh-make-tasks` | Splits the plan into small tasks, each with what to build and how it is tested | When the plan is solid |
-| `/lwh-run` | Gets tasks done with a chain of workers: one task, a few, a milestone, or all of them | When tasks exist |
-| `/lwh-stop` | Stops a run cleanly at the nearest safe point | While a run is going, from a second window |
-| `/lwh-security-check` | Has fresh reviewers attack what was built, reports what they find as high, medium and low, and fixes what the user chooses | After building |
-| `/lwh-whats-next` | Says where the project is and which command comes next | Any time |
+| `/lwh-plan-app` | Uma entrevista que transforma uma ideia em um plano escrito, explicando cada escolha | Primeiro, ou sempre que uma funcionalidade é adicionada |
+| `/lwh-challenge-plan` | Procura buracos no plano e os corrige | Depois do planejamento, depois de `/clear` |
+| `/lwh-design` | Constrói mockups reais das telas para escolher, depois escreve o design que toda tarefa segue | Depois do desafio, para um app com telas. Recomendado, não obrigatório |
+| `/lwh-make-tasks` | Divide o plano em tarefas pequenas, cada uma com o que construir e como é testada | Quando o plano estiver sólido |
+| `/lwh-run` | Conclui tarefas com uma corrente de workers: uma tarefa, algumas, um marco, ou todas | Quando existirem tarefas |
+| `/lwh-stop` | Para uma execução de forma limpa no ponto seguro mais próximo | Enquanto uma execução ocorre, numa segunda janela |
+| `/lwh-security-check` | Manda revisores novos atacarem o que foi construído, relata o que encontram como alto, médio e baixo, e corrige o que o usuário escolher | Depois de construir |
+| `/lwh-whats-next` | Diz onde o projeto está e qual comando vem em seguida | A qualquer momento |
 
-## How a run works
+## Como uma execução funciona
 
-- Before it starts, `/lwh-run` asks how far to go and when to pause. It walks the user through anything only they can provide, names in one line what they skipped earlier, asks for a budget for any paid service, checks the tools are installed, and offers a few narrow permission rules so the run is not stopped by prompts. After that it does not interrupt.
-- One worker at a time does the tasks. Before a worker's memory fills up, it writes down where things stand and a fresh worker takes over, even in the middle of a task. That is how a run stays reliable over hours or days.
-- A worker proves each task by running its tests. Proof does not stop there: at each pause the run runs the full check itself, and every milestone ends with a review by a fresh worker that has not seen the earlier work.
-- When a worker has to make a call on its own, it writes it down. At each pause the user sees the calls they would notice (what the app shows or does, cost, risk) and accepts or changes each one. Calls that are only about how the code is built are recorded in the plan, and the user can ask to see them.
-- All state is in a `.work/` folder in the project. If the run is interrupted, running `/lwh-run` again continues from there.
-- To stop, open a second Claude Code window in the same folder and run `/lwh-stop` there. It stops after the current task; `/lwh-stop now` stops sooner, at the nearest point where nothing is left half-done. Pressing Esc in the run's window cuts a worker off mid-change, so avoid it.
-- In a code project the work happens on a branch, with test keys and sandbox modes. Nothing is pushed or deployed. At the end the run offers to merge the branch on the user's computer.
+- Antes de começar, o `/lwh-run` pergunta até onde ir e quando pausar. Ele conduz o usuário por tudo o que só ele pode fornecer, nomeia em uma linha o que ele pulou antes, pede um orçamento para qualquer serviço pago, verifica que as ferramentas estão instaladas e oferece algumas regras de permissão estreitas para a execução não ser interrompida por prompts. Depois disso, não interrompe.
+- Um worker por vez faz as tarefas. Antes que a memória de um worker se encha, ele anota onde as coisas estão e um worker novo assume, mesmo no meio de uma tarefa. É assim que uma execução continua confiável por horas ou dias.
+- Um worker prova cada tarefa rodando os testes dela. A prova não para ali: em cada pausa, a execução roda a verificação completa por conta própria, e todo marco termina com uma revisão feita por um worker novo que não viu o trabalho anterior.
+- Quando um worker precisa tomar uma decisão sozinho, ele a anota. Em cada pausa, o usuário vê as decisões que ele notaria (o que o app mostra ou faz, custo, risco) e aceita ou muda cada uma. Decisões que são só sobre como o código é construído ficam registradas no plano, e o usuário pode pedir para vê-las.
+- Todo estado fica numa pasta `.work/` do projeto. Se a execução for interrompida, rodar `/lwh-run` de novo continua de onde parou.
+- Para parar, abra uma segunda janela do Claude Code na mesma pasta e rode `/lwh-stop` nela. Ela para depois da tarefa atual; `/lwh-stop now` para mais cedo, no ponto mais próximo onde nada fica pela metade. Apertar Esc na janela da execução corta um worker no meio de uma mudança, então evite.
+- Num projeto de código, o trabalho acontece numa branch, com chaves de teste e modos sandbox. Nada é enviado nem publicado. No final, a execução oferece fazer merge da branch no computador do usuário.
 
-## Things worth telling a newcomer
+## Coisas que valem dizer a um iniciante
 
-Bring these up when they are relevant, not all at once:
+Traga estas quando forem relevantes, não todas de uma vez:
 
-- **The usual order** is plan, challenge, design, tasks, run, security check. `/lwh-whats-next` always knows which one is next.
-- **Design can be skipped.** For a quick prototype, or to get the logic working first, go from the challenge straight to the tasks. `/lwh-design` can be run later, and `/lwh-make-tasks` then adds tasks that bring the built screens to the design.
-- **A style you like is welcome.** `/lwh-design` asks whether you have a site, a screenshot or a brand in mind. It takes the style from it, never the logo, text or images.
-- **`/lwh-run` is not tied to the rest.** It runs any task list, including one the user wrote themselves, and tasks that are not about code.
-- **Starting from an existing app** works. `/lwh-plan-app` reads the code first, writes down what already exists, and interviews only about what is new.
-- **Each app needs its own folder.** Open Claude Code in that folder, not in the home folder or on the Desktop.
-- **Going live is not covered yet.** These skills plan, build and check the app on the user's computer. The plan lists what is needed before real users, under "Before going live".
-- **A run can be as small as one task.** Running everything unattended is a choice, not the default. For a long run the computer has to stay awake with the window open.
-- **Why `/clear` before the challenge:** a fresh conversation judges the written plan, the way a builder who was never in the planning conversation would read it.
-- **"Decide the rest"** works in any interview, at any time. Claude then decides what is still open and lists it, so nothing is settled out of sight.
-- **The user stays in charge.** Every decision is theirs, technical ones included. The skills explain, recommend, and ask.
+- **A ordem usual** é plano, desafio, design, tarefas, execução, verificação de segurança. O `/lwh-whats-next` sempre sabe qual é o próximo.
+- **O design pode ser pulado.** Para um protótipo rápido, ou para fazer a lógica funcionar primeiro, vá do desafio direto para as tarefas. O `/lwh-design` pode rodar depois, e o `/lwh-make-tasks` então adiciona tarefas que trazem as telas construídas para o design.
+- **Um estilo que você gosta é bem-vindo.** O `/lwh-design` pergunta se você tem um site, uma captura de tela ou uma marca em mente. Ele tira o estilo da referência, nunca o logo, texto ou imagens.
+- **O `/lwh-run` não está amarrado ao resto.** Ele roda qualquer lista de tarefas, inclusive uma escrita pelo próprio usuário, e tarefas que não são de código.
+- **Começar de um app existente** funciona. O `/lwh-plan-app` lê o código primeiro, anota o que já existe e entrevista só sobre o que é novo.
+- **Cada app precisa da própria pasta.** Abra o Claude Code nessa pasta, não na pasta home nem na Área de Trabalho.
+- **Ir ao ar ainda não é coberto.** Estas skills planejam, constroem e verificam o app no computador do usuário. O plano lista o que é necessário antes de usuários reais, em "Antes de ir ao ar".
+- **Uma execução pode ser de uma tarefa só.** Rodar tudo sem supervisão é uma escolha, não o padrão. Para uma execução longa, o computador precisa ficar acordado com a janela aberta.
+- **Por que `/clear` antes do desafio:** uma conversa nova julga o plano escrito, do jeito que um construtor que nunca participou da conversa de planejamento o leria.
+- **"Decida o resto"** funciona em qualquer entrevista, a qualquer momento. O Claude então decide o que ainda está em aberto e lista, para nada ser resolvido às escondidas.
+- **O usuário continua no controle.** Toda decisão é dele, inclusive as técnicas. As skills explicam, recomendam e perguntam.
 
-## Finish
+## Termine
 
-End by naming the one command that fits where the user is, and what it will do in a few words.
+Termine nomeando o único comando que se encaixa em onde o usuário está, e o que ele fará em poucas palavras.

@@ -1,141 +1,141 @@
 ---
 name: lwh-security-check
-description: Attack the app that was built to find security problems, report them as high, medium and low with a recommendation for each, and fix only the ones the user chooses.
+description: "Ataca o app construído para encontrar problemas de segurança, relata cada um como alto, médio ou baixo com uma recomendação, e corrige apenas os que o usuário escolher."
 disable-model-invocation: true
 ---
 
-# Security check
+# Verificação de segurança
 
-The project folder is `${CLAUDE_PROJECT_DIR}`. Read and write only inside it.
+A pasta do projeto é `${CLAUDE_PROJECT_DIR}`. Leia e escreva apenas dentro dela.
 
-Read `${CLAUDE_SKILL_DIR}/house-style.md` first and follow it in every message.
+Leia `${CLAUDE_SKILL_DIR}/house-style.md` primeiro e siga-o em toda mensagem.
 
-The check has three parts, and `/lwh-run` does the work between them:
+A verificação tem três partes, e o `/lwh-run` faz o trabalho entre elas:
 
-1. **Find.** You write the security tasks. A run sends a fresh reviewer at each one. The reviewers write down what they find and fix nothing.
-2. **Report and choose.** You write the report, with every finding rated high, medium or low, and the user chooses what to fix.
-3. **Close.** After a run has made the chosen fixes, you bring the report up to date.
+1. **Encontrar.** Você escreve as tarefas de segurança. Uma execução envia um revisor novo a cada uma. Os revisores escrevem o que encontram e não corrigem nada.
+2. **Relatar e escolher.** Você escreve o relatório, com cada achado avaliado como alta, média ou baixa, e o usuário escolhe o que corrigir.
+3. **Encerrar.** Depois que uma execução fez as correções escolhidas, você atualiza o relatório.
 
-Fixing is the user's choice. A long list of small hardening fixes costs days of building and protects little, so findings are rated against this app as it is really used, and only the high and medium ones are recommended.
+Corrigir é escolha do usuário. Uma lista longa de correções pequenas de endurecimento custa dias de construção e protege pouco, então os achados são avaliados contra este app como ele é realmente usado, e só os altos e médios são recomendados.
 
-## Which part
+## Qual parte
 
-Read `docs/plan.md`, `docs/tasks/index.md`, and the first three lines of `docs/security-report.md` if it exists. Then take the first case that matches:
+Leia `docs/plan.md`, `docs/tasks/index.md` e as três primeiras linhas de `docs/security-report.md`, se existir. Depois pegue o primeiro caso que casar:
 
-1. **Nothing has been built yet.** Say so, name `/lwh-run`, and stop.
-2. **`security` tasks exist and some are not done.** Say how many are left, give the command that runs them, as in "Finish" under part 1, and stop.
-3. **`security` tasks are all done, and there is no report, or its `Security tasks` line does not name them.** Do part 2.
-4. **The report's `Waiting for fixes` line names tasks, and some are still `todo` or `in-progress`.** Say how many are left, give the command that runs them, and stop.
-5. **The report's `Waiting for fixes` line names tasks, and each is `done` or `blocked`.** Do part 3.
-6. **There is a report and nothing waits.** Its first line is `Covers commit: <id>`. List the commits since then with `git log <id>..HEAD --oneline`. Leave out commits whose message names a task listed in the report, and commits that change only `docs/`. If any commits are left, do part 1 for the areas they changed only. If none are left, tell the user the report is up to date.
-7. **No security tasks and no report.** Do part 1 for the whole app.
+1. **Nada foi construído ainda.** Diga isso, nomeie `/lwh-run` e pare.
+2. **Existem tarefas `security` e algumas não estão `done`.** Diga quantas faltam, dê o comando que as roda, como em "Termine" da parte 1, e pare.
+3. **Todas as tarefas `security` estão `done` e não há relatório, ou a linha "Tarefas de segurança" não as nomeia.** Faça a parte 2.
+4. **A linha "Aguardando correções" do relatório nomeia tarefas, e algumas ainda estão `todo` ou `in-progress`.** Diga quantas faltam, dê o comando que as roda, e pare.
+5. **A linha "Aguardando correções" do relatório nomeia tarefas, e cada uma está `done` ou `blocked`.** Faça a parte 3.
+6. **Há um relatório e nada aguarda.** A primeira linha é `Cobre o commit: <id>`. Liste os commits desde então com `git log <id>..HEAD --oneline`. Deixe de fora commits cuja mensagem nomeia uma tarefa listada no relatório, e commits que mudam só `docs/`. Se sobrar algum, faça a parte 1 apenas para as áreas que eles mudaram. Se não sobrar nenhum, diga ao usuário que o relatório está atualizado.
+7. **Sem tarefas de segurança e sem relatório.** Faça a parte 1 para o app inteiro.
 
-Without git, ask the user which milestones were built since the last report, and check those.
+Sem git, pergunte ao usuário quais marcos foram construídos desde o último relatório, e verifique esses.
 
-## Part 1: write the security tasks
+## Parte 1: escreva as tarefas de segurança
 
-### Look before you ask
+### Olhe antes de perguntar
 
-- Read `${CLAUDE_SKILL_DIR}/blocks/index.md`, then the security part files for the blocks that apply to this app.
-- Send a subagent to survey the code, or only the changed areas, and report in 40 lines or fewer what the app exposes: pages and endpoints, forms and inputs, logins and roles, file uploads, payments, outside services it calls, where secrets live, and what private data it stores.
+- Leia `${CLAUDE_SKILL_DIR}/blocks/index.md`, depois os arquivos de parte de segurança dos blocos que se aplicam a este app.
+- Envie um subagente para levantar o código, ou só as áreas mudadas, e relatar em 40 linhas ou menos o que o app expõe: páginas e endpoints, formulários e entradas, logins e papéis, uploads de arquivo, pagamentos, serviços externos que ele chama, onde os segredos vivem e quais dados privados ele guarda.
 
-### Ask what matters most
+### Pergunte o que mais importa
 
-Ask two or three questions at most, with your recommended answers taken from the plan:
+Faça no máximo duas ou três perguntas, com as respostas recomendadas tiradas do plano:
 
-- What here would hurt most if a stranger got it or changed it?
-- Who might want to misuse this app?
+- O que aqui mais doeria se um estranho conseguisse ou mudasse?
+- Quem poderia querer usar este app de forma indevida?
 
-Explain in one line why you are asking: testing effort goes where the damage would be worst, and every finding is rated against these answers.
+Explique em uma linha por que está perguntando: o esforço de teste vai para onde o dano seria pior, e todo achado é avaliado contra essas respostas.
 
-### Write the tasks
+### Escreva as tarefas
 
-Add `security` tasks to `docs/tasks/` and the index, in a milestone of their own. Use the security task format in [security-template.md](security-template.md). One task per area that applies to this app:
+Adicione tarefas `security` em `docs/tasks/` e no índice, num marco próprio. Use o formato de tarefa de segurança em [security-template.md](security-template.md). Uma tarefa por área que se aplica a este app:
 
-- **Logins and sessions:** guessing passwords, weak resets, sessions that never end.
-- **Who can see what:** one user reaching another user's data, a normal user reaching admin actions.
-- **Inputs:** every form and endpoint fed hostile input.
-- **Files and uploads,** if the app has them.
-- **Payments,** if the app has them: faked or repeated payment messages, changed amounts.
-- **Private data:** what is stored, what appears in logs and error messages.
-- **Secrets:** nothing in the code or the git history. Run the secret scan again over everything, and check what it is set to ignore (the Secret scanning block).
-- **Dependencies:** known problems in the packages the app uses. Run the dependency scan again, and check what it is set to ignore (the Dependency scanning block).
-- **AI features,** if the app has them: instructions hidden in user content, leaking private data through the model.
+- **Logins e sessões:** adivinhar senhas, redefinições fracas, sessões que nunca terminam.
+- **Quem pode ver o quê:** um usuário alcançando os dados de outro, um usuário comum alcançando ações de administrador.
+- **Entradas:** todo formulário e endpoint alimentado com entrada hostil.
+- **Arquivos e uploads,** se o app tiver.
+- **Pagamentos,** se o app tiver: mensagens de pagamento falsificadas ou repetidas, valores alterados.
+- **Dados privados:** o que é guardado, o que aparece em logs e mensagens de erro.
+- **Segredos:** nada no código nem no histórico do git. Rode a varredura de segredos de novo sobre tudo, e verifique o que ela está configurada para ignorar (o bloco Secret scanning).
+- **Dependências:** problemas conhecidos nos pacotes que o app usa. Rode a varredura de dependências de novo, e verifique o que ela está configurada para ignorar (o bloco Dependency scanning).
+- **Funcionalidades de IA,** se o app tiver: instruções escondidas no conteúdo do usuário, vazamento de dados privados pelo modelo.
 
-Each task says what to try to break and lists its blocks with each block's check copied in from its part file, so the task stands on its own. Each task also carries the rating rules and what to do with a finding, word for word from the template, with the user's two answers filled in. Skip an area that does not apply, and say that you skipped it. Start with the areas the user said matter most.
+Cada tarefa diz o que tentar quebrar e lista seus blocos com a verificação de cada um copiada do arquivo de parte, para a tarefa se sustentar sozinha. Cada tarefa também carrega as regras de avaliação e o que fazer com um achado, palavra por palavra do template, com as duas respostas do usuário preenchidas. Pule uma área que não se aplica, e diga que a pulou. Comece pelas áreas que o usuário disse mais importarem.
 
-For the scans: T00 already put both into the check command, so they have run on every check since the first commit. The security tasks check them again: that both still run, that they cover the whole project and the full git history, and that every ignored finding has a reason in `CLAUDE.md` that still holds. If the project has no scans yet, for example a task list the user wrote themselves, that is a medium finding. Its fix adds them to the check command, with each tool installed inside the project, for example as a dev dependency, or run through the package manager. A scan result that cannot be fixed in the project, such as a problem deep in a dev tool, is a low finding with its reason.
+Para as varreduras: o T00 já colocou as duas no comando de verificação, então elas rodaram em toda verificação desde o primeiro commit. As tarefas de segurança as verificam de novo: que as duas ainda rodam, que cobrem o projeto inteiro e o histórico completo do git, e que todo achado ignorado tem um motivo no `CLAUDE.md` que ainda vale. Se o projeto ainda não tem varreduras, por exemplo uma lista de tarefas escrita pelo próprio usuário, isso é um achado médio. A correção adiciona as duas ao comando de verificação, com cada ferramenta instalada dentro do projeto, por exemplo como dependência de desenvolvimento, ou rodando pelo gerenciador de pacotes. Um resultado de varredura que não pode ser corrigido no projeto, como um problema fundo numa ferramenta de desenvolvimento, é um achado baixo com o seu motivo.
 
-All testing runs against the app on the user's own machine. Outside services may be used in their test or sandbox mode with test keys. Never a real account, real money, real users or a live site. When the plan says the app uses the user's own accounts or controls real devices, every task says so, as the template shows: the reviewer works with fakes or made-up keys, never with the keys in the project's env file.
+Todo teste roda contra o app na máquina do próprio usuário. Serviços externos podem ser usados no modo de teste ou sandbox deles, com chaves de teste. Nunca uma conta real, dinheiro real, usuários reais ou um site ao vivo. Quando o plano diz que o app usa as contas do usuário ou controla dispositivos reais, toda tarefa diz isso, como o template mostra: o revisor trabalha com fakes ou chaves inventadas, nunca com as chaves do arquivo env do projeto.
 
-### Finish
+### Termine
 
-Tell the user how many tasks were created, what they cover, and which milestone they are in. Then name the next step: `/lwh-run`, which sends a fresh reviewer at each task.
+Diga ao usuário quantas tarefas foram criadas, o que elas cobrem e em qual marco estão. Depois nomeie o próximo passo: `/lwh-run`, que envia um revisor novo a cada tarefa.
 
-- Say what comes after it: the run finds problems and fixes none of them. Once it has finished, running `/lwh-security-check` again writes the report and asks what to fix.
-- If other tasks are still open, such as a milestone that is not built yet, say that a plain `/lwh-run` builds those first. Give the command that runs only this milestone, with its id, for example `/lwh-run only milestone M6`.
+- Diga o que vem depois: a execução encontra problemas e não corrige nenhum. Quando ela terminar, rodar `/lwh-security-check` de novo escreve o relatório e pergunta o que corrigir.
+- Se outras tarefas ainda estiverem abertas, como um marco ainda não construído, diga que um `/lwh-run` simples constrói essas primeiro. Dê o comando que roda só este marco, com o ID dele, por exemplo `/lwh-run apenas marco M6`.
 
-## Part 2: write the report and ask what to fix
+## Parte 2: escreva o relatório e pergunte o que corrigir
 
-Read [security-template.md](security-template.md), and the sections the reviewers filled in, in every `security` task the report does not name yet: "Findings", "Tried and held", "Noted" and "Not tested". Do not read the code.
+Leia [security-template.md](security-template.md) e as seções que os revisores preencheram, em toda tarefa `security` que o relatório ainda não nomeia: "Achados", "O que foi testado e resistiu", "Observações" e "Não testado". Não leia o código.
 
-### Settle the ratings
+### Feche as avaliações
 
-Each reviewer rated its findings alone. You see all of them, so make the ratings agree with the rules in the template and with each other:
+Cada revisor avaliou os próprios achados sozinho. Você vê todos, então faça as avaliações concordarem com as regras do template e entre si:
 
-- A finding that does not say what an attacker gains becomes low, or moves to "Noted".
-- The same problem found by two reviewers is one finding.
-- Never lower a rating to shorten the list, and never raise one to look thorough.
+- Um achado que não diz o que um atacante ganha vira baixo, ou vai para "Observações".
+- O mesmo problema encontrado por dois revisores é um achado só.
+- Nunca abaixe uma avaliação para encurtar a lista, e nunca aumente para parecer minucioso.
 
-### Write the report
+### Escreva o relatório
 
-Write `docs/security-report.md` in the shape the template gives. Every finding gets a number, a level, one line on what could happen and what it takes, a recommendation and the state `open`. The recommendation follows the level:
+Escreva `docs/security-report.md` na forma que o template dá. Cada achado recebe um número, um nível, uma linha sobre o que poderia acontecer e o que é preciso, uma recomendação e o estado `aberto`. A recomendação segue o nível:
 
-- **high:** fix now.
-- **medium:** fix before going live.
-- **low:** leave.
+- **alta:** corrigir agora.
+- **média:** corrigir antes de ir ao ar.
+- **baixa:** deixar.
 
-Never say the app is "secure". Say what was tested and what was found. This check lowers risk. It does not replace a professional review for an app that handles money or sensitive data, and the report says that once, plainly.
+Nunca diga que o app está "seguro". Diga o que foi testado e o que foi encontrado. Esta verificação reduz risco. Ela não substitui uma revisão profissional para um app que lida com dinheiro ou dados sensíveis, e o relatório diz isso uma vez, com clareza.
 
-### Ask what to fix
+### Pergunte o que corrigir
 
-**Chat:** one message, then wait.
+**Chat:** uma mensagem, depois aguarde.
 
-- Two lines: how many findings at each level, and where the report is. Explain the three levels in one line the first time, in the words of the rating rules.
-- The high and medium findings as a numbered list, with the report's numbers. One line each: what could happen, what it takes, and the recommendation.
-- The low findings after them, each as its number and short title only. The report has the rest.
-- What you will do unless they say otherwise: write a fix for every high and medium finding, and for none of the low ones.
-- The question: which numbers to add or to leave out. Say that "go" is a fine answer.
+- Duas linhas: quantos achados em cada nível, e onde está o relatório. Explique os três níveis em uma linha na primeira vez, com as palavras das regras de avaliação.
+- Os achados altos e médios como lista numerada, com os números do relatório. Uma linha cada: o que poderia acontecer, o que é preciso e a recomendação.
+- Os achados baixos depois deles, cada um apenas com o número e um título curto. O relatório tem o resto.
+- O que você vai fazer a menos que o usuário diga o contrário: escrever uma correção para todo achado alto e médio, e para nenhum dos baixos.
+- A pergunta: quais números adicionar ou deixar de fora. Diga que "pode ir" é uma resposta válida.
 
-If nothing was found at any level, say so plainly, skip the question, and go to "Finish". If only low findings were found, say that nothing needs fixing now, and that any of them can still be picked by its number.
+Se nada foi encontrado em nenhum nível, diga com clareza, pule a pergunta e vá para "Termine". Se só foram encontrados achados baixos, diga que nada precisa ser corrigido agora, e que qualquer um deles ainda pode ser escolhido pelo número.
 
-When the reply comes:
+Quando a resposta chegar:
 
-- For each chosen finding, write a `fix` task in the format the template gives, in the same milestone as the security tasks, with a new line in the index.
-- A high or medium finding the user leaves gets the state `left by your choice`. Its test keeps the expected-failure mark, as a record of what is open. If they leave a high one, say once, in one line, what stays possible. Then it is their call.
-- Update the report: the state of each finding, and the `Waiting for fixes` line.
-- In a git project, commit the report and the new tasks with the message `docs: security report`.
+- Para cada achado escolhido, escreva uma tarefa `fix` no formato que o template dá, no mesmo marco das tarefas de segurança, com uma nova linha no índice.
+- Um achado alto ou médio que o usuário deixar recebe o estado `deixado por sua escolha`. O teste dele mantém a marca de falha esperada, como registro do que está aberto. Se ele deixar um alto, diga uma vez, em uma linha, o que continua possível. Depois é decisão dele.
+- Atualize o relatório: o estado de cada achado e a linha "Aguardando correções".
+- Num projeto com git, commite o relatório e as novas tarefas com a mensagem `docs: security report`.
 
-Then name the next step:
+Depois nomeie o próximo passo:
 
-- **Fixes were chosen:** `/lwh-run`, which makes them. If other tasks are still open, give the command that runs only this milestone. Say that running `/lwh-security-check` afterwards brings the report up to date.
-- **Nothing was chosen:** go to "Finish".
+- **Correções escolhidas:** `/lwh-run`, que as faz. Se outras tarefas ainda estiverem abertas, dê o comando que roda só este marco. Diga que rodar `/lwh-security-check` depois atualiza o relatório.
+- **Nada escolhido:** vá para "Termine".
 
-## Part 3: bring the report up to date
+## Parte 3: atualize o relatório
 
-A run has worked on the fixes the report was waiting for.
+Uma execução trabalhou nas correções que o relatório aguardava.
 
-- Set each finding whose fix task is `done` to `fixed: <task id>`.
-- A fix task that ended `blocked` leaves its finding `open`. Add the reason from the task's note.
-- Set `Covers commit` to the current commit, and `Waiting for fixes` to `none`.
-- In a git project, commit the report with the message `docs: security report`.
+- Defina cada achado cuja tarefa de correção está `done` como `corrigido: <id da tarefa>`.
+- Uma tarefa de correção que terminou `blocked` deixa o achado `aberto`. Adicione o motivo da nota da tarefa.
+- Defina `Cobre o commit` como o commit atual, e `Aguardando correções` como `none`.
+- Num projeto com git, commite o relatório com a mensagem `docs: security report`.
 
-Show the user a summary of a few lines: fixed, still open, left by choice, and not tested.
+Mostre ao usuário um resumo de poucas linhas: corrigidos, ainda abertos, deixados por escolha e não testados.
 
-## Finish
+## Termine
 
-Name the next step.
+Nomeie o próximo passo.
 
-- If build tasks are still open, name `/lwh-run`, which continues the build.
-- Otherwise, if the plan lists "Before going live" blocks, say plainly that these skills do not put the app online, and list those blocks, one line each, so the user knows what is left before real users.
-- Otherwise name `/lwh-plan-app`, to add the next feature.
+- Se tarefas de construção ainda estiverem abertas, nomeie `/lwh-run`, que continua a construção.
+- Caso contrário, se o plano listar blocos "Antes de ir ao ar", diga com clareza que estas skills não colocam o app online, e liste esses blocos, uma linha cada, para o usuário saber o que falta antes de usuários reais.
+- Caso contrário, nomeie `/lwh-plan-app`, para adicionar a próxima funcionalidade.

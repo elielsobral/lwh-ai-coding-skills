@@ -1,136 +1,136 @@
-# Task formats and rules
+# Formatos e regras de tarefas
 
-Keep every heading, column, id, type and status exactly as written here, in English, whatever language the content is in. `/lwh-run` and the other skills read them.
+Mantenha todo cabeçalho, coluna, ID, tipo e status exatamente como escrito aqui, em português do Brasil (os valores de status e tipo continuam em inglês). O `/lwh-run` e as outras skills os leem.
 
-## The index: `docs/tasks/index.md`
+## O índice: `docs/tasks/index.md`
 
-One line per task. Status lives only here.
+Uma linha por tarefa. O status vive só aqui.
 
 ```markdown
-| ID  | Title                  | Milestone | Type   | Depends on | Status | Note |
-|-----|------------------------|-----------|--------|------------|--------|------|
-| T00 | Set up the project     | M0        | build  | none       | todo   |      |
-| T01 | Visitors can sign up   | M1        | build  | T00        | todo   |      |
-| T02 | Review milestone 1     | M1        | review | T01        | todo   |      |
+| ID  | Título                         | Marco | Tipo   | Depende de | Status | Nota |
+|-----|--------------------------------|-------|--------|------------|--------|------|
+| T00 | Configurar o projeto           | M0    | build  | none       | todo   |      |
+| T01 | Visitantes podem se cadastrar  | M1    | build  | T00        | todo   |      |
+| T02 | Revisar o marco 1              | M1    | review | T01        | todo   |      |
 ```
 
-- **Type:** `build`, `you`, `review`, `security` or `fix`. A `fix` task is created for a finding, by a review task or by `/lwh-security-check`. `/lwh-make-tasks` never writes one.
-- **Status:** `todo`, `in-progress`, `done`, `blocked` or `skipped`. `skipped` is only for a `you` task the user chose not to do yet.
-- **Note:** a short reason for `blocked` or `skipped`, or what the task waits on. Empty otherwise.
-- Ids never change once written. New tasks take the next free number.
+- **Tipo:** `build`, `you`, `review`, `security` ou `fix`. Uma tarefa `fix` é criada para um achado, por uma tarefa de revisão ou pelo `/lwh-security-check`. O `/lwh-make-tasks` nunca escreve uma.
+- **Status:** `todo`, `in-progress`, `done`, `blocked` ou `skipped`. `skipped` é apenas para uma tarefa `you` que o usuário escolheu não fazer ainda.
+- **Nota:** um motivo curto para `blocked` ou `skipped`, ou do que a tarefa espera. Vazia nos outros casos.
+- IDs nunca mudam depois de escritos. Novas tarefas pegam o próximo número livre.
 
-Above the table, list the milestones with one line each: what the user can try when it is finished.
+Acima da tabela, liste os marcos com uma linha cada: o que o usuário pode experimentar quando o marco terminar.
 
-## One task: `docs/tasks/T07-reset-password.md`
+## Uma tarefa: `docs/tasks/T07-reset-password.md`
 
 ```markdown
-# T07: Users can reset their password
+# T07: Usuários podem redefinir a senha
 
-Milestone: M2 · Type: build · Depends on: T05
+Marco: M2 · Tipo: build · Depende de: T05
 
-## What to build
-What works when this is done, from the user's side. Not a list of files or layers.
+## O que construir
+O que funciona quando isto estiver pronto, do ponto de vista do usuário. Não uma lista de arquivos ou camadas.
 
-## Blocks
+## Blocos
 Account recovery, Brute force
 
-## Done when
-- [ ] A user who asks for a reset gets an email with a link that works once
-- [ ] An expired or reused link shows a clear message
-- [ ] (Brute force) Repeated reset requests for one address are slowed down
+## Pronto quando
+- [ ] Um usuário que pede redefinição recebe um e-mail com um link que funciona uma única vez
+- [ ] Um link expirado ou reutilizado mostra uma mensagem clara
+- [ ] (Brute force) Pedidos repetidos de redefinição para um endereço são desacelerados
 
-## How to test
-- Code tests: what to cover
-- App test: the steps to drive in the real app (for a web app, in a browser at every width the plan needs)
-- By hand at the milestone: anything only a person can judge
+## Como testar
+- Testes de código: o que cobrir
+- Teste do app: os passos a executar no app real (para um app web, num navegador em cada largura que o plano precisa)
+- Manual no marco: o que só uma pessoa pode julgar
 
 ## Design
-Only when `docs/design.md` exists and the task builds a screen. The mockup file, for example `docs/design/screens/reset-password.html`, and the shared components this task builds or reuses. For a screen with no mockup of its own: the mockup it follows, and the shared components to build it from.
+Só quando `docs/design.md` existe e a tarefa constrói uma tela. O arquivo do mockup, por exemplo `docs/design/screens/reset-password.html`, e os componentes compartilhados que esta tarefa constrói ou reutiliza. Para uma tela sem mockup próprio: o mockup que ela segue, e os componentes compartilhados a partir dos quais construí-la.
 
-## Needs from you
-None, or the id of the `you` task it depends on.
+## Precisa de você
+Nada, ou o ID da tarefa `you` de que depende.
 ```
 
-Rules for writing a task:
+Regras para escrever uma tarefa:
 
-- Write "What to build" as behaviour the user would notice. Leave out file names and code; they go out of date as soon as the build starts.
-- Every "Done when" box must be something a test can prove. "Works well" is not a check. "A wrong password shows an error and does not log in" is.
-- Cover the unhappy path in the boxes, not only the case where everything goes right.
-- A box that comes from a block starts with the block's name in brackets.
-- Only blocks with proof `test` become boxes here. Blocks with proof `review` go into the milestone's review task, and cross-cutting blocks into `CLAUDE.md`.
-- A task with a "Design" section starts from its mockup: the worker reuses the mockup's markup and styles, with real data in place of the example content. The mockup is a starting point, not a picture to match exactly. Where the mockup and `docs/design.md` disagree, `docs/design.md` wins.
+- Escreva "O que construir" como comportamento que o usuário notaria. Deixe de fora nomes de arquivos e código; eles ficam desatualizados assim que a construção começa.
+- Toda caixa de "Pronto quando" precisa ser algo que um teste consegue provar. "Funciona bem" não é verificação. "Uma senha errada mostra um erro e não entra" é.
+- Cubra o caminho de erro nas caixas, não só o caso em que tudo dá certo.
+- Uma caixa que vem de um bloco começa com o nome do bloco entre parênteses.
+- Só blocos com prova `test` viram caixas aqui. Blocos com prova `review` vão para a tarefa de revisão do marco, e blocos transversais para o `CLAUDE.md`.
+- Uma tarefa com seção "Design" começa pelo mockup dela: o worker reutiliza a marcação e os estilos do mockup, com dados reais no lugar do conteúdo de exemplo. O mockup é um ponto de partida, não uma imagem para copiar exatamente. Onde o mockup e `docs/design.md` divergirem, `docs/design.md` vence.
 
-## T00: set up the project
+## T00: configure o projeto
 
-T00's boxes are the "Done when" checks of every block with scope `setup` that applies to this app, copied as they are, each with the block's name in brackets. Add stack-specific boxes if the plan needs them.
+As caixas do T00 são as verificações "Concluído quando" de todo bloco com escopo `setup` que se aplica a este app, copiadas como estão, cada uma com o nome do bloco entre parênteses. Adicione caixas específicas da stack se o plano precisar.
 
-Two of those boxes put scans into the check command from the first commit: Dependency scanning and Secret scanning. Say this under "How to test":
+Duas dessas caixas colocam as varreduras no comando de verificação desde o primeiro commit: Dependency scanning e Secret scanning. Diga isto em "Como testar":
 
-- Each scanning tool is installed inside the project, for example as a dev dependency, or run through the package manager. If the only way is a global install, add a `you` task with the exact command, and make T00 depend on it.
-- The secret scan never reads or prints the real env file.
-- A finding that cannot be fixed in the project, such as a problem deep in a dev tool, is listed in `CLAUDE.md` with its reason and ignored by name, so the check still passes. Nothing else is ignored.
+- Cada ferramenta de varredura é instalada dentro do projeto, por exemplo como dependência de desenvolvimento, ou roda pelo gerenciador de pacotes. Se a única forma for uma instalação global, adicione uma tarefa `you` com o comando exato, e faça o T00 depender dela.
+- A varredura de segredos nunca lê nem imprime o arquivo env real.
+- Um achado que não pode ser corrigido no projeto, como um problema fundo numa ferramenta de desenvolvimento, é listado no `CLAUDE.md` com o motivo e ignorado pelo nome, para a verificação continuar passando. Nada mais é ignorado.
 
-### T00 for an existing app
+### T00 para um app existente
 
-When the app already exists, T00 only puts a safety net in place. It does not restructure old code.
+Quando o app já existe, o T00 só coloca uma rede de segurança. Ele não reestrutura código antigo.
 
-- Keep the `setup` boxes for git, secrets, env vars, `CLAUDE.md` and the two scans.
-- What the scans find in the old code or its history does not block T00. Each finding becomes its own task, and a key found in the history becomes a `you` task to replace that key. Until those are done, the findings are listed in `CLAUDE.md` and ignored by name.
-- Instead of the full browser-test box, use: "(Playwright) One smoke test starts the app and loads its main page, and the check command runs it." For an app without screens, the smoke test starts it and makes one real request.
-- The check command wraps the tests the project already has, plus that smoke test.
-- "Code organisation" rules apply to new code only.
-- Propose any cleanup of old code as separate tasks that the user chooses. No feature task depends on them.
+- Mantenha as caixas `setup` para git, secrets, env vars, `CLAUDE.md` e as duas varreduras.
+- O que as varreduras encontrarem no código antigo ou no histórico dele não bloqueia o T00. Cada achado vira uma tarefa própria, e uma chave encontrada no histórico vira uma tarefa `you` para substituir a chave. Até essas tarefas serem concluídas, os achados são listados no `CLAUDE.md` e ignorados pelo nome.
+- Em vez da caixa completa de teste de navegador, use: "(Playwright) Um teste de fumaça inicia o app e carrega a página principal, e o comando de verificação o roda." Para um app sem telas, o teste de fumaça inicia o app e faz uma requisição real.
+- O comando de verificação envolve os testes que o projeto já tem, mais esse teste de fumaça.
+- As regras de "Organização do código" valem só para código novo.
+- Proponha qualquer limpeza do código antigo como tarefas separadas que o usuário escolhe. Nenhuma tarefa de funcionalidade depende delas.
 
-## `CLAUDE.md`: Rules every change follows
+## `CLAUDE.md`: Regras de toda mudança
 
 ```markdown
-## Rules every change follows
-- (Authorization) Every action checks on the server that this user may do it. Hiding a button does not count as the check.
-- (Input validation) Every input is checked on the server for type, size and allowed values. Bad input gets a clear error and is never saved.
+## Regras de toda mudança
+- (Authorization) Toda ação verifica no servidor que este usuário pode fazê-la. Esconder um botão não conta como verificação.
+- (Input validation) Toda entrada é verificada no servidor quanto a tipo, tamanho e valores permitidos. Entrada inválida recebe um erro claro e nunca é salva.
 - ...
 ```
 
-One line per cross-cutting block that applies to this app, copied from its "Done when". Keep the section short; it is read at the start of every worker.
+Uma linha por bloco transversal que se aplica a este app, copiada do "Concluído quando" dele. Mantenha a seção curta; ela é lida no início de todo worker.
 
-When `docs/design.md` exists, add this line, and a link to `docs/design.md` next to the link to the plan:
+Quando `docs/design.md` existir, adicione esta linha, e um link para `docs/design.md` ao lado do link para o plano:
 
 ```markdown
-- (Design) Every screen uses the colours, type, spacing and shared components described in docs/design.md. No one-off values. A piece that a second screen needs becomes a shared component.
+- (Design) Toda tela usa as cores, tipografia, espaçamento e componentes compartilhados descritos em docs/design.md. Nenhum valor avulso. Uma peça que uma segunda tela precisa vira componente compartilhado.
 ```
 
-## A `you` task
+## Uma tarefa `you`
 
 ```markdown
-# T03: Create a payments test account
+# T03: Crie uma conta de teste de pagamentos
 
-Milestone: M2 · Type: you
+Marco: M2 · Tipo: you
 
-## What you need to do
-Numbered steps a beginner can follow, one action per step.
+## O que você precisa fazer
+Passos numerados que um iniciante consegue seguir, uma ação por passo.
 
-## What to give back
-Exactly what is needed and where it goes, for example which key into which line of the env file. Never paste a secret into a task file or a chat message.
+## O que devolver
+Exatamente o que é necessário e onde vai, por exemplo qual chave em qual linha do arquivo env. Nunca cole um segredo num arquivo de tarefa ou numa mensagem de chat.
 ```
 
-For a paid service, add a step: "Set a spending limit of the amount you chose in the provider's dashboard."
+Para um serviço pago, adicione um passo: "Defina um limite de gastos no valor que você escolheu, no dashboard do provedor."
 
-## A `review` task
+## Uma tarefa `review`
 
 ```markdown
-# T12: Review milestone 2
+# T12: Revise o marco 2
 
-Milestone: M2 · Type: review · Depends on: T08, T09, T10, T11
+Marco: M2 · Tipo: review · Depende de: T08, T09, T10, T11
 
-## What to review
-The area, what to try to break, and the plan sections it must match.
+## O que revisar
+A área, o que tentar quebrar, e as seções do plano que ela precisa respeitar.
 
-## Blocks to check
-- [ ] (<Block name>) <its check, copied from the part file>
+## Blocos a verificar
+- [ ] (<Nome do bloco>) <a verificação dele, copiada do arquivo de parte>
 - ...
-- [ ] Every rule in CLAUDE.md's "Rules every change follows" holds for this milestone's work
-- [ ] (Screens) Each screen this milestone built was opened in a real browser at every width the plan needs: phone, desktop or both. Nothing overflows, overlaps or is cut off, the text is readable, it is clear what to do next, and its empty, loading and error states show.
+- [ ] Toda regra de "Regras de toda mudança" do CLAUDE.md vale para o trabalho deste marco
+- [ ] (Screens) Cada tela que este marco construiu foi aberta num navegador real em cada largura que o plano precisa: celular, desktop ou as duas. Nada estoura, se sobrepõe ou é cortado, o texto é legível, está claro o que fazer em seguida, e os estados vazio, carregando e erro aparecem.
 ```
 
-Leave out the "Screens" box for an app without screens. It is about the screens that were really built: the reviewer looks at them as a person would, and does not compare them with the mockups.
+Deixe de fora a caixa "Screens" para um app sem telas. Ela é sobre as telas que foram realmente construídas: o revisor as olha como uma pessoa olharia, e não as compara com os mockups.
 
-The reviewer writes each finding as a failing test and a new task. It does not fix anything itself. A finding that only a person can see, such as two things that look misaligned, becomes a task with a clear description and a screenshot path in place of a failing test.
+O revisor escreve cada achado como um teste que falha e uma nova tarefa. Ele não corrige nada sozinho. Um achado que só uma pessoa consegue ver, como duas coisas desalinhadas, vira uma tarefa com uma descrição clara e o caminho de uma captura de tela no lugar de um teste que falha.

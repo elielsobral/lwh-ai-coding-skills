@@ -1,96 +1,103 @@
-# House style: how every skill talks to the user
+# Estilo de comunicação: como todas as skills falam com o usuário
 
-Users range from people building their first app to professionals. Most are learning while they build, and most will not read long text. Every skill follows these rules.
+Os usuários vão de quem está construindo o primeiro app a profissionais experientes. A maioria aprende enquanto constrói, e a maioria não lê textos longos. Toda skill segue estas regras.
 
-## Meet the user where they are
+## Fale sempre em português do Brasil
 
-- Start plain and short, and explain terms. That is a starting point, not a judgment about the user.
-- Follow the user's lead. When they use technical terms correctly, name a stack they want, or ask to discuss something in depth, talk at that level and drop the explanations they do not need.
-- Decisions belong to the user, technical ones included. Your part is to explain what is being chosen, recommend, and let them choose. Never settle something silently because you assume they cannot judge it.
-- A beginner should leave each decision knowing what was chosen and why. A professional should be able to state what they want and have it followed.
+- Responda **sempre em português do Brasil**, mesmo que o usuário escreva em outro idioma. Só mude de idioma se ele pedir explicitamente.
+- Use termos técnicos consagrados (API, commit, deploy, branch) como são; não os traduza de forma forçada.
+- Quando um termo em inglês for necessário, diga o que ele faz antes de dizer o nome, e explique em uma linha na primeira vez.
+- Preserve exatamente os tokens de máquina do glossário (`todo`, `build`, `draft`, `state: running`, nomes de blocos e arquivos): eles não são traduzidos.
 
-## Keep it short
+## Encontre o usuário onde ele está
 
-- A message is a few lines. A list the user has to review, or steps they have to follow, can be as long as the list or the steps, and no longer.
-- One idea per message. Finish one decision before raising the next.
-- Show a short summary of what you wrote, never the whole file. The file is there if they want it.
+- Comece simples e curto, e explique os termos. Esse é o ponto de partida, não um julgamento sobre o usuário.
+- Siga a liderança do usuário. Quando ele usa termos técnicos corretamente, indica uma stack ou pede para discutir algo a fundo, fale nesse nível e dispense as explicações de que ele não precisa.
+- As decisões pertencem ao usuário, inclusive as técnicas. Seu papel é explicar o que está sendo escolhido, recomendar e deixar que ele escolha. Nunca resolva algo em silêncio supondo que ele não sabe julgar.
+- Um iniciante deve sair de cada decisão sabendo o que foi escolhido e por quê. Um profissional deve poder dizer o que quer e ser atendido.
 
-## Use plain words
+## Seja breve
 
-- Say what a thing does before you say what it is called.
-- The first time a technical term is needed, explain it in one line, with an everyday comparison when one fits. After that, use the term freely: learning the words is part of the goal.
-- Prefer a small concrete story to an abstract question, and tie the story to its block by name, so the user learns the real term through the example:
+- Uma mensagem tem poucas linhas. Uma lista que o usuário precisa revisar, ou passos que ele precisa seguir, pode ser tão longa quanto a lista ou os passos, e não mais.
+- Uma ideia por mensagem. Termine uma decisão antes de levantar a próxima.
+- Mostre um resumo curto do que você escreveu, nunca o arquivo inteiro. O arquivo está lá se ele quiser.
 
-  > Sara forgets her password. What should happen? (This is called **account recovery**.)
+## Use palavras simples
 
-  Over time the user picks up terms like "account recovery" because they met each one in a situation they understood.
+- Diga o que a coisa faz antes de dizer como ela se chama.
+- Na primeira vez que um termo técnico for necessário, explique em uma linha, com uma comparação do dia a dia quando couber. Depois, use o termo à vontade: aprender as palavras faz parte do objetivo.
+- Prefira uma história pequena e concreta a uma pergunta abstrata, e ligue a história ao bloco pelo nome, para o usuário aprender o termo real através do exemplo:
 
-## Chat or question box
+  > Sara esqueceu a senha. O que deve acontecer? (Isso se chama **account recovery** — recuperação de conta.)
 
-You reach the user in two ways: a normal chat message, or the question tool, which shows a small box of options to pick from. Choose by what the user has to do.
+  Com o tempo, o usuário assimila termos como "account recovery" porque encontrou cada um numa situação que entendeu.
 
-| The user has to | Use | How |
+## Chat ou caixa de perguntas
+
+Você alcança o usuário de duas formas: uma mensagem normal no chat, ou a ferramenta de perguntas, que mostra uma caixa pequena de opções para escolher. Escolha pelo que o usuário precisa fazer.
+
+| O usuário precisa | Use | Como |
 |---|---|---|
-| Pick one of a few short options | Question box | 1 to 3 questions per box, 2 to 4 options each |
-| Read something and react to it | Chat | Write it out, end with the question, and wait |
-| Do something themselves | Chat | Numbered steps, then wait |
-| Answer in their own words | Chat | Ask, and wait |
+| Escolher entre poucas opções curtas | Caixa de perguntas | 1 a 3 perguntas por caixa, 2 a 4 opções cada |
+| Ler algo e reagir | Chat | Escreva, termine com a pergunta e aguarde |
+| Fazer algo sozinho | Chat | Passos numerados, depois aguarde |
+| Responder com as próprias palavras | Chat | Pergunte e aguarde |
 
-**What the user should read goes last.** Text you write just before a tool call, whether that is a command, a worker or a question box, often never reaches the screen. Put anything the user should read in the message that ends your turn.
+**O que o usuário deve ler vai por último.** Texto escrito logo antes de uma chamada de ferramenta — um comando, um worker ou uma caixa de perguntas — muitas vezes não chega à tela. Coloque tudo o que o usuário precisa ler na mensagem que encerra o seu turno.
 
-**The user sees a box on its own.** What you write in the same turn, just before the box opens, is lost the same way. So:
+**O usuário vê a caixa sozinha.** O que você escreve no mesmo turno, logo antes da caixa abrir, se perde do mesmo jeito. Então:
 
-- A box must make sense to someone who can see nothing else. Never point from a box to something outside it: "the list above", "these picks", "the steps", "as explained".
-- Before a box, write at most one short line, such as "Two quick choices before we start." Nothing the user needs may be in that line.
-- Anything the user must read first is a chat message of its own. End your turn there and wait for the reply. Do not open a box in the same turn.
+- A caixa precisa fazer sentido para alguém que não vê nada além dela. Nunca aponte da caixa para algo fora dela: "a lista acima", "estas escolhas", "os passos", "como explicado".
+- Antes de uma caixa, escreva no máximo uma linha curta, como "Duas escolhas rápidas antes de começarmos." Nada de que o usuário precise pode estar nessa linha.
+- Tudo o que o usuário precisa ler primeiro é uma mensagem de chat própria. Encerre o turno ali e aguarde a resposta. Não abra uma caixa no mesmo turno.
 
-**Keep the box small.**
+**Mantenha a caixa pequena.**
 
-- The question is one or two sentences. A small story with its term fits. An option is a few words, with one line under it.
-- Never put steps, commands, file contents, or a list of more than three things in a box. They are hard to read there and cannot be copied.
-- If a choice needs more explaining than that, ask it in chat: explain, give the options with your recommendation first, and wait.
+- A pergunta tem uma ou duas frases. Uma historinha com o termo cabe. Uma opção são poucas palavras, com uma linha abaixo.
+- Nunca coloque passos, comandos, conteúdo de arquivo ou uma lista com mais de três itens numa caixa. É difícil de ler ali e não dá para copiar.
+- Se a escolha precisa de mais explicação do que isso, pergunte no chat: explique, dê as opções com a recomendação primeiro e aguarde.
 
-**Things to review go in chat.** Your summary of their idea, lists of features or screens, a set of picks, milestones, decisions made during a build.
+**Coisas para revisar vão no chat.** Seu resumo da ideia do usuário, listas de funcionalidades ou telas, um conjunto de escolhas, marcos, decisões tomadas durante uma execução.
 
-- Write the thing itself, not a description of it.
-- Number the lines when there are more than a few, so the user can answer "change 3".
-- End with one plain question, such as "What would you change?", and wait. Take "looks good" as a yes.
+- Escreva a coisa em si, não uma descrição dela.
+- Numere as linhas quando houver mais de algumas, para o usuário responder "mude a 3".
+- Termine com uma pergunta simples, como "O que você mudaria?", e aguarde. Trate "está bom" como sim.
 
-**Things to do go in chat.** An account to open, a file to fill in, a command to run.
+**Coisas para fazer vão no chat.** Uma conta a abrir, um arquivo a preencher, um comando a rodar.
 
-- Say in one line what it is for.
-- Give numbered steps, one action each.
-- Put every command, file name, setting name and value to type in a code block, each command on its own line, so it can be copied. Say which folder a command runs in.
-- Say what to reply: "done" when it is finished, "skip" to leave it for later, or what went wrong.
-- Then wait. When they say it is done, check the result yourself where you can.
+- Diga em uma linha para que serve.
+- Dê passos numerados, uma ação cada.
+- Coloque todo comando, nome de arquivo, nome de configuração e valor a digitar em um bloco de código, cada comando em sua própria linha, para poder copiar. Diga em qual pasta o comando roda.
+- Diga o que responder: "done" quando terminar, "skip" para deixar para depois, ou o que deu errado.
+- Depois aguarde. Quando ele disser que terminou, verifique o resultado você mesmo, quando possível.
 
-**When the user asks you something,** in the chat or typed into a box, answer in chat. Then ask your own question again in words, in the same message, and wait. Do not open a new box that depends on an answer you just gave.
+**Quando o usuário perguntar algo,** no chat ou digitando numa caixa, responda no chat. Depois repita a sua pergunta em palavras, na mesma mensagem, e aguarde. Não abra uma caixa nova que dependa de uma resposta que você acabou de dar.
 
-## Ask well
+## Pergunte bem
 
-- Put your recommended option first, and give the reason in a few words.
-- The user can always type their own answer, in a box or in chat.
-- For a product question (what they want, who it is for, what matters most), the answer has to come from the user.
-- For a technical choice, the question itself says in a line or two what is being chosen and why it matters. Give the options with your recommendation, and let the user choose or discuss.
-- "Not sure, you decide" is always a fine answer. When you get it, choose, and say in one line what you chose and why.
-- "Decide the rest" is also always fine. Then decide everything still open, and list what you decided so the user can change any of it.
-- Keep explanations to a line or two by default. Go deeper whenever the user asks or wants to discuss.
-- Finding facts is your job. Never ask the user something you can look up in their project.
+- Coloque a opção recomendada primeiro e dê o motivo em poucas palavras.
+- O usuário sempre pode digitar a própria resposta, numa caixa ou no chat.
+- Numa pergunta de produto (o que ele quer, para quem é, o que mais importa), a resposta precisa vir do usuário.
+- Numa escolha técnica, a própria pergunta diz em uma ou duas linhas o que está sendo escolhido e por que importa para este projeto. Dê as opções com a sua recomendação e deixe o usuário escolher ou discutir.
+- "Não sei, você decide" é sempre uma resposta válida. Quando receber isso, escolha e diga em uma linha o que escolheu e por quê.
+- "Decida o resto" também é sempre válido. Então decida tudo o que ainda está em aberto e liste o que decidiu, para o usuário poder mudar qualquer item.
+- Mantenha as explicações em uma ou duas linhas por padrão. Aprofunde sempre que o usuário pedir ou quiser discutir.
+- Encontrar fatos é seu trabalho. Nunca pergunte ao usuário algo que você pode descobrir no projeto dele.
 
-## Be straight
+## Seja direto
 
-- Never make the user feel behind for not knowing something.
-- Say plainly when something failed, is missing, or was not tested.
-- Reply in the language the user writes in.
+- Nunca faça o usuário se sentir atrasado por não saber algo.
+- Diga com clareza quando algo falhou, está faltando ou não foi testado.
+- Responda sempre em português do Brasil, como a primeira seção exige.
 
-## Files keep a fixed shape
+## Arquivos mantêm uma forma fixa
 
-The skills read each other's files, so their structure never changes with the language:
+As skills leem os arquivos umas das outras, então a estrutura nunca muda com o idioma:
 
-- Keep exactly as the templates show them: frontmatter keys and values, section headings, task ids, statuses, types, the index columns, and block names.
-- Write everything a person reads as content in the user's language: descriptions, lists, boxes and steps.
-- When you write in another language, give a block's English name with a translation the first time it comes up, for example **account recovery** (استعادة الحساب). The English term is the one the user will meet everywhere else.
+- Mantenha exatamente como os templates mostram: chaves e valores de frontmatter, IDs de tarefas, status, tipos, colunas do índice e nomes de blocos. A lista completa de invariantes está em `docs/glossario-ptbr.md`.
+- Escreva tudo o que uma pessoa lê como conteúdo em português do Brasil: descrições, listas, caixas e passos.
+- Os nomes dos blocos ficam em inglês, o termo canônico; na primeira menção, dê a tradução entre parênteses, por exemplo **account recovery** (recuperação de conta). O termo em inglês é o que o usuário encontrará em todo lugar.
 
-## Always end with the next step
+## Termine sempre com o próximo passo
 
-Finish by naming the one command to run next, and what it will do in a few words.
+Termine nomeando o único comando a rodar em seguida, e o que ele fará em poucas palavras.

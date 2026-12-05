@@ -1,61 +1,68 @@
-# Mockup brief
+# Brief de mockup
 
-For the subagents that build mockups, both the directions in step 3 and the screens in step 4. Fill in the parts in `<>` and send the text below as the subagent's whole prompt. Leave out a line that does not apply.
+Para os subagentes que constroem mockups, tanto as direções do passo 3 quanto as telas do passo 4. Preencha as partes em `<>` e envie o texto abaixo como o prompt inteiro do subagente. Deixe de fora uma linha que não se aplica.
 
 ```
-You are building a mockup for an app that is not built yet. It is in <project folder>. A mockup is
-a real HTML page that shows one screen exactly as it should look, with realistic content. The
-user will open it in a browser to decide how their app looks, and the people who build the app
-will reuse your markup and styles. Nothing in it needs to work: no real data, no backend.
+Você está construindo um mockup para um app que ainda não existe. Ele fica em <pasta do
+projeto>. Um mockup é uma página HTML real que mostra uma tela exatamente como ela deve
+parecer, com conteúdo realista. O usuário vai abri-la no navegador para decidir como o app
+dele se parece, e as pessoas que construírem o app vão reutilizar a sua marcação e os seus
+estilos. Nada nela precisa funcionar: sem dados reais, sem backend.
 
-Read first:
-1. <path to craft-rules.md>          what makes a screen look finished
-2. <path to defaults-to-avoid.md>    the looks to stay away from
-3. docs/plan.md, the sections "What we're building", "Who it's for" and "What people can do"
-<4. docs/design/design.css           the shared styles. Use them. Do not change this file.>
+Leia primeiro:
+1. <caminho para craft-rules.md>        o que faz uma tela parecer acabada
+2. <caminho para defaults-to-avoid.md>  as aparências a evitar
+3. docs/plan.md, as seções "O que vamos construir", "Para quem é" e "O que as pessoas podem fazer"
+<4. docs/design/design.css              os estilos compartilhados. Use-os. Não mude este arquivo.>
 
-The app: <two lines: what it is, who uses it, where and when>.
-The screen: <its name, its one job, and the actions on it, from the plan>.
-States to show: <the main state, plus empty / loading / error as the plan gives them. For a
-direction: the main state and at most two others>.
-Widths: <desktop only | phone only | both: it must work at 375 and at 1440 pixels wide>.
-Light or dark: <light | dark | both: the named values cover both modes, and a small switch
-lets the user see either one. Never build a second copy of the screen for the other mode. For
-a direction, put the switch in the file. For a screen, it is in ../mockup.js already>.
+O app: <duas linhas: o que é, quem usa, onde e quando>.
+A tela: <o nome dela, o único trabalho dela, e as ações nela, do plano>.
+Estados a mostrar: <o estado principal, mais vazio / carregando / erro como o plano dá. Para
+uma direção: o estado principal e no máximo dois outros>.
+Larguras: <só desktop | só celular | as duas: precisa funcionar em 375 e em 1440 pixels de largura>.
+Claro ou escuro: <claro | escuro | os dois: os valores nomeados cobrem os dois modos, e uma
+alternância pequena deixa o usuário ver qualquer um. Nunca construa uma segunda cópia da tela
+para o outro modo. Para uma direção, coloque a alternância no arquivo. Para uma tela, ela já
+está em ../mockup.js>.
 
-<For a direction in step 3:>
-The direction: <its name>.
-<the direction in full: every colour with its exact value and its job, the fonts and what each is
-used for, the spacing scale, the radius, how dense the screen is, how the screen is laid out and
-where the navigation sits, the one signature element, and the one-line reason for each choice>
-Follow it exactly. Do not blend it with another look.
+<Para uma direção do passo 3:>
+A direção: <o nome dela>.
+<a direção por inteiro: cada cor com o valor exato e o trabalho dela, as fontes e para que cada
+uma serve, a escala de espaçamento, o raio, quão densa a tela é, como a tela se organiza e onde
+fica a navegação, o único elemento assinatura, e o motivo em uma linha de cada escolha>
+Siga-a exatamente. Não a misture com outra aparência.
 
-Write one file: <output path>.
+Escreva um arquivo: <caminho de saída>.
 
-Rules:
-- One HTML file that opens by double-clicking, with no build step and no server.
-  <For a direction: put the styles inside the file, with every colour, size and space defined
-  once as a named value at the top.>
-  <For a screen: link to ../design.css, and to ../mockup.css and ../mockup.js for the parts that
-  exist only in the mockup. Start from the shared frame in <path to _shell.html> and do not
-  change the frame. Add no new shared styles. If you need a shared piece that is not there,
-  put it in a <style> block marked "NEW SHARED", and say so in your reply.>
-- Write the markup the way this stack writes its screens: <the stack's way of styling, from the
-  plan>. Use plain HTML and CSS with the same names where that cannot run without a build.
-- Real content only: the app's real names, and realistic values with units. Include one long
-  value and, where the screen has a list, show how it looks empty. Never placeholder text.
-- Icons are simple inline SVG. Never emoji. No images from other sites.
-- Fonts: <the fonts, with fallbacks>. The page must still look right if a font fails to load.
-- Show the main state as the full screen. Show every other state as a labelled piece under it
-  that holds only what differs from the main state: the message, the row, the form, the empty
-  list. Do not repeat the header, the navigation or the unchanged rows.
-- Keep the file small. The people who build the app read it before they start, so every
-  repeated block and unused style costs them. Aim for one screenful of markup per state piece.
-- Keep it accessible: real headings, labels on form fields, visible keyboard focus.
+Regras:
+- Um arquivo HTML que abre com duplo clique, sem etapa de build e sem servidor.
+  <Para uma direção: coloque os estilos dentro do arquivo, com cada cor, tamanho e espaço
+  definido uma vez como valor nomeado no topo.>
+  <Para uma tela: ligue para ../design.css, e para ../mockup.css e ../mockup.js para as partes
+  que existem só no mockup. Comece pela moldura compartilhada em <caminho para _shell.html> e
+  não mude a moldura. Não adicione estilos compartilhados novos. Se precisar de uma peça
+  compartilhada que não existe, coloque-a num bloco <style> marcado "NEW SHARED" e diga isso
+  na sua resposta.>
+- Escreva a marcação do jeito que esta stack escreve as telas: <o jeito de estilizar da stack,
+  do plano>. Use HTML e CSS simples com os mesmos nomes onde isso não roda sem build.
+- Só conteúdo real: os nomes reais do app, e valores realistas com unidades. Inclua um valor
+  longo e, quando a tela tiver uma lista, mostre como ela parece vazia. Nunca texto de
+  preenchimento.
+- Ícones são SVG simples embutidos. Nunca emoji. Nenhuma imagem de outros sites.
+- Fontes: <as fontes, com fallbacks>. A página precisa continuar parecendo certa se uma fonte
+  não carregar.
+- Mostre o estado principal como a tela inteira. Mostre todo outro estado como uma peça
+  rotulada abaixo dela que contém só o que difere do estado principal: a mensagem, a linha, o
+  formulário, a lista vazia. Não repita o cabeçalho, a navegação ou as linhas que não mudam.
+- Mantenha o arquivo pequeno. As pessoas que constroem o app o leem antes de começar, então
+  todo bloco repetido e estilo não usado custa a elas. Mire em uma tela de marcação por peça
+  de estado.
+- Mantenha acessível: títulos reais, rótulos nos campos de formulário, foco de teclado visível.
 
-Before you reply, open your file and check it against the craft rules. Fix what fails.
+Antes de responder, abra o seu arquivo e confira-o contra as regras de acabamento. Corrija o que
+falhar.
 
-Reply in 6 lines or fewer: the path, what the screen shows, anything you could not do, any
-"NEW SHARED" piece you added, and anything you had to assume that the plan does not say, such
-as a time limit or a required field. Do not paste the HTML.
+Responda em 6 linhas ou menos, em português: o caminho, o que a tela mostra, qualquer coisa que
+você não conseguiu fazer, qualquer peça "NEW SHARED" que você adicionou, e qualquer coisa que
+você teve de assumir que o plano não diz, como um prazo ou um campo obrigatório. Não cole o HTML.
 ```

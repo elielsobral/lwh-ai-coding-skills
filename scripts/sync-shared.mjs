@@ -1,12 +1,12 @@
-// Copies every file in shared/ into each skill folder of each plugin.
+// Copia cada arquivo de shared/ para a pasta de cada skill de cada plugin.
 //
-//   node scripts/sync-shared.mjs           write the copies
-//   node scripts/sync-shared.mjs --check   exit 1 if any copy is missing or out of date
+//   node scripts/sync-shared.mjs           grava as cópias
+//   node scripts/sync-shared.mjs --check   sai com 1 se alguma cópia estiver faltando ou desatualizada
 //
-// A skill can be installed on its own (for example with `npx skills add`), and then it can read
-// only its own folder. So anything several skills need is kept once in shared/ and copied into
-// every skill. Edit the file in shared/, then run this.
-// Line endings are ignored when comparing, so a Windows checkout does not look out of date.
+// Uma skill pode ser instalada sozinha (por exemplo com `npx skills add`), e então ela lê apenas
+// a própria pasta. Por isso tudo o que várias skills precisam fica uma vez em shared/ e é copiado
+// para cada skill. Edite o arquivo em shared/, depois rode este script.
+// Fins de linha são ignorados na comparação, para um checkout no Windows não parecer desatualizado.
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -27,44 +27,44 @@ const files = readdirSync(sharedDir, { withFileTypes: true }).filter((d) => d.is
 let stale = 0;
 
 for (const file of files) {
-  const note = `<!-- Copied from shared/${file} by scripts/sync-shared.mjs. Edit that file, not this one. -->\n\n`;
+  const note = `<!-- Copiado de shared/${file} por scripts/sync-shared.mjs. Edite aquele arquivo, não este. -->\n\n`;
   const content = note + norm(readFileSync(join(sharedDir, file), 'utf8'));
   for (const skillDir of skillDirs) {
     const target = join(root, skillDir, file);
     const current = existsSync(target) ? norm(readFileSync(target, 'utf8')) : null;
     if (current === content) continue;
     stale++;
-    if (check) console.log(`Out of date: ${skillDir}/${file}`);
+    if (check) console.log(`Desatualizado: ${skillDir}/${file}`);
     else {
       writeFileSync(target, content);
-      console.log(`Wrote ${skillDir}/${file}`);
+      console.log(`Gravado ${skillDir}/${file}`);
     }
   }
 }
 
-// Frontmatter that a strict YAML parser accepts. Claude Code reads it leniently, but
-// `npx skills` skips a skill whose frontmatter does not parse, for example a value with
-// ": " in it that is not in quotes.
+// Frontmatter que um parser YAML estrito aceita. O Claude Code lê de forma tolerante, mas
+// o `npx skills` pula uma skill cujo frontmatter não faz parse, por exemplo um valor com
+// ": " que não está entre aspas.
 let badFrontmatter = 0;
 for (const skillDir of skillDirs) {
   const name = skillDir.split('/').pop();
   const text = norm(readFileSync(join(root, skillDir, 'SKILL.md'), 'utf8'));
   const block = text.match(/^---\n([\s\S]*?)\n---\n/);
   const problems = [];
-  if (!block) problems.push('no frontmatter');
+  if (!block) problems.push('sem frontmatter');
   else {
     const fields = Object.fromEntries(block[1].split('\n').map((l) => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 1).trim()]));
-    if (fields.name !== name) problems.push(`name is "${fields.name}", not the folder name "${name}"`);
-    if (!fields.description) problems.push('no description');
+    if (fields.name !== name) problems.push(`name é "${fields.name}", não o nome da pasta "${name}"`);
+    if (!fields.description) problems.push('sem description');
     for (const [key, value] of Object.entries(fields)) {
-      if (!/^["']/.test(value) && value.includes(': ')) problems.push(`${key} has ": " and is not in quotes`);
+      if (!/^["']/.test(value) && value.includes(': ')) problems.push(`${key} tem ": " e não está entre aspas`);
     }
   }
   if (problems.length) {
     badFrontmatter++;
-    console.log(`Frontmatter in ${skillDir}/SKILL.md: ${problems.join('; ')}`);
+    console.log(`Frontmatter em ${skillDir}/SKILL.md: ${problems.join('; ')}`);
   }
 }
 
 if (badFrontmatter || (check && stale)) process.exit(1);
-if (!stale) console.log(`All shared files are up to date in ${skillDirs.length} skills, and every frontmatter is valid.`);
+if (!stale) console.log(`Todos os arquivos de shared estão atualizados nas ${skillDirs.length} skills, e todo frontmatter é válido.`);
