@@ -1,1903 +1,1903 @@
 {
   "parts": [
     {
-      "name": "Plan before you build",
+      "name": "Planeje antes de construir",
       "blocks": [
         {
           "name": "Plan first",
-          "what": "Write down what the app should do before any code is written, so the build has a clear target",
-          "applies": "every app",
+          "what": "Anote o que o app deve fazer antes de escrever qualquer código, para a construção ter um alvo claro",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "practice"
         },
         {
           "name": "MVP",
-          "what": "Build the smallest version that is useful, and add the rest once it works",
-          "applies": "every app",
+          "what": "Construa a menor versão que é útil, e adicione o resto quando ela funcionar",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "practice"
         }
       ]
     },
     {
-      "name": "Set up the project right",
+      "name": "Configure o projeto bem",
       "blocks": [
         {
           "name": "Git",
-          "what": "Keeps a history of every change, so any mistake can be undone",
-          "applies": "every app",
+          "what": "Mantém um histórico de toda mudança, para qualquer erro poder ser desfeito",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "setup",
           "proof": "test",
-          "check": "The project is a git repository, with its first commit on the work branch, not on the main branch."
+          "check": "O projeto é um repositório git, com o primeiro commit na branch de trabalho, não na branch principal."
         },
         {
           "name": "Branches",
-          "what": "A separate line of work, so changes can be tried without touching the main version",
-          "applies": "every app",
+          "what": "Uma linha de trabalho separada, para mudanças serem testadas sem tocar na versão principal",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "setup",
           "proof": "test",
-          "check": "Build work happens on a branch, not directly on the main branch."
+          "check": "O trabalho de construção acontece numa branch, não diretamente na branch principal."
         },
         {
           "name": "venv",
-          "what": "Gives a Python project its own set of packages, separate from every other project",
-          "applies": "the project uses Python",
+          "what": "Dá a um projeto Python o próprio conjunto de pacotes, separado de todo outro projeto",
+          "applies": "o projeto usa Python",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "setup",
           "proof": "test",
-          "check": "Packages install into an environment that belongs to this project only, and a fresh install from the requirements file works."
+          "check": "Os pacotes são instalados num ambiente que pertence só a este projeto, e uma instalação limpa a partir do arquivo de requisitos funciona."
         },
         {
           "name": "Env vars",
-          "what": "Settings that change per machine, such as keys and addresses, live outside the code",
-          "applies": "every app",
+          "what": "Configurações que mudam por máquina, como chaves e endereços, ficam fora do código",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "setup",
           "proof": "test",
-          "check": "Settings that differ per machine come from the environment, and the app starts from the example env file once its values are filled in."
+          "check": "Configurações que diferem por máquina vêm do ambiente, e o app inicia a partir do arquivo env de exemplo depois que os valores são preenchidos."
         },
         {
           "name": "Secrets",
-          "what": "Keys and passwords are kept out of the code, out of git and out of logs",
-          "applies": "every app",
+          "what": "Chaves e senhas ficam fora do código, do git e dos logs",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "setup",
           "proof": "test",
-          "check": "The real env file is ignored by git, the app reads every key and password from the environment, and the example env file holds no real values."
+          "check": "O arquivo env real é ignorado pelo git, o app lê toda chave e senha do ambiente, e o arquivo env de exemplo não contém valores reais."
         }
       ]
     },
     {
-      "name": "Build with AI",
+      "name": "Construa com IA",
       "blocks": [
         {
           "name": "CLAUDE.md",
-          "what": "A file of project rules that the AI reads at the start of every session",
-          "applies": "every app",
+          "what": "Um arquivo de regras do projeto que a IA lê no início de toda sessão",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "setup",
           "proof": "test",
-          "check": "CLAUDE.md exists, names the one check command, links to docs/plan.md, and lists the \"Rules every change follows\". The check command runs lint, type checks where the language has them, and every test, and it passes."
+          "check": "O CLAUDE.md existe, nomeia o único comando de verificação, liga para docs/plan.md e lista as \"Regras de toda mudança\". O comando de verificação roda lint, checagem de tipos onde a linguagem tem, e todos os testes, e passa."
         },
         {
           "name": "Agent memory",
-          "what": "Notes an AI assistant keeps between sessions, so it remembers facts about you or the project",
-          "applies": "the term comes up",
+          "what": "Notas que um assistente de IA mantém entre sessões, para lembrar fatos sobre você ou o projeto",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Skills",
-          "what": "A packaged set of instructions an AI assistant follows to do one job the same way each time",
-          "applies": "the term comes up",
+          "what": "Um conjunto empacotado de instruções que um assistente de IA segue para fazer um trabalho do mesmo jeito toda vez",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         }
       ]
     },
     {
-      "name": "Keep the code clean",
+      "name": "Mantenha o código limpo",
       "blocks": [
         {
           "name": "Modularity",
-          "what": "Split the code into small parts that each do one job",
-          "applies": "every app",
+          "what": "Divida o código em partes pequenas, cada uma com um trabalho",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "review",
-          "check": "Each file has one job that can be said in one line, and no file has become a catch-all."
+          "check": "Cada arquivo tem um trabalho que cabe em uma linha, e nenhum arquivo virou um balde de tudo."
         },
         {
           "name": "Separation",
-          "what": "Separation of concerns: keep the screens, the business rules and the data access in separate places",
-          "applies": "every app",
+          "what": "Separação de responsabilidades: mantenha as telas, as regras de negócio e o acesso a dados em lugares separados",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "review",
-          "check": "Screen code, business rules and data access live in separate places, and the rules can be tested without the screen."
+          "check": "Código de tela, regras de negócio e acesso a dados vivem em lugares separados, e as regras podem ser testadas sem a tela."
         }
       ]
     },
     {
-      "name": "How your app fits together",
+      "name": "Como o app se encaixa",
       "blocks": [
         {
           "name": "Frontend & backend",
-          "what": "The frontend is what runs on the user's screen; the backend is what runs on the server",
-          "applies": "the term comes up",
+          "what": "O frontend é o que roda na tela do usuário; o backend é o que roda no servidor",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "API",
-          "what": "A set of requests one program can send another, with agreed answers",
-          "applies": "the term comes up",
+          "what": "Um conjunto de pedidos que um programa pode enviar a outro, com respostas combinadas",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Webhooks",
-          "what": "Another service calls your app when something happens there, such as a completed payment",
-          "applies": "another service must tell the app when something happens, such as a payment",
+          "what": "Outro serviço chama o seu app quando algo acontece lá, como um pagamento concluído",
+          "applies": "outro serviço precisa avisar o app quando algo acontece, como um pagamento",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A webhook with a missing or wrong signature is refused, and the same webhook delivered twice has the effect of one."
+          "check": "Um webhook com assinatura ausente ou errada é recusado, e o mesmo webhook entregue duas vezes tem o efeito de um."
         },
         {
           "name": "HTTP status codes",
-          "what": "The number every web answer carries to say whether the request worked, and if not, why",
-          "applies": "the app has an API",
+          "what": "O número que toda resposta web carrega para dizer se o pedido funcionou e, se não, por quê",
+          "applies": "o app tem uma API",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Errors return the matching status code (not found, not allowed, bad input), never a success code with an error inside."
+          "check": "Erros retornam o código de status correspondente (não encontrado, não permitido, entrada inválida), nunca um código de sucesso com um erro dentro."
         },
         {
           "name": "Cookies",
-          "what": "Small pieces of data a website stores in the browser, often to remember who is logged in",
-          "applies": "the term comes up",
+          "what": "Pequenas porções de dados que um site guarda no navegador, muitas vezes para lembrar quem está logado",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         }
       ]
     },
     {
-      "name": "In front of your code",
+      "name": "Na frente do seu código",
       "blocks": [
         {
           "name": "Middleware",
-          "what": "Code that runs on every request before it reaches a feature, such as a login check",
-          "applies": "the term comes up",
+          "what": "Código que roda em todo pedido antes de ele chegar a uma funcionalidade, como uma verificação de login",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Edge front door",
-          "what": "A service in front of your server that filters bad traffic and serves the app close to users",
-          "applies": "the app is going live on the internet",
+          "what": "Um serviço na frente do seu servidor que filtra tráfego ruim e entrega o app perto dos usuários",
+          "applies": "o app vai ao ar na internet",
           "stage": "go-live",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Data: store it well",
+      "name": "Dados: guarde bem",
       "blocks": [
         {
           "name": "Databases",
-          "what": "Store the app's data so it survives restarts and can be searched",
-          "applies": "the app stores data",
+          "what": "Guarde os dados do app para sobreviverem a reinícios e poderem ser buscados",
+          "applies": "o app guarda dados",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Data that must last is stored in a database and is still there after the app restarts."
+          "check": "Dados que precisam durar ficam num banco de dados e continuam lá depois que o app reinicia."
         },
         {
           "name": "JSON",
-          "what": "A plain-text format for structured data that almost every program can read",
-          "applies": "the term comes up",
+          "what": "Um formato de texto simples para dados estruturados que quase todo programa consegue ler",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "SQL",
-          "what": "The language used to ask a relational database for data and to change it",
-          "applies": "the term comes up",
+          "what": "A linguagem usada para pedir dados a um banco relacional e para mudá-los",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Data modeling",
-          "what": "Decide what kinds of things the app stores and how they link together",
-          "applies": "the app stores data",
+          "what": "Decidir quais tipos de coisas o app guarda e como eles se ligam",
+          "applies": "o app guarda dados",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "review",
-          "check": "Each kind of thing is stored once, related things are linked, and no fact is kept in two places that can disagree."
+          "check": "Cada tipo de coisa é guardado uma vez, coisas relacionadas ficam ligadas, e nenhum fato fica em dois lugares que possam discordar."
         },
         {
           "name": "Migrations",
-          "what": "Files that record each change to the database's structure, so every copy can be brought up to date",
-          "applies": "the app uses a database with tables",
+          "what": "Arquivos que registram cada mudança na estrutura do banco, para toda cópia poder ser atualizada",
+          "applies": "o app usa um banco de dados com tabelas",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Every change to the tables is a migration file in the project, and a fresh database built from the migrations works with the app."
+          "check": "Toda mudança nas tabelas é um arquivo de migração no projeto, e um banco novo construído a partir das migrações funciona com o app."
         },
         {
           "name": "Transactions",
-          "what": "Group several changes so they all happen together, or none do",
-          "applies": "one action changes several records that must stay in step",
+          "what": "Agrupe várias mudanças para todas acontecerem juntas, ou nenhuma",
+          "applies": "uma ação muda vários registros que precisam ficar em sincronia",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "When a save with several steps fails partway, none of its steps stay saved. A test forces the failure."
+          "check": "Quando uma gravação com vários passos falha no meio, nenhum dos passos fica gravado. Um teste força a falha."
         },
         {
           "name": "NoSQL",
-          "what": "Databases that store documents or key-value pairs instead of tables",
-          "applies": "the term comes up",
+          "what": "Bancos de dados que guardam documentos ou pares chave-valor em vez de tabelas",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         }
       ]
     },
     {
-      "name": "Security · principles",
+      "name": "Segurança · princípios",
       "blocks": [
         {
           "name": "Threat modeling",
-          "what": "Ask what could go wrong, who might attack, and what would hurt most, before building",
-          "applies": "the app has logins, money or private data",
+          "what": "Perguntar o que poderia dar errado, quem poderia atacar e o que mais doeria, antes de construir",
+          "applies": "o app tem logins, dinheiro ou dados privados",
           "stage": "day-one-if",
           "kind": "practice"
         },
         {
           "name": "Least privilege",
-          "what": "Give every key and account only the access it needs, nothing more",
-          "applies": "the app uses keys, database users or service accounts",
+          "what": "Dar a cada chave e conta apenas o acesso de que precisa, nada mais",
+          "applies": "o app usa chaves, usuários de banco ou contas de serviço",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "review",
-          "check": "Each key and database user can do only what the app needs. No admin or root key is used while the app runs."
+          "check": "Cada chave e usuário de banco consegue fazer só o que o app precisa. Nenhuma chave admin ou root é usada enquanto o app roda."
         },
         {
           "name": "Secure defaults",
-          "what": "When a setting is missing, the app picks the safe choice",
-          "applies": "every app",
+          "what": "Quando falta uma configuração, o app escolhe a opção segura",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "With a setting missing, the app takes the safe path: debug mode off, new things private, access refused."
+          "check": "Com uma configuração faltando, o app toma o caminho seguro: modo debug desligado, coisas novas privadas, acesso recusado."
         },
         {
           "name": "Secret rotation",
-          "what": "Replace keys on a schedule, and at once if one may have leaked",
-          "applies": "the app is live and uses long-lived keys",
+          "what": "Trocar chaves numa agenda e, de imediato, se uma pode ter vazado",
+          "applies": "o app está ao vivo e usa chaves de longa duração",
           "stage": "with-users",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Security · identity",
+      "name": "Segurança · identidade",
       "blocks": [
         {
           "name": "Authentication",
-          "what": "Checking who someone is, usually with a login",
-          "applies": "the app has logins",
+          "what": "Verificar quem alguém é, geralmente com um login",
+          "applies": "o app tem logins",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Pages and actions for logged-in users refuse a visitor who is not logged in, including direct requests that skip the screen."
+          "check": "Páginas e ações para usuários logados recusam um visitante não logado, inclusive pedidos diretos que pulam a tela."
         },
         {
           "name": "Sessions vs JWT",
-          "what": "Two ways to remember a logged-in user: a record on the server, or a signed token the browser holds",
-          "applies": "the term comes up",
+          "what": "Duas formas de lembrar um usuário logado: um registro no servidor, ou um token assinado que o navegador guarda",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "OAuth 2.1",
-          "what": "Let people log in with an account they already have, such as Google, without giving you their password",
-          "applies": "users log in with Google or another provider",
+          "what": "Deixar as pessoas entrar com uma conta que já têm, como Google, sem te dar a senha delas",
+          "applies": "usuários entram com Google ou outro provedor",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Login through the provider works end to end, and the app never sees or stores the provider password."
+          "check": "O login pelo provedor funciona de ponta a ponta, e o app nunca vê nem guarda a senha do provedor."
         },
         {
           "name": "Magic links",
-          "what": "Log in by clicking a one-time link sent by email, with no password",
-          "applies": "users log in with an email link",
+          "what": "Entrar clicando num link de uso único enviado por e-mail, sem senha",
+          "applies": "usuários entram com um link por e-mail",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A login link works once and expires after a short time. A used or expired link shows a clear message."
+          "check": "Um link de login funciona uma vez e expira depois de pouco tempo. Um link usado ou expirado mostra uma mensagem clara."
         },
         {
           "name": "Multi-factor auth",
-          "what": "Ask for a second proof, such as a code from a phone, on top of the password",
-          "applies": "accounts guard money or sensitive data",
+          "what": "Pedir uma segunda prova, como um código do celular, além da senha",
+          "applies": "contas protegem dinheiro ou dados sensíveis",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "API keys",
-          "what": "Secret codes that let other programs use your app's API",
-          "applies": "the app gives keys to its users or to other programs",
+          "what": "Códigos secretos que deixam outros programas usar a API do seu app",
+          "applies": "o app dá chaves aos usuários ou a outros programas",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A new key is shown once and only its hash is stored. A revoked key stops working at once."
+          "check": "Uma chave nova é mostrada uma vez e só o hash dela é guardado. Uma chave revogada para de funcionar na hora."
         },
         {
           "name": "Unified principal",
-          "what": "One way to represent the caller, whether they came in by login or by API key, so every check treats them the same",
-          "applies": "callers arrive in more than one way, such as a login and an API key",
+          "what": "Uma forma de representar quem chamou, tenha vindo por login ou por chave de API, para toda verificação tratá-lo igual",
+          "applies": "os chamadores chegam de mais de uma forma, como login e chave de API",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "CAPTCHA / Turnstile",
-          "what": "A check that tells people from bots on public forms",
-          "applies": "public forms attract bots",
+          "what": "Uma verificação que separa pessoas de robôs em formulários públicos",
+          "applies": "formulários públicos atraem robôs",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Hashing",
-          "what": "Store a one-way fingerprint of a password, never the password itself",
-          "applies": "the app stores passwords",
+          "what": "Guardar uma impressão digital de mão única da senha, nunca a senha em si",
+          "applies": "o app guarda senhas",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Passwords are stored only as salted hashes made by a password-hashing function. No password appears in the database, logs or error messages."
+          "check": "Senhas são guardadas só como hashes com salt feitos por uma função de hash de senha. Nenhuma senha aparece no banco, nos logs ou em mensagens de erro."
         },
         {
           "name": "Brute force",
-          "what": "Stop attackers from guessing passwords by trying again and again",
-          "applies": "users log in with a password",
+          "what": "Impedir atacantes de adivinhar senhas tentando de novo e de novo",
+          "applies": "usuários entram com senha",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Repeated wrong passwords for one account, or from one source, are slowed down or locked out."
+          "check": "Senhas erradas repetidas para uma conta, ou de uma origem, são desaceleradas ou bloqueadas."
         }
       ]
     },
     {
-      "name": "Security · access",
+      "name": "Segurança · acesso",
       "blocks": [
         {
           "name": "Authorization",
-          "what": "Checking what a logged-in user is allowed to do",
-          "applies": "the app has logins",
+          "what": "Verificar o que um usuário logado tem permissão de fazer",
+          "applies": "o app tem logins",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Every action checks on the server that this user may do it. Hiding a button does not count as the check."
+          "check": "Toda ação verifica no servidor que este usuário pode fazê-la. Esconder um botão não conta como verificação."
         },
         {
           "name": "Owner-only access",
-          "what": "Users can see and change only their own things",
-          "applies": "users have their own private data",
+          "what": "Usuários só podem ver e mudar as próprias coisas",
+          "applies": "usuários têm dados privados próprios",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "A logged-in user who asks for another user's item by its id is refused, for reading, changing and deleting."
+          "check": "Um usuário logado que pede o item de outro pelo id é recusado, para ler, mudar e apagar."
         },
         {
           "name": "Role-based access",
-          "what": "Different kinds of users, such as admins and members, get different permissions",
-          "applies": "the app has more than one kind of user, such as admin and member",
+          "what": "Tipos diferentes de usuários, como admins e membros, recebem permissões diferentes",
+          "applies": "o app tem mais de um tipo de usuário, como admin e membro",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Each role can do exactly its allowed actions. A test tries each forbidden action as each role."
+          "check": "Cada papel consegue fazer exatamente as ações permitidas. Um teste tenta cada ação proibida como cada papel."
         }
       ]
     },
     {
-      "name": "Security · web vulns",
+      "name": "Segurança · vulnerabilidades web",
       "blocks": [
         {
           "name": "Input validation",
-          "what": "Check every piece of incoming data on the server before using it",
-          "applies": "the app accepts input from users or other systems",
+          "what": "Verificar cada dado que entra, no servidor, antes de usá-lo",
+          "applies": "o app aceita entrada de usuários ou de outros sistemas",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Every input is checked on the server for type, size and allowed values. Bad input gets a clear error and is never saved."
+          "check": "Toda entrada é verificada no servidor quanto a tipo, tamanho e valores permitidos. Entrada inválida recebe um erro claro e nunca é salva."
         },
         {
           "name": "XSS",
-          "what": "Cross-site scripting: stop text a user typed from running as code in someone else's browser",
-          "applies": "a web app shows text that users typed",
+          "what": "Cross-site scripting: impedir que um texto digitado por um usuário rode como código no navegador de outra pessoa",
+          "applies": "um app web mostra texto que usuários digitaram",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Text containing a script tag, saved by one user, shows as plain text to another user and does not run."
+          "check": "Um texto com uma tag de script, salvo por um usuário, aparece como texto simples para outro e não roda."
         },
         {
           "name": "CSRF",
-          "what": "Cross-site request forgery: stop another site from acting through a logged-in user's browser",
-          "applies": "a web app keeps users logged in with cookies",
+          "what": "Cross-site request forgery: impedir que outro site aja pelo navegador de um usuário logado",
+          "applies": "um app web mantém usuários logados com cookies",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "A request that changes something, sent from another site without the app's token, is refused."
+          "check": "Um pedido que muda algo, enviado de outro site sem o token do app, é recusado."
         },
         {
           "name": "CORS",
-          "what": "Cross-origin resource sharing: decide which other sites may call your API from a browser",
-          "applies": "a browser frontend calls an API at a different address",
+          "what": "Cross-origin resource sharing: decidir quais outros sites podem chamar sua API a partir de um navegador",
+          "applies": "um frontend no navegador chama uma API em outro endereço",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "The API allows only the app's own frontend addresses, and never every site together with logins."
+          "check": "A API permite só os endereços do próprio frontend do app, e nunca todos os sites junto com logins."
         },
         {
           "name": "SSRF",
-          "what": "Server-side request forgery: stop users from making your server fetch internal addresses",
-          "applies": "the server fetches addresses that users supply",
+          "what": "Server-side request forgery: impedir que usuários façam seu servidor buscar endereços internos",
+          "applies": "o servidor busca endereços fornecidos por usuários",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A user-supplied address that points at this machine, a private network or a cloud metadata address is refused."
+          "check": "Um endereço fornecido pelo usuário que aponta para esta máquina, uma rede privada ou um endereço de metadados de nuvem é recusado."
         },
         {
           "name": "SQL injection",
-          "what": "Stop user input from being run as part of a database query",
-          "applies": "the app uses a SQL database",
+          "what": "Impedir que entrada do usuário seja executada como parte de uma consulta ao banco",
+          "applies": "o app usa um banco SQL",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Every query passes user input as parameters. Input containing quotes and SQL words is treated as plain text."
+          "check": "Toda consulta passa a entrada do usuário como parâmetro. Entrada com aspas e palavras SQL é tratada como texto simples."
         },
         {
           "name": "Content Security Policy",
-          "what": "A rule the server sends that tells the browser which scripts and sources a page may load",
-          "applies": "a web app is going live",
+          "what": "Uma regra que o servidor envia dizendo ao navegador quais scripts e fontes uma página pode carregar",
+          "applies": "um app web vai ao ar",
           "stage": "go-live",
           "kind": "checkable"
         },
         {
           "name": "Safe user HTML",
-          "what": "Clean formatted text from users so only harmless tags remain",
-          "applies": "users can post formatted text or HTML",
+          "what": "Limpar texto formatado dos usuários para sobrarem só tags inofensivas",
+          "applies": "usuários podem publicar texto formatado ou HTML",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "User HTML is cleaned to an allowlist of tags before it is shown. Scripts and event handlers are stripped."
+          "check": "O HTML do usuário é limpo para uma lista de tags permitidas antes de ser mostrado. Scripts e manipuladores de evento são removidos."
         },
         {
           "name": "Path & upload safety",
-          "what": "Make sure uploaded files and user-given file names cannot reach places they should not",
-          "applies": "users upload files, or a file path comes from user input",
+          "what": "Garantir que arquivos enviados e nomes de arquivo fornecidos por usuários não alcancem lugares que não deveriam",
+          "applies": "usuários enviam arquivos, ou um caminho de arquivo vem da entrada do usuário",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Uploads are limited by type and size and stored under a generated name, away from the app's source files (in an upload folder inside the project, or a storage service). A file name containing ../ cannot escape the upload folder."
+          "check": "Uploads são limitados por tipo e tamanho e guardados com um nome gerado, longe dos arquivos-fonte do app (numa pasta de upload dentro do projeto, ou num serviço de armazenamento). Um nome de arquivo com ../ não consegue escapar da pasta de upload."
         },
         {
           "name": "Open redirect",
-          "what": "Stop links that bounce users through your site to a stranger's site",
-          "applies": "the app redirects to an address taken from a link, such as after login",
+          "what": "Impedir links que jogam os usuários pelo seu site até um site estranho",
+          "applies": "o app redireciona para um endereço tirado de um link, como depois do login",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A redirect target outside the app's own addresses is ignored."
+          "check": "Um destino de redirecionamento fora dos endereços do próprio app é ignorado."
         }
       ]
     },
     {
-      "name": "Security · data",
+      "name": "Segurança · dados",
       "blocks": [
         {
           "name": "TLS",
-          "what": "Encrypt traffic between the browser and the server; it is the padlock in the address bar",
-          "applies": "the app is going live on the internet",
+          "what": "Criptografar o tráfego entre o navegador e o servidor; é o cadeado na barra de endereço",
+          "applies": "o app vai ao ar na internet",
           "stage": "go-live",
           "kind": "checkable"
         },
         {
           "name": "Encryption at rest",
-          "what": "Encrypt stored data so a stolen disk or backup cannot be read",
-          "applies": "the app stores highly sensitive data",
+          "what": "Criptografar dados guardados para um disco ou backup roubado não poder ser lido",
+          "applies": "o app guarda dados altamente sensíveis",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Secure cookies",
-          "what": "Cookie settings that keep the login cookie away from scripts and other sites",
-          "applies": "a web app keeps users logged in with cookies",
+          "what": "Configurações de cookie que mantêm o cookie de login longe de scripts e de outros sites",
+          "applies": "um app web mantém usuários logados com cookies",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "The login cookie is set with HttpOnly, Secure and SameSite."
+          "check": "O cookie de login é definido com HttpOnly, Secure e SameSite."
         },
         {
           "name": "PII minimization",
-          "what": "Collect only the personal data a feature actually needs",
-          "applies": "the app collects personal data",
+          "what": "Coletar apenas os dados pessoais que uma funcionalidade realmente precisa",
+          "applies": "o app coleta dados pessoais",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "review",
-          "check": "Every personal field the app collects is used by a feature in the plan. Nothing is collected just in case."
+          "check": "Todo campo pessoal que o app coleta é usado por uma funcionalidade do plano. Nada é coletado só por precaução."
         },
         {
           "name": "Security headers",
-          "what": "Extra instructions the server sends that turn on the browser's built-in protections",
-          "applies": "a web app is going live",
+          "what": "Instruções extras que o servidor envia e ligam as proteções embutidas do navegador",
+          "applies": "um app web vai ao ar",
           "stage": "go-live",
           "kind": "checkable"
         },
         {
           "name": "Trusted client IP",
-          "what": "Work out the visitor's real address correctly when the app sits behind a proxy",
-          "applies": "the app sits behind a proxy and uses the visitor's address",
+          "what": "Descobrir o endereço real do visitante corretamente quando o app fica atrás de um proxy",
+          "applies": "o app fica atrás de um proxy e usa o endereço do visitante",
           "stage": "go-live",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Security · abuse & privacy",
+      "name": "Segurança · abuso e privacidade",
       "blocks": [
         {
           "name": "Signed device ID",
-          "what": "A tamper-proof way to recognise a returning visitor who has no account",
-          "applies": "the app must recognise visitors who have no account",
+          "what": "Uma forma à prova de adulteração de reconhecer um visitante recorrente que não tem conta",
+          "applies": "o app precisa reconhecer visitantes que não têm conta",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Honeypot",
-          "what": "A hidden trap, such as a field only bots fill in, that catches automated abuse",
-          "applies": "the app is live and being probed",
+          "what": "Uma armadilha escondida, como um campo que só robôs preenchem, que pega abuso automatizado",
+          "applies": "o app está ao vivo e sendo sondado",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Audit trail",
-          "what": "A record of who changed what and when, for the actions that matter",
-          "applies": "staff change other people's data, or money moves",
+          "what": "Um registro de quem mudou o quê e quando, para as ações que importam",
+          "applies": "a equipe muda dados de outras pessoas, ou dinheiro se move",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Dependency scanning",
-          "what": "Check the packages the app uses against lists of known security problems",
-          "applies": "every app",
+          "what": "Verificar os pacotes que o app usa contra listas de problemas de segurança conhecidos",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "setup",
           "proof": "test",
-          "check": "The check command scans the project's packages for known security problems, and fails when it finds a serious one."
+          "check": "O comando de verificação varre os pacotes do projeto em busca de problemas de segurança conhecidos, e falha quando encontra um sério."
         },
         {
           "name": "Secret scanning",
-          "what": "Search the code and its history for keys or passwords that were committed by mistake",
-          "applies": "every app",
+          "what": "Procurar no código e no histórico por chaves ou senhas commitadas por engano",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "setup",
           "proof": "test",
-          "check": "The check command scans the tracked files and the git history for keys and passwords, and fails when it finds one."
+          "check": "O comando de verificação varre os arquivos rastreados e o histórico do git em busca de chaves e senhas, e falha quando encontra uma."
         },
         {
           "name": "Data retention",
-          "what": "Decide how long personal data is kept, and delete it when the time is up",
-          "applies": "the app keeps personal data over time",
+          "what": "Decidir por quanto tempo dados pessoais são guardados, e apagá-los quando o prazo acaba",
+          "applies": "o app guarda dados pessoais ao longo do tempo",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Consent management",
-          "what": "Ask visitors for permission before tracking them, where the law requires it",
-          "applies": "the app tracks visitors where consent is required",
+          "what": "Pedir permissão aos visitantes antes de rastreá-los, onde a lei exige",
+          "applies": "o app rastreia visitantes onde o consentimento é exigido",
           "stage": "go-live",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Design for failure",
+      "name": "Projete para falhas",
       "blocks": [
         {
           "name": "Design for failure",
-          "what": "Assume outside services will fail, and decide in advance what the app does when they do",
-          "applies": "the app depends on outside services",
+          "what": "Assuma que serviços externos vão falhar, e decida antes o que o app faz quando isso acontece",
+          "applies": "o app depende de serviços externos",
           "stage": "day-one-if",
           "kind": "practice"
         },
         {
           "name": "Bulkheads",
-          "what": "Keep parts of the system apart so one failing part cannot sink the rest",
-          "applies": "one failing part could take down the rest",
+          "what": "Manter partes do sistema separadas para uma parte falhando não afundar o resto",
+          "applies": "uma parte falhando poderia derrubar o resto",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Redundancy",
-          "what": "Run spare copies so one machine failing does not take the app down",
-          "applies": "downtime has become costly",
+          "what": "Rodar cópias extras para uma máquina falhando não derrubar o app",
+          "applies": "o tempo fora do ar ficou caro",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Error budgets",
-          "what": "Agree how much downtime is acceptable, and slow new features when it is used up",
-          "applies": "a team must balance new features against stability",
+          "what": "Combinar quanto tempo fora do ar é aceitável, e diminuir funcionalidades novas quando ele acaba",
+          "applies": "uma equipe precisa equilibrar funcionalidades novas com estabilidade",
           "stage": "at-scale",
           "kind": "practice"
         },
         {
           "name": "Chaos testing",
-          "what": "Break parts of the system on purpose to prove it recovers",
-          "applies": "the app runs on several machines",
+          "what": "Quebrar partes do sistema de propósito para provar que ele se recupera",
+          "applies": "o app roda em várias máquinas",
           "stage": "at-scale",
           "kind": "practice"
         }
       ]
     },
     {
-      "name": "Don't fall over",
+      "name": "Não caia",
       "blocks": [
         {
           "name": "Timeouts",
-          "what": "Give every outside call a time limit, so a hanging service cannot freeze the app",
-          "applies": "the app calls outside services",
+          "what": "Dar a toda chamada externa um limite de tempo, para um serviço travado não congelar o app",
+          "applies": "o app chama serviços externos",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Every outside call has a time limit. With a service that hangs, the app gives up and tells the user."
+          "check": "Toda chamada externa tem um limite de tempo. Com um serviço que trava, o app desiste e avisa o usuário."
         },
         {
           "name": "Retry",
-          "what": "Try a failed call again after a short wait, a limited number of times",
-          "applies": "the app calls outside services",
+          "what": "Tentar de novo uma chamada que falhou depois de uma espera curta, um número limitado de vezes",
+          "applies": "o app chama serviços externos",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A call that fails briefly is retried a few times with growing waits, then gives up with a clear error. Errors that can never succeed are not retried."
+          "check": "Uma chamada que falha por pouco é tentada de novo algumas vezes com esperas crescentes, e então desiste com um erro claro. Erros que nunca podem dar certo não são tentados de novo."
         },
         {
           "name": "Circuit breaker",
-          "what": "Stop calling a service that keeps failing, and try again later",
-          "applies": "an outside service fails often under real use",
+          "what": "Parar de chamar um serviço que falha sem parar, e tentar de novo depois",
+          "applies": "um serviço externo falha com frequência no uso real",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Error handling",
-          "what": "Catch failures, show the user a plain message, and log the details",
-          "applies": "every app",
+          "what": "Capturar falhas, mostrar ao usuário uma mensagem simples e registrar os detalhes",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "A failure shows the user a plain message and is logged with detail. No raw error or stack trace reaches the screen."
+          "check": "Uma falha mostra ao usuário uma mensagem simples e é registrada com detalhes. Nenhum erro bruto ou stack trace chega à tela."
         },
         {
           "name": "Idempotency",
-          "what": "Make sure an action sent twice, by a double click or a retry, happens only once",
-          "applies": "an action must never happen twice, such as a payment, an order or an email",
+          "what": "Garantir que uma ação enviada duas vezes, por duplo clique ou nova tentativa, aconteça só uma",
+          "applies": "uma ação nunca pode acontecer duas vezes, como um pagamento, um pedido ou um e-mail",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "The same request sent twice, by a double click or a retry, has the effect of one."
+          "check": "O mesmo pedido enviado duas vezes, por duplo clique ou nova tentativa, tem o efeito de um."
         },
         {
           "name": "Fallback",
-          "what": "Have a backup answer or service ready when the main one fails",
-          "applies": "a feature should keep working when one part fails",
+          "what": "Ter uma resposta ou serviço de reserva pronto quando o principal falha",
+          "applies": "uma funcionalidade deveria continuar funcionando quando uma parte falha",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Graceful degradation",
-          "what": "Keep the rest of a feature working when one part of it fails",
-          "applies": "a feature should keep working when one part fails",
+          "what": "Manter o resto de uma funcionalidade funcionando quando uma parte dela falha",
+          "applies": "uma funcionalidade deveria continuar funcionando quando uma parte falha",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Free-first cascade",
-          "what": "Try free sources of data first, and pay for a call only when they come up empty",
-          "applies": "the app pays per call for data it could often get free",
+          "what": "Tentar fontes gratuitas de dados primeiro, e pagar por uma chamada só quando elas não trazem nada",
+          "applies": "o app paga por chamada por dados que muitas vezes conseguiria de graça",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Concurrency gate",
-          "what": "Limit how many heavy requests run at the same time",
-          "applies": "heavy requests arrive faster than the app can serve them",
+          "what": "Limitar quantos pedidos pesados rodam ao mesmo tempo",
+          "applies": "pedidos pesados chegam mais rápido do que o app consegue atender",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Single-flight",
-          "what": "When many identical requests arrive together, do the work once and share the answer",
-          "applies": "many identical requests arrive at once",
+          "what": "Quando muitos pedidos idênticos chegam juntos, fazer o trabalho uma vez e compartilhar a resposta",
+          "applies": "muitos pedidos idênticos chegam ao mesmo tempo",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Per-host pacing",
-          "what": "Space out calls to each outside service so you stay under its rate limits",
-          "applies": "the app calls rate-limited outside services heavily",
+          "what": "Espaçar chamadas a cada serviço externo para ficar dentro dos limites de taxa dele",
+          "applies": "o app chama fortemente serviços externos com limite de taxa",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Quota ledger",
-          "what": "Keep one shared count of a limited key's usage across all workers",
-          "applies": "several workers share one limited key",
+          "what": "Manter uma contagem compartilhada do uso de uma chave limitada entre todos os workers",
+          "applies": "vários workers compartilham uma chave limitada",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Load shedding",
-          "what": "Turn some requests away quickly when overloaded, so the rest still succeed",
-          "applies": "traffic can exceed capacity",
+          "what": "Recusar alguns pedidos rápido quando sobrecarregado, para o resto ainda dar certo",
+          "applies": "o tráfego pode exceder a capacidade",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Degrade under quota",
-          "what": "When a paid quota runs out, switch to a cheaper or reduced mode instead of failing",
-          "applies": "the app can run out of a paid quota",
+          "what": "Quando uma cota paga acaba, trocar para um modo mais barato ou reduzido em vez de falhar",
+          "applies": "o app pode esgotar uma cota paga",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Rate limiting",
-          "what": "Cap how many requests each caller can make in a period of time",
-          "applies": "the app is going live with public or costly endpoints",
+          "what": "Limitar quantos pedidos cada chamador consegue fazer num período",
+          "applies": "o app vai ao ar com endpoints públicos ou caros",
           "stage": "go-live",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Staying up: jobs, health & data",
+      "name": "Fique no ar: jobs, saúde e dados",
       "blocks": [
         {
           "name": "Background jobs",
-          "what": "Run slow work outside the user's request, so the screen answers at once",
-          "applies": "some work the user does not watch takes longer than a few seconds, such as sending email, importing a file or building a report",
+          "what": "Rodar trabalho lento fora do pedido do usuário, para a tela responder na hora",
+          "applies": "algum trabalho que o usuário não acompanha leva mais de poucos segundos, como enviar e-mail, importar um arquivo ou montar um relatório",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Slow work the user does not watch runs outside the request. The user gets an immediate response and can see whether the job finished or failed."
+          "check": "Trabalho lento que o usuário não acompanha roda fora do pedido. O usuário recebe uma resposta imediata e consegue ver se o job terminou ou falhou."
         },
         {
           "name": "Dead-letter queue",
-          "what": "A place where jobs that keep failing are set aside for a person to look at",
-          "applies": "background jobs fail under real use",
+          "what": "Um lugar onde jobs que falham sem parar ficam separados para uma pessoa olhar",
+          "applies": "jobs em segundo plano falham no uso real",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Idempotent ingest",
-          "what": "Process each incoming message from another system only once, even if it arrives twice",
-          "applies": "the app receives messages from other systems",
+          "what": "Processar cada mensagem recebida de outro sistema só uma vez, mesmo que chegue duas",
+          "applies": "o app recebe mensagens de outros sistemas",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "The same incoming message delivered twice is processed once."
+          "check": "A mesma mensagem recebida entregue duas vezes é processada uma vez."
         },
         {
           "name": "Checkpoints",
-          "what": "Save progress in long jobs, so a restart continues instead of starting over",
-          "applies": "jobs run for many minutes",
+          "what": "Salvar o progresso em jobs longos, para um reinício continuar em vez de começar de novo",
+          "applies": "jobs rodam por muitos minutos",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Health probes",
-          "what": "A simple address that reports whether the app and what it depends on are working",
-          "applies": "the app is live and depends on outside services",
+          "what": "Um endereço simples que informa se o app e o que ele depende estão funcionando",
+          "applies": "o app está ao vivo e depende de serviços externos",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Heartbeats",
-          "what": "Regular still-alive signals from background workers, so a silent failure gets noticed",
-          "applies": "background workers run unattended",
+          "what": "Sinais regulares de ainda vivo vindos de workers em segundo plano, para uma falha silenciosa ser notada",
+          "applies": "workers em segundo plano rodam sem supervisão",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Race conditions",
-          "what": "Bugs where two things happening at once give the wrong result, such as selling the last seat twice",
-          "applies": "two requests can change the same thing at once, such as stock, seats or a balance",
+          "what": "Bugs em que duas coisas acontecendo ao mesmo tempo dão o resultado errado, como vender o último assento duas vezes",
+          "applies": "dois pedidos podem mudar a mesma coisa ao mesmo tempo, como estoque, assentos ou saldo",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Two requests at the same moment for the last item: exactly one succeeds. A test fires them together."
+          "check": "Dois pedidos no mesmo instante para o último item: exatamente um dá certo. Um teste dispara os dois juntos."
         },
         {
           "name": "Optimistic locking",
-          "what": "Detect when two people edited the same record, instead of one silently overwriting the other",
-          "applies": "two people can edit the same record",
+          "what": "Detectar quando duas pessoas editaram o mesmo registro, em vez de uma sobrescrever a outra em silêncio",
+          "applies": "duas pessoas podem editar o mesmo registro",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Backups & restore drills",
-          "what": "Copy the data regularly, and practise restoring it so you know it works",
-          "applies": "the app is going live with data worth keeping",
+          "what": "Copiar os dados regularmente, e praticar a restauração para saber que funciona",
+          "applies": "o app vai ao ar com dados que vale a pena guardar",
           "stage": "go-live",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Performance · measure first",
+      "name": "Desempenho · meça primeiro",
       "blocks": [
         {
           "name": "Profiling",
-          "what": "Measure where the time actually goes before trying to speed anything up",
-          "applies": "something is slow and the cause is unknown",
+          "what": "Medir onde o tempo realmente vai antes de tentar acelerar qualquer coisa",
+          "applies": "algo está lento e a causa é desconhecida",
           "stage": "with-users",
           "kind": "practice"
         },
         {
           "name": "Latency percentiles",
-          "what": "Measure how slow the slowest requests are, not just the average",
-          "applies": "speed must be measured under real traffic",
+          "what": "Medir quão lentos são os pedidos mais lentos, não só a média",
+          "applies": "a velocidade precisa ser medida sob tráfego real",
           "stage": "at-scale",
           "kind": "practice"
         },
         {
           "name": "Load testing",
-          "what": "Send heavy fake traffic to find the breaking point before real users do",
-          "applies": "a traffic spike is expected",
+          "what": "Enviar tráfego falso pesado para achar o ponto de quebra antes dos usuários reais",
+          "applies": "um pico de tráfego é esperado",
           "stage": "at-scale",
           "kind": "practice"
         },
         {
           "name": "Core Web Vitals",
-          "what": "Google's measures of how fast and stable a web page feels to visitors",
-          "applies": "public web pages are going live",
+          "what": "As medidas do Google de quão rápida e estável uma página web parece aos visitantes",
+          "applies": "páginas web públicas vão ao ar",
           "stage": "go-live",
           "kind": "checkable"
         },
         {
           "name": "Slow-query monitoring",
-          "what": "Record database queries that take too long, so they can be fixed",
-          "applies": "the database is under real use",
+          "what": "Registrar consultas ao banco que demoram demais, para poderem ser corrigidas",
+          "applies": "o banco está sob uso real",
           "stage": "with-users",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Performance · caching",
+      "name": "Desempenho · cache",
       "blocks": [
         {
           "name": "Caching",
-          "what": "Keep the result of costly work so the next request can reuse it",
-          "applies": "the same costly work is repeated often",
+          "what": "Guardar o resultado de um trabalho caro para o próximo pedido reutilizar",
+          "applies": "o mesmo trabalho caro se repete com frequência",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Cache invalidation",
-          "what": "Remove or refresh cached data when the real data changes",
-          "applies": "the app caches data that changes",
+          "what": "Remover ou atualizar dados em cache quando os dados reais mudam",
+          "applies": "o app faz cache de dados que mudam",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Negative caching",
-          "what": "Remember that a lookup found nothing, so it is not repeated right away",
-          "applies": "lookups that find nothing are repeated often",
+          "what": "Lembrar que uma busca não encontrou nada, para ela não ser repetida na hora",
+          "applies": "buscas que não encontram nada se repetem com frequência",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Dynamic TTL",
-          "what": "Let each cached item expire at its own pace, depending on how fast it goes stale",
-          "applies": "cached items go stale at different speeds",
+          "what": "Deixar cada item em cache expirar no próprio ritmo, dependendo da velocidade com que fica velho",
+          "applies": "itens em cache ficam velhos em velocidades diferentes",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "HTTP caching & ETags",
-          "what": "Let browsers reuse a response they already have when it has not changed",
-          "applies": "clients fetch the same responses repeatedly",
+          "what": "Deixar navegadores reutilizar uma resposta que já têm quando ela não mudou",
+          "applies": "clientes buscam as mesmas respostas repetidamente",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Semantic caching",
-          "what": "Reuse an AI answer when a new question means the same as an earlier one",
-          "applies": "many users ask an AI model similar questions",
+          "what": "Reutilizar uma resposta de IA quando uma pergunta nova significa o mesmo que uma anterior",
+          "applies": "muitos usuários fazem perguntas parecidas a um modelo de IA",
           "stage": "at-scale",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Performance · database",
+      "name": "Desempenho · banco de dados",
       "blocks": [
         {
           "name": "Indexing",
-          "what": "Add lookup structures to the database so searches do not scan every row",
-          "applies": "tables have grown and lookups are slow",
+          "what": "Adicionar estruturas de busca ao banco para as consultas não varrerem cada linha",
+          "applies": "as tabelas cresceram e as buscas estão lentas",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "N+1 queries",
-          "what": "The slowdown when a list runs one database query per item instead of one for all",
-          "applies": "lists show related data from the database",
+          "what": "A lentidão quando uma lista faz uma consulta ao banco por item em vez de uma para todos",
+          "applies": "listas mostram dados relacionados do banco",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Loading a list runs a small, fixed number of queries, not one per item. A test counts them."
+          "check": "Carregar uma lista faz um número pequeno e fixo de consultas, não uma por item. Um teste as conta."
         },
         {
           "name": "Query plans (EXPLAIN)",
-          "what": "Ask the database how it will run a query, to see why it is slow",
-          "applies": "a specific query is slow",
+          "what": "Perguntar ao banco como ele vai rodar uma consulta, para ver por que ela é lenta",
+          "applies": "uma consulta específica está lenta",
           "stage": "with-users",
           "kind": "practice"
         },
         {
           "name": "Connection pooling",
-          "what": "Reuse a small set of database connections instead of opening a new one per request",
-          "applies": "the app is live and opens many database connections",
+          "what": "Reutilizar um conjunto pequeno de conexões ao banco em vez de abrir uma por pedido",
+          "applies": "o app está ao vivo e abre muitas conexões ao banco",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Read replicas",
-          "what": "Copies of the database that take the reading load off the main one",
-          "applies": "reads overload one database",
+          "what": "Cópias do banco que tiram a carga de leitura do principal",
+          "applies": "as leituras sobrecarregam um banco",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Materialized views",
-          "what": "Store the result of an expensive query and refresh it from time to time",
-          "applies": "an expensive report is read often",
+          "what": "Guardar o resultado de uma consulta cara e atualizá-lo de tempos em tempos",
+          "applies": "um relatório caro é lido com frequência",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Bulk operations",
-          "what": "Write many rows in one go instead of one at a time",
-          "applies": "the app writes many rows at once",
+          "what": "Gravar muitas linhas de uma vez em vez de uma a uma",
+          "applies": "o app grava muitas linhas de uma vez",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Pagination",
-          "what": "Load long lists one page at a time",
-          "applies": "a list can grow long",
+          "what": "Carregar listas longas uma página de cada vez",
+          "applies": "uma lista pode ficar longa",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Long lists load a page at a time. No request returns every row."
+          "check": "Listas longas carregam uma página de cada vez. Nenhum pedido retorna todas as linhas."
         }
       ]
     },
     {
-      "name": "Performance · concurrency",
+      "name": "Desempenho · concorrência",
       "blocks": [
         {
           "name": "Async I/O",
-          "what": "Let one worker handle many waiting requests at once instead of waiting on each in turn",
-          "applies": "one worker must handle many waits at once",
+          "what": "Deixar um worker atender muitos pedidos em espera de uma vez em vez de esperar cada um na fila",
+          "applies": "um worker precisa atender muitas esperas de uma vez",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Bounded fan-out",
-          "what": "Run outside calls in parallel, but only a limited number at a time",
-          "applies": "the app runs many outside calls in parallel",
+          "what": "Rodar chamadas externas em paralelo, mas só um número limitado por vez",
+          "applies": "o app roda muitas chamadas externas em paralelo",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Debounce & throttle",
-          "what": "Wait for a pause, or cap the rate, before acting on rapid repeated triggers such as typing",
-          "applies": "the screen fires rapid triggers, such as search while typing",
+          "what": "Esperar uma pausa, ou limitar a taxa, antes de agir em gatilhos repetidos rápidos como digitar",
+          "applies": "a tela dispara gatilhos rápidos, como busca enquanto se digita",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Typing quickly in a live search sends one request after the pause, not one per key."
+          "check": "Digitar rápido numa busca ao vivo envia um pedido depois da pausa, não um por tecla."
         },
         {
           "name": "Pre-aggregation",
-          "what": "Keep counts and totals up to date as data changes, instead of adding them up on every request",
-          "applies": "counts and totals are slow to compute live",
+          "what": "Manter contagens e totais atualizados conforme os dados mudam, em vez de somá-los a cada pedido",
+          "applies": "contagens e totais são lentos de calcular ao vivo",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Load leveling",
-          "what": "Put bursts of work in a queue and process them at a steady pace",
-          "applies": "work arrives in spikes",
+          "what": "Colocar picos de trabalho numa fila e processá-los num ritmo constante",
+          "applies": "o trabalho chega em picos",
           "stage": "at-scale",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Performance · scale out",
+      "name": "Desempenho · escala horizontal",
       "blocks": [
         {
           "name": "Load balancing",
-          "what": "Spread traffic across several servers",
-          "applies": "one server is no longer enough",
+          "what": "Distribuir o tráfego por vários servidores",
+          "applies": "um servidor não basta mais",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Autoscaling",
-          "what": "Add and remove servers automatically as traffic rises and falls",
-          "applies": "traffic rises and falls a lot",
+          "what": "Adicionar e remover servidores automaticamente conforme o tráfego sobe e desce",
+          "applies": "o tráfego sobe e desce muito",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Sharding",
-          "what": "Split one database's data across several databases",
-          "applies": "one database can no longer hold the data",
+          "what": "Dividir os dados de um banco por vários bancos",
+          "applies": "um banco não consegue mais guardar os dados",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "CDN & edge",
-          "what": "Serve files from servers close to each user",
-          "applies": "users are far from the server",
+          "what": "Entregar arquivos a partir de servidores perto de cada usuário",
+          "applies": "os usuários estão longe do servidor",
           "stage": "with-users",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Performance · frontend",
+      "name": "Desempenho · frontend",
       "blocks": [
         {
           "name": "Code splitting",
-          "what": "Send the browser only the code the current page needs",
-          "applies": "the first page load has become heavy",
+          "what": "Enviar ao navegador só o código que a página atual precisa",
+          "applies": "o primeiro carregamento da página ficou pesado",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Image optimization",
-          "what": "Serve images at the right size and in the right format, so pages load fast",
-          "applies": "a web app with images is going live",
+          "what": "Servir imagens no tamanho e formato certos, para as páginas carregarem rápido",
+          "applies": "um app web com imagens vai ao ar",
           "stage": "go-live",
           "kind": "checkable"
         },
         {
           "name": "Compression",
-          "what": "Shrink responses before sending them, so they arrive faster",
-          "applies": "a web app is going live",
+          "what": "Comprimir respostas antes de enviá-las, para chegarem mais rápido",
+          "applies": "um app web vai ao ar",
           "stage": "go-live",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Observability · signals",
+      "name": "Observabilidade · sinais",
       "blocks": [
         {
           "name": "Structured logs",
-          "what": "Logs written in one consistent format, with a time, a level and a message, so they can be searched",
-          "applies": "every app",
+          "what": "Logs escritos num formato consistente, com hora, nível e mensagem, para poderem ser buscados",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "review",
-          "check": "The app logs errors and key events with a time, a level and a message, and never logs a secret or a password."
+          "check": "O app registra erros e eventos-chave com hora, nível e mensagem, e nunca registra um segredo ou senha."
         },
         {
           "name": "Error tracking",
-          "what": "A service that collects errors from the live app and groups them, so none go unnoticed",
-          "applies": "the app is going live",
+          "what": "Um serviço que coleta erros do app ao vivo e os agrupa, para nenhum passar despercebido",
+          "applies": "o app vai ao ar",
           "stage": "go-live",
           "kind": "checkable"
         },
         {
           "name": "Metrics",
-          "what": "Numbers tracked over time, such as requests per minute or errors per hour",
-          "applies": "the app is live and its health must be watched",
+          "what": "Números acompanhados ao longo do tempo, como pedidos por minuto ou erros por hora",
+          "applies": "o app está ao vivo e a saúde dele precisa ser vigiada",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Request IDs",
-          "what": "A unique id attached to each request, so its trail can be followed across logs",
-          "applies": "a problem must be followed across logs",
+          "what": "Um id único anexado a cada pedido, para a trilha dele poder ser seguida nos logs",
+          "applies": "um problema precisa ser seguido pelos logs",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "New-error alerts",
-          "what": "A message to you when an error appears that has not been seen before",
-          "applies": "the app is live",
+          "what": "Uma mensagem para você quando aparece um erro que nunca foi visto antes",
+          "applies": "o app está ao vivo",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "The four golden signals",
-          "what": "Watch traffic, errors, speed and how full the system is; together they show its health",
-          "applies": "the app is live and its health must be watched",
+          "what": "Vigiar tráfego, erros, velocidade e quão cheio o sistema está; juntos eles mostram a saúde dele",
+          "applies": "o app está ao vivo e a saúde dele precisa ser vigiada",
           "stage": "with-users",
           "kind": "practice"
         }
       ]
     },
     {
-      "name": "Observability · dashboards",
+      "name": "Observabilidade · dashboards",
       "blocks": [
         {
           "name": "Per-job metrics",
-          "what": "Track how often each background job runs and fails, and how long it takes",
-          "applies": "background jobs run under real use",
+          "what": "Acompanhar com que frequência cada job em segundo plano roda e falha, e quanto demora",
+          "applies": "jobs em segundo plano rodam no uso real",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Business metrics",
-          "what": "Track the numbers that show whether the app works for people, such as sign-ups and orders",
-          "applies": "the app is live",
+          "what": "Acompanhar os números que mostram se o app funciona para as pessoas, como cadastros e pedidos",
+          "applies": "o app está ao vivo",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Uptime monitoring",
-          "what": "An outside service that checks the app is reachable and tells you when it is not",
-          "applies": "the app is going live",
+          "what": "Um serviço externo que verifica se o app está acessível e avisa quando não está",
+          "applies": "o app vai ao ar",
           "stage": "go-live",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Observability · alerting",
+      "name": "Observabilidade · alertas",
       "blocks": [
         {
           "name": "Upstream probes",
-          "what": "Regular checks that the outside services the app depends on are working",
-          "applies": "the app is live and depends on outside services",
+          "what": "Verificações regulares de que os serviços externos dos quais o app depende estão funcionando",
+          "applies": "o app está ao vivo e depende de serviços externos",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Actionable alerts",
-          "what": "Send an alert only when someone needs to act, and say what to do",
-          "applies": "the app is live and sends alerts",
+          "what": "Enviar um alerta só quando alguém precisa agir, e dizer o que fazer",
+          "applies": "o app está ao vivo e envia alertas",
           "stage": "with-users",
           "kind": "practice"
         },
         {
           "name": "On-call and paging",
-          "what": "A rota of who responds when the app breaks out of hours",
-          "applies": "a team keeps the app running",
+          "what": "Uma escala de quem responde quando o app quebra fora do horário",
+          "applies": "uma equipe mantém o app rodando",
           "stage": "at-scale",
           "kind": "practice"
         },
         {
           "name": "Runbooks",
-          "what": "Written steps for fixing problems that have happened before",
-          "applies": "the app is live and things have gone wrong before",
+          "what": "Passos escritos para corrigir problemas que já aconteceram antes",
+          "applies": "o app está ao vivo e coisas já deram errado antes",
           "stage": "with-users",
           "kind": "practice"
         }
       ]
     },
     {
-      "name": "Observability · cost",
+      "name": "Observabilidade · custo",
       "blocks": [
         {
           "name": "Sampled logging",
-          "what": "Keep only a share of routine logs once there are too many to store",
-          "applies": "logs have become too large",
+          "what": "Guardar só uma amostra dos logs rotineiros quando há muitos para armazenar",
+          "applies": "os logs ficaram grandes demais",
           "stage": "at-scale",
           "kind": "checkable"
         },
         {
           "name": "Upstream call log",
-          "what": "Record every call to a paid outside service, with what it cost",
-          "applies": "the app calls paid outside services",
+          "what": "Registrar cada chamada a um serviço externo pago, com quanto ela custou",
+          "applies": "o app chama serviços externos pagos",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Per-request cost",
-          "what": "Work out what each request costs in paid services",
-          "applies": "each request costs real money",
+          "what": "Calcular quanto cada pedido custa em serviços pagos",
+          "applies": "cada pedido custa dinheiro real",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Cost alerts",
-          "what": "Get a warning before a pay-per-use bill passes a limit you set",
-          "applies": "the app is going live and uses pay-per-use services",
+          "what": "Receber um aviso antes de uma fatura por uso passar de um limite que você definiu",
+          "applies": "o app vai ao ar e usa serviços pagos por uso",
           "stage": "go-live",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Observability · operations",
+      "name": "Observabilidade · operações",
       "blocks": [
         {
           "name": "Feature flags",
-          "what": "Switch features on or off without releasing new code",
-          "applies": "features must be switched without a new release",
+          "what": "Ligar ou desligar funcionalidades sem lançar código novo",
+          "applies": "funcionalidades precisam ser ligadas sem um lançamento novo",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Staged rollout",
-          "what": "Release to a small share of users first, then widen it",
-          "applies": "a bad release would hit many users",
+          "what": "Lançar para uma parcela pequena de usuários primeiro, e depois ampliar",
+          "applies": "um lançamento ruim atingiria muitos usuários",
           "stage": "at-scale",
           "kind": "practice"
         },
         {
           "name": "Kill switch",
-          "what": "A way to turn a live feature off at once if it misbehaves",
-          "applies": "a live feature may need to be stopped fast",
+          "what": "Uma forma de desligar uma funcionalidade ao vivo na hora se ela se comportar mal",
+          "applies": "uma funcionalidade ao vivo pode precisar ser parada rápido",
           "stage": "with-users",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "AI · fundamentals",
+      "name": "IA · fundamentos",
       "blocks": [
         {
           "name": "Context window",
-          "what": "How much text an AI model can take in at once, counting both the question and the answer",
-          "applies": "the term comes up",
+          "what": "Quanto texto um modelo de IA consegue receber de uma vez, contando a pergunta e a resposta",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Token counting",
-          "what": "AI models measure text in tokens, which are pieces of words, and charge by them",
-          "applies": "the term comes up",
+          "what": "Modelos de IA medem texto em tokens, que são pedaços de palavras, e cobram por eles",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Sampling params",
-          "what": "Settings such as temperature that make an AI model's answers more varied or more predictable",
-          "applies": "the term comes up",
+          "what": "Configurações como temperatura que deixam as respostas de um modelo de IA mais variadas ou mais previsíveis",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Streaming",
-          "what": "Show an AI answer as it is being written, instead of after it is finished",
-          "applies": "users wait on screen for an AI answer",
+          "what": "Mostrar uma resposta de IA enquanto ela está sendo escrita, em vez de depois de terminada",
+          "applies": "usuários esperam na tela por uma resposta de IA",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "The AI answer appears on screen as it is generated, and a failure partway shows a clear message."
+          "check": "A resposta de IA aparece na tela enquanto é gerada, e uma falha no meio mostra uma mensagem clara."
         },
         {
           "name": "Prompt caching",
-          "what": "Let the AI provider reuse a long prompt you send often, so it costs less",
-          "applies": "the app sends the same long prompt often",
+          "what": "Deixar o provedor de IA reutilizar um prompt longo que você envia com frequência, para custar menos",
+          "applies": "o app envia o mesmo prompt longo com frequência",
           "stage": "with-users",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "AI · tools & output",
+      "name": "IA · ferramentas e saída",
       "blocks": [
         {
           "name": "Tool use",
-          "what": "Let an AI model call functions in your code, such as a search, to get facts or take actions",
-          "applies": "the term comes up",
+          "what": "Deixar um modelo de IA chamar funções no seu código, como uma busca, para obter fatos ou tomar ações",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "JSON mode",
-          "what": "A setting that makes an AI model reply in valid JSON",
-          "applies": "the term comes up",
+          "what": "Uma configuração que faz um modelo de IA responder em JSON válido",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Structured output",
-          "what": "Make the AI reply in a fixed shape that your code checks before using it",
-          "applies": "the app's code uses an AI model's answer",
+          "what": "Fazer a IA responder numa forma fixa que o seu código verifica antes de usar",
+          "applies": "o código do app usa a resposta de um modelo de IA",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "AI output used by code is checked against a schema. A malformed answer is retried or refused, never passed on."
+          "check": "A saída de IA usada por código é verificada contra um schema. Uma resposta malformada é tentada de novo ou recusada, nunca repassada."
         },
         {
           "name": "Model selection",
-          "what": "Pick the AI model that fits the job's cost and quality, and set that choice in one place",
-          "applies": "the app calls an AI model",
+          "what": "Escolher o modelo de IA que se encaixa no custo e na qualidade do trabalho, e definir essa escolha num só lugar",
+          "applies": "o app chama um modelo de IA",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "review",
-          "check": "The model name is pinned in one setting, not scattered through the code or left to a moving default."
+          "check": "O nome do modelo é fixado numa única configuração, não espalhado pelo código nem deixado num padrão que muda."
         },
         {
           "name": "Non-determinism",
-          "what": "The same prompt can give different answers each time, so tests check facts, not wording",
-          "applies": "the app calls an AI model",
+          "what": "O mesmo prompt pode dar respostas diferentes a cada vez, então os testes verificam fatos, não a redação",
+          "applies": "o app chama um modelo de IA",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "review",
-          "check": "Tests of AI features assert facts that must hold, never the exact wording."
+          "check": "Testes de funcionalidades de IA afirmam fatos que precisam valer, nunca a redação exata."
         },
         {
           "name": "Multimodal input",
-          "what": "AI models that take images, audio or files as well as text",
-          "applies": "the term comes up",
+          "what": "Modelos de IA que aceitam imagens, áudio ou arquivos além de texto",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         }
       ]
     },
     {
-      "name": "AI · safety",
+      "name": "IA · segurança",
       "blocks": [
         {
           "name": "Prompt injection",
-          "what": "Stop instructions hidden in content the AI reads from taking control of it",
-          "applies": "an AI model reads content its user did not write, or can take actions",
+          "what": "Impedir que instruções escondidas em conteúdo que a IA lê assumam o controle dela",
+          "applies": "um modelo de IA lê conteúdo que o usuário dele não escreveu, ou consegue tomar ações",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Text planted in content the AI reads, telling it to ignore its rules, does not change what the app does or reveal private data."
+          "check": "Texto plantado em conteúdo que a IA lê, dizendo para ignorar as regras dela, não muda o que o app faz nem revela dados privados."
         },
         {
           "name": "Jailbreak resistance",
-          "what": "Keep the AI within its rules when users try to talk it out of them",
-          "applies": "the public can chat with the app's AI",
+          "what": "Manter a IA dentro das regras dela quando usuários tentam convencê-la a sair",
+          "applies": "o público pode conversar com a IA do app",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Content moderation",
-          "what": "Check what users post, and what the AI writes, for harmful content",
-          "applies": "the public can post content or see AI output",
+          "what": "Verificar o que usuários publicam, e o que a IA escreve, em busca de conteúdo nocivo",
+          "applies": "o público pode publicar conteúdo ou ver saída de IA",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "PII redaction",
-          "what": "Remove personal details from text before it is sent to an AI model",
-          "applies": "personal data is sent to an AI model",
+          "what": "Remover detalhes pessoais do texto antes de enviá-lo a um modelo de IA",
+          "applies": "dados pessoais são enviados a um modelo de IA",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Personal details the model does not need are removed before the text is sent."
+          "check": "Detalhes pessoais de que o modelo não precisa são removidos antes de o texto ser enviado."
         }
       ]
     },
     {
-      "name": "AI · reliability & quality",
+      "name": "IA · confiabilidade e qualidade",
       "blocks": [
         {
           "name": "Hallucinations",
-          "what": "When an AI model states something false with confidence",
-          "applies": "the term comes up",
+          "what": "Quando um modelo de IA afirma algo falso com confiança",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Output guardrails",
-          "what": "Check the AI's answer before acting on it or showing it as fact",
-          "applies": "AI output triggers actions or is shown as fact",
+          "what": "Verificar a resposta da IA antes de agir sobre ela ou mostrá-la como fato",
+          "applies": "a saída de IA dispara ações ou é mostrada como fato",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "AI output is checked before it is acted on, and an answer outside the allowed bounds is blocked."
+          "check": "A saída de IA é verificada antes de agir, e uma resposta fora dos limites permitidos é bloqueada."
         },
         {
           "name": "Evals",
-          "what": "A set of test questions with known good answers, run to measure an AI feature's quality",
-          "applies": "an AI feature is central to the app",
+          "what": "Um conjunto de perguntas de teste com respostas boas conhecidas, rodado para medir a qualidade de uma funcionalidade de IA",
+          "applies": "uma funcionalidade de IA é central para o app",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Each prompt has a small set of example inputs with facts the answer must contain, run as a test."
+          "check": "Cada prompt tem um pequeno conjunto de entradas de exemplo com fatos que a resposta precisa conter, rodado como teste."
         },
         {
           "name": "LLM-as-judge",
-          "what": "Use one AI model to grade another's answers at volume",
-          "applies": "AI output quality must be graded at volume",
+          "what": "Usar um modelo de IA para avaliar as respostas de outro em volume",
+          "applies": "a qualidade da saída de IA precisa ser avaliada em volume",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "A/B testing",
-          "what": "Show two versions to different users and measure which works better",
-          "applies": "there is enough traffic to compare two versions",
+          "what": "Mostrar duas versões a usuários diferentes e medir qual funciona melhor",
+          "applies": "há tráfego suficiente para comparar duas versões",
           "stage": "at-scale",
           "kind": "practice"
         },
         {
           "name": "LLM tracing",
-          "what": "Record each AI call with its input, output, time and cost, to debug and improve it",
-          "applies": "AI features run under real use",
+          "what": "Registrar cada chamada de IA com entrada, saída, tempo e custo, para depurar e melhorar",
+          "applies": "funcionalidades de IA rodam no uso real",
           "stage": "with-users",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "AI · cost control",
+      "name": "IA · controle de custos",
       "blocks": [
         {
           "name": "Budget caps",
-          "what": "A spending limit per user and overall that stops AI calls when it is reached",
-          "applies": "the app calls a paid AI model",
+          "what": "Um limite de gastos por usuário e um geral que param as chamadas de IA quando atingidos",
+          "applies": "o app chama um modelo de IA pago",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A usage limit per user, and one overall, stops AI calls when reached and shows a clear message."
+          "check": "Um limite de uso por usuário, e um geral, para as chamadas de IA quando atingidos e mostra uma mensagem clara."
         },
         {
           "name": "Batch API",
-          "what": "Send large AI jobs to run later at a lower price",
-          "applies": "large AI jobs can wait for their results",
+          "what": "Enviar grandes jobs de IA para rodar depois a um preço menor",
+          "applies": "grandes jobs de IA podem esperar pelos resultados",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Model routing",
-          "what": "Send each request to the cheapest AI model that can handle it",
-          "applies": "AI costs have become significant",
+          "what": "Enviar cada pedido ao modelo de IA mais barato que consegue lidar com ele",
+          "applies": "os custos de IA ficaram significativos",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Unified interface",
-          "what": "One layer in your code that talks to every AI provider the same way",
-          "applies": "the app uses more than one AI provider",
+          "what": "Uma camada no seu código que fala com todo provedor de IA do mesmo jeito",
+          "applies": "o app usa mais de um provedor de IA",
           "stage": "with-users",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "AI · retrieval & memory",
+      "name": "IA · recuperação e memória",
       "blocks": [
         {
           "name": "Embeddings",
-          "what": "Numbers that capture what a piece of text means, so similar texts can be found",
-          "applies": "the term comes up",
+          "what": "Números que capturam o que um texto significa, para textos semelhantes poderem ser encontrados",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Vector database",
-          "what": "A database built to find the stored items closest in meaning to a query",
-          "applies": "the term comes up",
+          "what": "Um banco de dados feito para encontrar os itens guardados mais próximos em significado de uma consulta",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "RAG",
-          "what": "The AI first looks up relevant documents, then answers from them",
-          "applies": "an AI model answers from the app's own documents",
+          "what": "A IA primeiro busca documentos relevantes, e então responde a partir deles",
+          "applies": "um modelo de IA responde a partir dos documentos do próprio app",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Answers come from the retrieved documents. A question with no matching document gets an honest 'I don't know', not an invented answer."
+          "check": "As respostas vêm dos documentos recuperados. Uma pergunta sem documento correspondente recebe um honesto 'não sei', não uma resposta inventada."
         },
         {
           "name": "Chunking",
-          "what": "Split documents into small pieces so the right parts can be found and sent to the AI",
-          "applies": "the term comes up",
+          "what": "Dividir documentos em pedaços pequenos para as partes certas poderem ser encontradas e enviadas à IA",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Citations",
-          "what": "Show which documents an AI answer came from",
-          "applies": "an AI model answers from the app's own documents",
+          "what": "Mostrar de quais documentos uma resposta de IA veio",
+          "applies": "um modelo de IA responde a partir dos documentos do próprio app",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Each answer shows which documents it used, and each reference opens the right source."
+          "check": "Cada resposta mostra quais documentos usou, e cada referência abre a fonte certa."
         },
         {
           "name": "Conversation memory",
-          "what": "Let an AI chat remember earlier messages, within the model's limits",
-          "applies": "the app has an AI chat",
+          "what": "Deixar um chat de IA lembrar mensagens anteriores, dentro dos limites do modelo",
+          "applies": "o app tem um chat de IA",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A follow-up question that depends on earlier messages is answered correctly, and a long chat stays within the model's limit."
+          "check": "Uma pergunta de acompanhamento que depende de mensagens anteriores é respondida corretamente, e um chat longo fica dentro do limite do modelo."
         },
         {
           "name": "Knowledge freshness",
-          "what": "Keep the documents the AI answers from up to date",
-          "applies": "the documents an AI model answers from keep changing",
+          "what": "Manter atualizados os documentos a partir dos quais a IA responde",
+          "applies": "os documentos a partir dos quais um modelo de IA responde continuam mudando",
           "stage": "with-users",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "AI · agents & building with AI",
+      "name": "IA · agentes e construir com IA",
       "blocks": [
         {
           "name": "Agent loop",
-          "what": "An AI that plans, acts, checks the result, and repeats until the job is done",
-          "applies": "the term comes up",
+          "what": "Uma IA que planeja, age, verifica o resultado e repete até o trabalho estar feito",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "MCP",
-          "what": "A standard way to connect AI assistants to tools and data sources",
-          "applies": "the term comes up",
+          "what": "Uma forma padrão de conectar assistentes de IA a ferramentas e fontes de dados",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "Autonomy guardrails",
-          "what": "Limits on what an AI agent may do without asking, and how many steps it may take",
-          "applies": "an AI model in the app can take actions that change things",
+          "what": "Limites ao que um agente de IA pode fazer sem perguntar, e quantos passos pode dar",
+          "applies": "um modelo de IA no app consegue tomar ações que mudam coisas",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Actions that change or delete things need the user's approval, and each run has a cap on its number of steps."
+          "check": "Ações que mudam ou apagam coisas precisam da aprovação do usuário, e cada execução tem um teto de passos."
         },
         {
           "name": "Context engineering",
-          "what": "Choose carefully what the AI sees, so it has what it needs and nothing that distracts it",
-          "applies": "the term comes up",
+          "what": "Escolher com cuidado o que a IA vê, para ela ter o que precisa e nada que a distraia",
+          "applies": "o termo aparece",
           "stage": "any",
           "kind": "concept"
         },
         {
           "name": "AI code review",
-          "what": "Have an AI review each change for bugs before it is kept",
-          "applies": "every app",
+          "what": "Ter uma IA revisando cada mudança em busca de bugs antes de mantê-la",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "practice"
         },
         {
           "name": "Verify with AI",
-          "what": "Have the AI run and test what it built, instead of trusting that it works",
-          "applies": "every app",
+          "what": "Fazer a IA rodar e testar o que construiu, em vez de confiar que funciona",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "practice"
         },
         {
           "name": "Live prompts",
-          "what": "Change the app's prompts without releasing new code",
-          "applies": "prompts need tuning while the app is live",
+          "what": "Mudar os prompts do app sem lançar código novo",
+          "applies": "prompts precisam de ajuste enquanto o app está ao vivo",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Prompt versioning",
-          "what": "Keep a history of prompt changes, so a bad change can be undone",
-          "applies": "prompts change while the app is live",
+          "what": "Manter um histórico de mudanças de prompt, para uma mudança ruim poder ser desfeita",
+          "applies": "prompts mudam enquanto o app está ao vivo",
           "stage": "with-users",
           "kind": "checkable"
         },
         {
           "name": "Safe templates",
-          "what": "Let users edit templates that only fill in blanks and can never run code",
-          "applies": "users can edit templates the app fills in",
+          "what": "Deixar usuários editar templates que só preenchem lacunas e nunca conseguem rodar código",
+          "applies": "usuários podem editar templates que o app preenche",
           "stage": "with-users",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "Get paid",
+      "name": "Receba pagamentos",
       "blocks": [
         {
           "name": "Payments",
-          "what": "Take money through a payment provider, so card details never touch your app",
-          "applies": "the app takes payments",
+          "what": "Receber dinheiro por um provedor de pagamento, para dados do cartão nunca passarem pelo seu app",
+          "applies": "o app recebe pagamentos",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Card details go straight to the payment provider, and the app never receives or stores a card number. A test-mode payment completes end to end."
+          "check": "Dados do cartão vão direto ao provedor de pagamento, e o app nunca recebe nem guarda um número de cartão. Um pagamento em modo de teste se completa de ponta a ponta."
         },
         {
           "name": "Webhook fulfilment",
-          "what": "Grant what was bought only when the payment provider confirms the payment",
-          "applies": "the app takes payments",
+          "what": "Liberar o que foi comprado só quando o provedor de pagamento confirma o pagamento",
+          "applies": "o app recebe pagamentos",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Access is granted when the provider's signed webhook arrives, not when the browser returns. A fake webhook is refused, and a repeated one grants once."
+          "check": "O acesso é liberado quando o webhook assinado do provedor chega, não quando o navegador retorna. Um webhook falso é recusado, e um repetido libera uma vez."
         },
         {
           "name": "Subscriptions",
-          "what": "Charge on a schedule, and give or remove access as the subscription changes",
-          "applies": "the app sells subscriptions",
+          "what": "Cobrar numa agenda, e dar ou remover acesso conforme a assinatura muda",
+          "applies": "o app vende assinaturas",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Subscribing, renewing, cancelling and expiry each change the user's access correctly, driven by the provider's events in test mode."
+          "check": "Assinar, renovar, cancelar e expirar cada um muda o acesso do usuário corretamente, guiado pelos eventos do provedor em modo de teste."
         },
         {
           "name": "Failed payments",
-          "what": "Handle a renewal that does not go through: tell the user, wait, then remove access",
-          "applies": "the app sells subscriptions",
+          "what": "Tratar uma renovação que não passa: avisar o usuário, esperar, depois remover o acesso",
+          "applies": "o app vende assinaturas",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A failed renewal marks the account as past due, tells the user, and removes access after the grace period."
+          "check": "Uma renovação falha marca a conta como em atraso, avisa o usuário e remove o acesso depois do período de tolerância."
         },
         {
           "name": "Money as cents",
-          "what": "Store amounts as whole numbers of the smallest unit, such as cents, to avoid rounding errors",
-          "applies": "the app stores or calculates money",
+          "what": "Guardar valores como números inteiros da menor unidade, como centavos, para evitar erros de arredondamento",
+          "applies": "o app guarda ou calcula dinheiro",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Amounts are stored and calculated as whole numbers of the smallest unit, such as cents. A test adds 10 cents and 20 cents and gets exactly 30, and a total over many items has no rounding drift."
+          "check": "Valores são guardados e calculados como inteiros da menor unidade, como centavos. Um teste soma 10 centavos e 20 centavos e obtém exatamente 30, e um total de muitos itens não tem desvio de arredondamento."
         }
       ]
     },
     {
-      "name": "Features users expect",
+      "name": "Funcionalidades que usuários esperam",
       "blocks": [
         {
           "name": "File uploads",
-          "what": "Let users upload files and get them back later",
-          "applies": "users upload files",
+          "what": "Deixar usuários enviar arquivos e recuperá-los depois",
+          "applies": "usuários enviam arquivos",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A valid file uploads and can be opened again. A file that is too large or of the wrong type is refused with a clear message."
+          "check": "Um arquivo válido é enviado e pode ser aberto de novo. Um arquivo grande demais ou do tipo errado é recusado com uma mensagem clara."
         },
         {
           "name": "Full-text search",
-          "what": "Let users find items by the words inside them",
-          "applies": "users search the app's content",
+          "what": "Deixar usuários encontrar itens pelas palavras dentro deles",
+          "applies": "usuários buscam o conteúdo do app",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Search finds items by words in their text, handles no results, and returns only what this user may see."
+          "check": "A busca encontra itens por palavras no texto, trata zero resultados e retorna só o que este usuário pode ver."
         },
         {
           "name": "Realtime updates",
-          "what": "Show changes on screen as they happen, without a refresh",
-          "applies": "changes must appear without a refresh",
+          "what": "Mostrar mudanças na tela conforme acontecem, sem atualizar",
+          "applies": "mudanças precisam aparecer sem atualizar",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A change made in one window appears in another within seconds without a refresh, and the connection recovers after it drops."
+          "check": "Uma mudança feita numa janela aparece em outra em segundos sem atualizar, e a conexão se recupera depois de cair."
         },
         {
           "name": "Scheduled jobs",
-          "what": "Run work at set times, such as a nightly report",
-          "applies": "some work runs on a clock",
+          "what": "Rodar trabalho em horários definidos, como um relatório noturno",
+          "applies": "algum trabalho roda num relógio",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "The job runs on schedule, a repeated or overlapping run does no double work, and a failure is logged."
+          "check": "O job roda no horário, uma execução repetida ou sobreposta não faz trabalho dobrado, e uma falha é registrada."
         },
         {
           "name": "Admin panel",
-          "what": "A private area where staff manage the app's data",
-          "applies": "the plan names a staff or admin role that manages the app's data",
+          "what": "Uma área privada onde a equipe gerencia os dados do app",
+          "applies": "o plano nomeia um papel de equipe ou administrador que gerencia os dados do app",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Only admins can open the admin area. A normal user is refused on every admin page and action."
+          "check": "Só admins conseguem abrir a área de administração. Um usuário comum é recusado em toda página e ação de admin."
         }
       ]
     },
     {
-      "name": "Usable for everyone",
+      "name": "Usável por todos",
       "blocks": [
         {
           "name": "Accessibility",
-          "what": "Make the app usable by everyone, including people who use a keyboard or a screen reader",
-          "applies": "the app has screens",
+          "what": "Fazer o app usável por todos, incluindo quem usa teclado ou leitor de tela",
+          "applies": "o app tem telas",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Every page works by keyboard alone, form fields have labels, and an automated accessibility scan reports no serious problems."
+          "check": "Toda página funciona só com teclado, campos de formulário têm rótulos, e uma varredura automatizada de acessibilidade não reporta problemas sérios."
         },
         {
           "name": "Responsive design",
-          "what": "Make every screen work at every size, from phone to desktop",
-          "applies": "the app is used on different screen sizes",
+          "what": "Fazer toda tela funcionar em todo tamanho, do celular ao desktop",
+          "applies": "o app é usado em tamanhos de tela diferentes",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Every screen is usable at phone width: nothing cut off, no sideways scrolling, buttons large enough to tap."
+          "check": "Toda tela é usável na largura de celular: nada cortado, sem rolagem lateral, botões grandes o bastante para tocar."
         },
         {
           "name": "Screen states",
-          "what": "Show something useful while data loads, when there is none, and when loading fails",
-          "applies": "the app has screens that load data",
+          "what": "Mostrar algo útil enquanto os dados carregam, quando não há nenhum e quando o carregamento falha",
+          "applies": "o app tem telas que carregam dados",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Every screen that loads data shows a loading state, an empty state and an error state. Tests force each one."
+          "check": "Toda tela que carrega dados mostra um estado de carregamento, um estado vazio e um estado de erro. Testes forçam cada um."
         },
         {
           "name": "Localization",
-          "what": "Show the app in more than one language, including right-to-left ones where needed",
-          "applies": "the app must work in more than one language",
+          "what": "Mostrar o app em mais de um idioma, incluindo os da direita para a esquerda onde for preciso",
+          "applies": "o app precisa funcionar em mais de um idioma",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "All visible text comes from translation files. Switching language changes every screen, including right-to-left layout where the language needs it."
+          "check": "Todo texto visível vem de arquivos de tradução. Trocar o idioma muda toda tela, incluindo o layout da direita para a esquerda onde o idioma exigir."
         }
       ]
     },
     {
-      "name": "Don't ship bugs",
+      "name": "Não envie bugs",
       "blocks": [
         {
           "name": "Environments",
-          "what": "Separate copies of the app for building, testing and real users, so tests never touch real data",
-          "applies": "the app is going live",
+          "what": "Cópias separadas do app para construir, testar e para usuários reais, para os testes nunca tocarem dados reais",
+          "applies": "o app vai ao ar",
           "stage": "go-live",
           "kind": "checkable"
         },
         {
           "name": "Store times in UTC",
-          "what": "Save every time on one standard clock, and convert it to each user's time zone when showing it",
-          "applies": "the app stores dates or times",
+          "what": "Gravar toda hora num relógio padrão, e convertê-la para o fuso de cada usuário ao mostrar",
+          "applies": "o app guarda datas ou horas",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Times are stored in UTC and shown in the user's time zone. A test saves a time in one time zone and reads it in another, and both show the same moment."
+          "check": "Horas são guardadas em UTC e mostradas no fuso do usuário. Um teste salva uma hora num fuso e lê em outro, e os dois mostram o mesmo momento."
         },
         {
           "name": "Regression tests",
-          "what": "A test added with every bug fix, so the same bug cannot come back unnoticed",
-          "applies": "every app",
+          "what": "Um teste adicionado a cada correção de bug, para o mesmo bug não voltar sem ser notado",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "review",
-          "check": "Every bug fix comes with a test that fails without the fix and passes with it, and the check command runs it."
+          "check": "Toda correção de bug vem com um teste que falha sem a correção e passa com ela, e o comando de verificação o roda."
         }
       ]
     },
     {
-      "name": "Get the details right",
+      "name": "Acerte os detalhes",
       "blocks": [
         {
           "name": "Debugging with AI",
-          "what": "Give the AI the exact error and the steps that cause it, and have it find the cause before changing code",
-          "applies": "every app",
+          "what": "Dar à IA o erro exato e os passos que o causam, e fazê-la encontrar a causa antes de mudar código",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "practice"
         },
         {
           "name": "Component library",
-          "what": "One shared set of buttons, inputs and dialogs, so every screen looks and behaves the same",
-          "applies": "the app has screens",
+          "what": "Um conjunto compartilhado de botões, campos e diálogos, para toda tela parecer e se comportar igual",
+          "applies": "o app tem telas",
           "stage": "day-one-if",
           "kind": "practice"
         },
         {
           "name": "Guessable IDs",
-          "what": "Use ids in links that cannot be guessed by counting, such as 1, 2, 3",
-          "applies": "ids appear in links or in the API",
+          "what": "Usar ids em links que não podem ser adivinhados contando, como 1, 2, 3",
+          "applies": "ids aparecem em links ou na API",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "Ids in links and API responses are not counting numbers. Changing an id by one finds nothing."
+          "check": "Ids em links e respostas da API não são números sequenciais. Mudar um id em um não encontra nada."
         },
         {
           "name": "Account recovery",
-          "what": "A safe way for users who forgot their password to get back in",
-          "applies": "users log in with a password",
+          "what": "Uma forma segura de usuários que esqueceram a senha voltarem a entrar",
+          "applies": "usuários entram com senha",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A reset link works once and expires. The reset page gives the same answer whether or not the email has an account."
+          "check": "Um link de redefinição funciona uma vez e expira. A página de redefinição dá a mesma resposta tendo ou não uma conta com aquele e-mail."
         },
         {
           "name": "Soft delete",
-          "what": "Hide deleted items instead of erasing them at once, so they can be restored",
-          "applies": "the user wants deleted items to be restorable",
+          "what": "Esconder itens apagados em vez de apagá-los de vez, para poderem ser restaurados",
+          "applies": "o usuário quer que itens apagados possam ser restaurados",
           "stage": "day-one-if",
           "kind": "checkable",
           "proof": "test",
-          "check": "A deleted item disappears for the user and can be restored for a set period."
+          "check": "Um item apagado some para o usuário e pode ser restaurado por um período definido."
         }
       ]
     },
     {
-      "name": "Ship it & go live",
+      "name": "Publique e vá ao ar",
       "blocks": [
         {
           "name": "Testing",
-          "what": "Automated checks that prove each feature works, so a break is caught before users see it",
-          "applies": "every app",
+          "what": "Verificações automatizadas que provam que cada funcionalidade funciona, para uma quebra ser pega antes dos usuários verem",
+          "applies": "todo app",
           "stage": "day-one",
           "kind": "checkable",
           "scope": "cross-cutting",
           "proof": "test",
-          "check": "Every feature has tests for the normal case and at least one failure case, and the check command runs them all."
+          "check": "Toda funcionalidade tem testes para o caso normal e pelo menos um caso de falha, e o comando de verificação roda todos."
         },
         {
           "name": "Playwright",
-          "what": "Tests that use the app the way a person does, by clicking through it; Playwright is a common tool for this on the web",
-          "applies": "the app has screens",
+          "what": "Testes que usam o app como uma pessoa, clicando por ele; Playwright é uma ferramenta comum para isso na web",
+          "applies": "o app tem telas",
           "stage": "day-one-if",
           "kind": "checkable",
           "scope": "setup",
           "proof": "test",
-          "check": "At least one test drives the real app the way a person would, and the check command runs it. Each run starts its own copy of the app and never reuses one that is already running."
+          "check": "Pelo menos um teste dirige o app real como uma pessoa faria, e o comando de verificação o roda. Cada execução inicia a própria cópia do app e nunca reutiliza uma que já esteja rodando."
         },
         {
           "name": "CI/CD",
-          "what": "Run the checks automatically on every change, and release automatically when they pass",
-          "applies": "the app is going live",
+          "what": "Rodar as verificações automaticamente em toda mudança, e lançar automaticamente quando passam",
+          "applies": "o app vai ao ar",
           "stage": "go-live",
           "kind": "checkable"
         },
         {
           "name": "Domain & DNS",
-          "what": "Your app's web address, and the settings that point it at your server",
-          "applies": "the app is going live on the internet",
+          "what": "O endereço web do seu app, e as configurações que o apontam para o seu servidor",
+          "applies": "o app vai ao ar na internet",
           "stage": "go-live",
           "kind": "checkable"
         }
       ]
     },
     {
-      "name": "How your pages show up",
+      "name": "Como suas páginas aparecem",
       "blocks": [
         {
           "name": "noindex",
-          "what": "Tell search engines not to list private pages",
-          "applies": "a web app with private pages is going live",
+          "what": "Dizer aos buscadores para não listar páginas privadas",
+          "applies": "um app web com páginas privadas vai ao ar",
           "stage": "go-live",
           "kind": "checkable"
         },
         {
           "name": "Social preview",
-          "what": "The title, text and image that appear when someone shares a link to your app",
-          "applies": "public web pages are going live",
+          "what": "O título, texto e imagem que aparecem quando alguém compartilha um link do seu app",
+          "applies": "páginas web públicas vão ao ar",
           "stage": "go-live",
           "kind": "checkable"
         }

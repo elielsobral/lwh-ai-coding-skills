@@ -1,62 +1,62 @@
 ---
 name: lwh-whats-next
-description: Shows where an lwh project stands (plan, challenge, design, tasks, build, security) and the one command to run next. Use when the user asks what to do next, or how to start building an app, in a project that has docs/plan.md, docs/tasks/ or .work/, or when they ask about the lwh skills.
+description: "Mostra onde um projeto lwh está (plano, desafio, design, tarefas, construção, segurança) e o único comando a rodar em seguida. Use quando o usuário perguntar o que fazer agora, ou como começar a construir um app, num projeto que tenha docs/plan.md, docs/tasks/ ou .work/, ou quando ele perguntar sobre as skills lwh."
 ---
 
-# What's next
+# O que vem agora
 
-Tell the user where their project is and the one command to run now. Read only the small state files; do not read code or task bodies.
+Diga ao usuário onde o projeto está e o único comando a rodar agora. Leia apenas os arquivos de estado pequenos; não leia código nem corpos de tarefas.
 
-The project folder is `${CLAUDE_PROJECT_DIR}`. Look only there, never in other folders this session can see.
+A pasta do projeto é `${CLAUDE_PROJECT_DIR}`. Olhe só ali, nunca em outras pastas que a sessão consiga ver.
 
-## First, a guard
+## Primeiro, uma guarda
 
-If none of `docs/plan.md`, `docs/tasks/` or `.work/` exists in the project folder, and the user did not ask about these skills or about starting an app, say nothing more than one line: "No lwh project here. `/lwh-guide` explains these skills." Then stop, and carry on with whatever the user was doing.
+Se nenhum de `docs/plan.md`, `docs/tasks/` ou `.work/` existir na pasta do projeto, e o usuário não tiver perguntado sobre estas skills nem sobre começar um app, diga apenas uma linha: "Não há um projeto lwh aqui. O `/lwh-guide` explica estas skills." Depois pare e continue com o que o usuário estava fazendo.
 
-Otherwise read `${CLAUDE_SKILL_DIR}/house-style.md` and follow it.
+Caso contrário, leia `${CLAUDE_SKILL_DIR}/house-style.md` e siga-o.
 
-If the project folder is the user's home folder, the Desktop, Documents or Downloads, say in two lines that an app needs its own folder, and that they should open Claude Code there.
+Se a pasta do projeto for a pasta home do usuário, a Área de Trabalho, Documentos ou Downloads, diga em duas linhas que um app precisa da própria pasta, e que ele deve abrir o Claude Code lá.
 
-## Work out where the project is
+## Descubra onde o projeto está
 
-Read the first line of `.work/RUN.md` (its `state:`), the plan's frontmatter, whether `docs/design.md` exists, the rows of the task index that are not `done`, and the first three lines of `docs/security-report.md`. Check in this order and stop at the first match:
+Leia a primeira linha de `.work/RUN.md` (o `state:`), o frontmatter do plano, se `docs/design.md` existe, as linhas do índice de tarefas que não estão `done`, e as três primeiras linhas de `docs/security-report.md`. Verifique nesta ordem e pare no primeiro caso que casar:
 
-| What you find | Where they are | Next command |
+| O que você encontra | Onde ele está | Próximo comando |
 |---|---|---|
-| `.work/STOP` exists and `RUN.md` says `state: running` | A stop was requested and the run is winding down | Nothing. It stops by itself at the next clean point |
-| `RUN.md` says `state: running` | A run is going, or it crashed | If no window is running it, `/lwh-run` recovers and continues |
-| `RUN.md` says `state: paused` or `stopped` | A run stopped partway | `/lwh-run` continues it |
-| `.work/INDEX.md` with tasks not done | A run over the user's own task list is partway | `/lwh-run` |
-| No `docs/plan.md`, no code | Starting from an idea | `/lwh-plan-app`, or `/lwh-guide` for a tour first |
-| No `docs/plan.md`, but there is code | An existing app with no plan | `/lwh-plan-app` (it reads the code first) |
-| Plan with status `draft` | Planned or changed, not yet checked for holes | `/clear`, then `/lwh-challenge-plan` |
-| `docs/design/` holds mockups, no `docs/design.md` | A design was started and not finished | `/lwh-design` picks it up |
-| Plan with status `challenged`, the app has screens, no `docs/design.md` | Plan is solid, the look is not decided | `/lwh-design` (recommended). `/lwh-make-tasks` skips it |
-| Plan with status `challenged` | Plan is solid, not yet split into tasks | `/lwh-make-tasks` |
-| `security` tasks all `done`, and no report, or a report whose `Security tasks` line does not name them | The reviewers have finished, and nothing is fixed yet | `/lwh-security-check` (writes the report and asks what to fix) |
-| The report's `Waiting for fixes` line names tasks, and each is `done` or `blocked` | The chosen fixes were made | `/lwh-security-check` (brings the report up to date) |
-| `you` tasks with status `todo` or `skipped` | Something is waiting on the user | Name them in one line each, then `/lwh-run`, which walks through the new ones, and through a skipped one when the user names it |
-| Tasks with status `todo` or `in-progress` | Ready to build, or partway through | `/lwh-run` |
-| Only `blocked` tasks left | The run got stuck | Name them with their notes, then `/lwh-run`, which gives each one more try |
-| All tasks `done`, no `security` tasks | Built, not security tested | `/lwh-security-check` |
-| A report, and commits since the one it covers that are not its own fixes | New code since the last security check | `/lwh-security-check` |
-| Everything done and reported | Finished | Say plainly that these skills do not put the app online, and list the plan's "Before going live" blocks, one line each. Then `/lwh-plan-app`, to add the next feature |
+| `.work/STOP` existe e o `RUN.md` diz `state: running` | Uma parada foi pedida e a execução está se encerrando | Nada. Ela para sozinha no próximo ponto limpo |
+| O `RUN.md` diz `state: running` | Uma execução está rodando, ou travou | Se nenhuma janela estiver rodando, `/lwh-run` recupera e continua |
+| O `RUN.md` diz `state: paused` ou `stopped` | Uma execução parou no meio | `/lwh-run` continua |
+| `.work/INDEX.md` com tarefas não concluídas | Uma execução sobre a lista de tarefas do usuário está no meio | `/lwh-run` |
+| Sem `docs/plan.md`, sem código | Começando de uma ideia | `/lwh-plan-app`, ou `/lwh-guide` para um tour primeiro |
+| Sem `docs/plan.md`, mas há código | Um app existente sem plano | `/lwh-plan-app` (ele lê o código primeiro) |
+| Plano com status `draft` | Planejado ou alterado, ainda não verificado em busca de buracos | `/clear`, depois `/lwh-challenge-plan` |
+| `docs/design/` tem mockups, sem `docs/design.md` | Um design foi começado e não terminado | `/lwh-design` o retoma |
+| Plano com status `challenged`, o app tem telas, sem `docs/design.md` | O plano está sólido, a aparência não está decidida | `/lwh-design` (recomendado). `/lwh-make-tasks` o pula |
+| Plano com status `challenged` | O plano está sólido, ainda não dividido em tarefas | `/lwh-make-tasks` |
+| Tarefas `security` todas `done`, sem relatório, ou com relatório cuja linha "Tarefas de segurança" não as nomeia | Os revisores terminaram, e nada foi corrigido ainda | `/lwh-security-check` (escreve o relatório e pergunta o que corrigir) |
+| A linha "Aguardando correções" do relatório nomeia tarefas, e cada uma está `done` ou `blocked` | As correções escolhidas foram feitas | `/lwh-security-check` (atualiza o relatório) |
+| Tarefas `you` com status `todo` ou `skipped` | Algo espera pelo usuário | Nomeie-as em uma linha cada, depois `/lwh-run`, que conduz as novas e uma pulada quando o usuário nomear |
+| Tarefas com status `todo` ou `in-progress` | Pronto para construir, ou no meio | `/lwh-run` |
+| Só tarefas `blocked` restantes | A execução travou | Nomeie-as com as notas, depois `/lwh-run`, que dá mais uma tentativa a cada uma |
+| Todas as tarefas `done`, sem tarefas `security` | Construído, sem verificação de segurança | `/lwh-security-check` |
+| Um relatório, e commits desde o que ele cobre que não são as próprias correções | Código novo desde a última verificação de segurança | `/lwh-security-check` |
+| Tudo concluído e relatado | Terminado | Diga com clareza que estas skills não colocam o app online, e liste os blocos "Antes de ir ao ar" do plano, uma linha cada. Depois `/lwh-plan-app`, para adicionar a próxima funcionalidade |
 
-## Tell the user
+## Diga ao usuário
 
-In five lines or fewer:
+Em cinco linhas ou menos:
 
-- where the project is, in plain words
-- the next command and what it does
-- progress, if tasks exist: how many are done out of how many, and the current milestone
+- onde o projeto está, em palavras simples
+- o próximo comando e o que ele faz
+- o progresso, se houver tarefas: quantas estão prontas de quantas, e o marco atual
 
-If the user asks what the commands are, give one line each:
+Se o usuário perguntar quais são os comandos, dê uma linha cada:
 
-- **`/lwh-plan-app`:** an interview that turns the idea into a written plan.
-- **`/lwh-challenge-plan`:** looks for holes in the plan and fixes them before anything is built.
-- **`/lwh-design`:** builds mockups to choose from and settles how the app looks, before it is built. Recommended for apps with screens.
-- **`/lwh-make-tasks`:** splits the plan into small tasks, each with its tests.
-- **`/lwh-run`:** gets the tasks done and verified, as many at a time as the user chooses. Works on any task list.
-- **`/lwh-stop`:** stops a run cleanly at the nearest safe point. Run it from a second window.
-- **`/lwh-security-check`:** has fresh reviewers attack the app, reports what they find as high, medium and low, and fixes what the user chooses.
-- **`/lwh-guide`:** a short tour of these skills, and answers to questions about them.
+- **`/lwh-plan-app`:** uma entrevista que transforma a ideia em um plano escrito.
+- **`/lwh-challenge-plan`:** procura buracos no plano e os corrige antes de qualquer construção.
+- **`/lwh-design`:** constrói mockups para escolher e resolve a aparência do app antes da construção. Recomendado para apps com telas.
+- **`/lwh-make-tasks`:** divide o plano em tarefas pequenas, cada uma com seus testes.
+- **`/lwh-run`:** conclui e verifica as tarefas, quantas o usuário escolher de cada vez. Funciona com qualquer lista de tarefas.
+- **`/lwh-stop`:** para uma execução de forma limpa no ponto seguro mais próximo. Rode numa segunda janela.
+- **`/lwh-security-check`:** manda revisores novos atacarem o app, relata o que encontram como alto, médio e baixo, e corrige o que o usuário escolher.
+- **`/lwh-guide`:** um tour curto destas skills, e respostas a perguntas sobre elas.

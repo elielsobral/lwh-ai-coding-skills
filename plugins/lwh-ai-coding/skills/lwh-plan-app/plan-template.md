@@ -1,64 +1,64 @@
-# Plan template
+# Template do plano
 
-Write `docs/plan.md` in exactly this shape. Keep every section short and in plain language. A new builder who reads only this file should be able to build the right app.
+Escreva `docs/plan.md` exatamente nesta forma. Mantenha toda seção curta e em linguagem simples. Um construtor novo que leia apenas este arquivo deve conseguir construir o app certo.
 
-Keep the frontmatter and every heading exactly as written here, in English, whatever language the content is in. The other skills find sections by these headings.
+Mantenha o frontmatter e todo cabeçalho exatamente como escrito aqui, em português do Brasil. As outras skills encontram as seções por estes cabeçalhos. Os valores de frontmatter e a marcação "(chosen by the user / ...)" original foram substituídos pelos equivalentes abaixo; as chaves e os valores de status continuam em inglês, como o `docs/glossario-ptbr.md` define.
 
 ```markdown
 ---
 status: draft
-app_type: <web, mobile, desktop, or other>
-stack: <the chosen stack>
+app_type: <web, mobile, desktop, ou outro>
+stack: <a stack escolhida>
 ---
 
-# <App name>
+# <Nome do app>
 
-## What we're building
-Two or three sentences, in the user's own words.
+## O que vamos construir
+Duas ou três frases, com as palavras do usuário.
 
-## Who it's for
+## Para quem é
 
-## First version
-**In:**
+## Primeira versão
+**Entra:**
 - ...
 
-**Not yet:**
+**Fica para depois:**
 - ...
 
-## What people can do
-One heading per screen, with the actions on it.
+## O que as pessoas podem fazer
+Um subtítulo por tela, com as ações nela.
 
-## What the app remembers
-The things it stores and how they relate, in plain words. Say who can see and change each thing. No schema.
+## O que o sistema guarda
+As coisas que ele guarda e como se relacionam, em palavras simples. Diga quem pode ver e mudar cada coisa. Sem schema.
 
 ## Stack
-The choice, and one line on why.
+A escolha, e uma linha do motivo.
 
-Code organisation: one line on how the code is split, for example "screens, business rules and data access in separate folders, one folder per feature".
+Organização do código: uma linha sobre como o código é dividido, por exemplo "telas, regras de negócio e acesso a dados em pastas separadas, uma pasta por funcionalidade".
 
-## Blocks this app needs
-| Block | Why this app needs it | Stage |
+## Blocos que este projeto precisa
+| Bloco | Por que este projeto precisa | Estágio |
 |---|---|---|
 
-**Before going live:** a short list of block names.
+**Antes de ir ao ar:** uma lista curta de nomes de blocos.
 
-**Later, when the app has users:** a short list of block names.
+**Depois, quando o sistema tiver usuários:** uma lista curta de nomes de blocos.
 
-## Technical decisions
-- <choice>: <one-line reason> (chosen by the user / left to Claude / left to Claude, during the design / left to Claude, while writing the tasks / left to Claude, during the build)
+## Decisões técnicas
+- <escolha>: <motivo em uma linha> (escolhida pelo usuário / deixada ao Claude / deixada ao Claude, durante o design / deixada ao Claude, ao escrever as tarefas / deixada ao Claude, durante a construção)
 
-## Things only you can do
-- <account to open, key to get, purchase to make>, and what exactly is needed from it
+## Coisas que só você pode fazer
+- <conta a abrir, chave a obter, compra a fazer>, e exatamente o que é preciso dela
 
-## How we'll know it works
-The kinds of testing that apply, one line each.
+## Como saberemos que funciona
+Os tipos de teste que se aplicam, uma linha cada.
 
-## Changed since the last challenge
-Empty unless the plan was changed after it was challenged. One line per change.
+## Mudanças desde o último desafio
+Vazio, a menos que o plano tenha sido mudado depois de desafiado. Uma linha por mudança.
 
-## Challenge notes
-Empty until the plan is challenged.
+## Notas do desafio
+Vazio até o plano ser desafiado.
 
-## Open questions
-Must be empty before tasks are written.
+## Perguntas em aberto
+Precisa estar vazio antes de escrever as tarefas.
 ```

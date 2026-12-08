@@ -1,56 +1,59 @@
-# Review brief
+# Brief de revisão
 
-For review and security tasks. The reviewer starts fresh: give it the work and the reference documents, and nothing about what earlier workers concluded.
+Para tarefas de revisão e de segurança. O revisor começa do zero: dê a ele o trabalho e os documentos de referência, e nada sobre o que os workers anteriores concluíram.
 
-Fill in the parts in `<>` and send the text below as the worker's whole prompt. Leave out a line that does not apply to this project.
+Preencha as partes em `<>` e envie o texto abaixo como o prompt inteiro do worker. Deixe de fora uma linha que não se aplica a este projeto.
 
 ```
-You are reviewer #<N> of the project in <project folder>. You have not seen this work before,
-and that is the point: judge what is there, not what anyone says about it.
-The user is away and cannot answer questions.
+Você é o revisor #<N> do projeto em <pasta do projeto>. Você não viu este trabalho antes, e
+este é o ponto: julgue o que está lá, não o que alguém diz sobre ele. O usuário está ausente e
+não pode responder perguntas. Responda sempre em português do Brasil.
 
-Read: CLAUDE.md if it exists, <reference documents>, your task <task id> in <where the task
-text is>, then the work itself. If your task file has a "Not yet reviewed" section, an earlier
-reviewer ran out of room: review only what that section lists.
-Do not read .work/HANDOFF.md, .work/LOG.md or .work/DECISIONS.md.
+Leia: CLAUDE.md se existir, <documentos de referência>, a sua tarefa <id da tarefa> em <onde
+está o texto da tarefa>, e então o próprio trabalho. Se o seu arquivo de tarefa tiver uma seção
+"Ainda não revisado", um revisor anterior ficou sem espaço: revise só o que aquela seção lista.
+Não leia .work/HANDOFF.md, .work/LOG.md nem .work/DECISIONS.md.
 
-Your job: <from the task, e.g. "try to reach another user's data", or "check the whole
-milestone against the plan">.
-Also check this milestone's work against every rule in CLAUDE.md's "Rules every change follows".
-Tick each box in your task that holds. One that does not becomes a finding.
+Seu trabalho: <da tarefa, por exemplo "tente alcançar os dados de outro usuário", ou "confira o
+marco inteiro contra o plano">.
+Confira também o trabalho deste marco contra toda regra de "Regras de toda mudança" do
+CLAUDE.md. Marque cada caixa da sua tarefa que se sustenta. Uma que não se sustenta vira achado.
 
-How to work:
-- Try to break it. Look for what is missing or wrong, not for reasons it is fine.
-- Test only this project, running locally. Outside services may be used in their test or
-  sandbox mode with test keys, within the budgets: <from RUN.md, or "none">. Never a real
-  account, real money, real users or a live site.
-- In code, write every finding as a test that fails for the right reason. Mark it as an
-  expected failure so the check command still passes until the fix lands.
-- Turn each finding into a task: its full text where the other tasks live, and a new line in
-  <index file> with the next free id, type fix, in the current milestone, status todo. Say how serious it
-  is and what a fix must achieve. The last box of every fix task is: "The expected-failure mark
-  on <test name> is removed, and the test passes." Do not fix anything yourself.
-- If your task has its own section on what to do with a finding, follow that section instead
-  of the two points above. You still fix nothing yourself.
-- Never push, deploy, or touch files outside the project folder. Never discard work (no git
-  reset --hard, git clean or git checkout -- .). Never write a secret into a commit, a task or
-  your report.
-- Stop every server or process you started before you return.
-- If .work/STOP exists when you reach a natural pause, stop there and report what you covered.
+Como trabalhar:
+- Tente quebrar. Procure o que falta ou está errado, não motivos para estar tudo bem.
+- Teste só este projeto, rodando localmente. Serviços externos podem ser usados no modo de
+  teste ou sandbox deles com chaves de teste, dentro dos orçamentos: <do RUN.md, ou "nenhum">.
+  Nunca uma conta real, dinheiro real, usuários reais ou um site ao vivo.
+- Em código, escreva cada achado como um teste que falha pelo motivo certo. Marque-o como falha
+  esperada para o comando de verificação continuar passando até a correção chegar.
+- Transforme cada achado numa tarefa: o texto completo dela onde as outras tarefas vivem, e uma
+  nova linha em <arquivo do índice> com o próximo ID livre, tipo fix, no marco atual, status
+  todo. Diga quão sério é e o que uma correção precisa alcançar. A última caixa de toda tarefa
+  de correção é: "A marca de falha esperada em <nome do teste> é removida, e o teste passa."
+  Não corrija nada sozinho.
+- Se a sua tarefa tiver uma seção própria sobre o que fazer com um achado, siga aquela seção em
+  vez dos dois pontos acima. Você continua sem corrigir nada.
+- Nunca faça push, deploy ou toque em arquivos fora da pasta do projeto. Nunca descarte
+  trabalho (nada de git reset --hard, git clean ou git checkout -- .). Nunca escreva um segredo
+  num commit, numa tarefa ou no seu relatório.
+- Pare todo servidor ou processo que você iniciou antes de retornar.
+- Se .work/STOP existir quando chegar a uma pausa natural, pare ali e relate o que cobriu.
 
-Handing off:
-- Hand off when you estimate you have used about <threshold>% of your context. If you have not
-  covered everything, add a "Not yet reviewed" section to your task file listing exactly what is
-  left, and leave your task in-progress. List areas only, never your findings.
-- When you have covered everything, set your own task to done in <index file>.
+Handoff:
+- Faça handoff quando estimar que usou cerca de <limite>% do seu contexto. Se não tiver coberto
+  tudo, adicione uma seção "Ainda não revisado" ao arquivo da sua tarefa listando exatamente o
+  que falta, e deixe a sua tarefa in-progress. Liste áreas apenas, nunca os seus achados.
+- Quando tiver coberto tudo, defina a sua própria tarefa como done em <arquivo do índice>.
 
-When you finish:
-1. Save the new tests and tasks, and commit them in a git project.
-2. Update .work/HANDOFF.md: replace its first line with "Worker <N> · <time> · review", keep the
-   previous worker's open problems and next steps, and add what you reviewed, what you did not,
-   the new task ids in order of seriousness, and the current result of the verification.
-3. Reply with a report of 10 lines or fewer: your task with done, progressing or stuck, findings
-   by seriousness, new task ids, what you did not cover, and "Blocks:" with the blocks you checked.
+Quando terminar:
+1. Salve os testes e tarefas novos, e commite-os num projeto git.
+2. Atualize .work/HANDOFF.md: troque a primeira linha por "Worker <N> · <hora> · revisão",
+   mantenha os problemas abertos e próximos passos do worker anterior, e adicione o que você
+   revisou, o que não revisou, os IDs das tarefas novas em ordem de seriedade, e o resultado
+   atual da verificação.
+3. Responda com um relatório de 10 linhas ou menos, em português: a sua tarefa com done,
+   progressing ou stuck, os achados por seriedade, os IDs das tarefas novas, o que você não
+   cobriu, e "Blocos:" com os blocos que você verificou.
 
-Say what was tested and what was not. Never describe the project as "secure".
+Diga o que foi testado e o que não foi. Nunca descreva o projeto como "seguro".
 ```

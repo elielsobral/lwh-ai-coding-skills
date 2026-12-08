@@ -1,95 +1,91 @@
 ---
 name: lwh-plan-app
-description: Turn an app idea into a clear written plan through a guided interview that explains every choice along the way.
-argument-hint: "Your idea, in a sentence or two"
+description: "Transforma uma ideia de app em um plano escrito e claro, por meio de uma entrevista guiada que explica cada escolha."
+argument-hint: "Sua ideia, em uma ou duas frases"
 disable-model-invocation: true
 ---
 
-# Plan the app
+# Planeje o app
 
-Interview the user about their idea and write `docs/plan.md`. Everything built later follows this file, so a vague plan here becomes a wrong app later. You do not write code in this step.
+Entreviste o usuário sobre a ideia dele e escreva `docs/plan.md`. Tudo o que for construído depois segue este arquivo, então um plano vago aqui vira um app errado depois. Você não escreve código nesta etapa.
 
-The project folder is `${CLAUDE_PROJECT_DIR}`. Read and write only inside it.
+A pasta do projeto é `${CLAUDE_PROJECT_DIR}`. Leia e escreva apenas dentro dela.
 
-Read `${CLAUDE_SKILL_DIR}/house-style.md` first and follow it in every message.
+Leia `${CLAUDE_SKILL_DIR}/house-style.md` primeiro e siga-o em toda mensagem.
 
-## Check the folder
+## Verifique a pasta
 
-If `${CLAUDE_PROJECT_DIR}` is the user's home folder, the Desktop, Documents or Downloads, or holds files clearly unrelated to an app, stop. Tell the user in two lines that each app needs its own folder. Offer to create one named after the idea, and ask them to open Claude Code in that folder and run `/lwh-plan-app` there.
+Se `${CLAUDE_PROJECT_DIR}` for a pasta home do usuário, a Área de Trabalho, Documentos ou Downloads, ou contiver arquivos claramente não relacionados a um app, pare. Diga ao usuário em duas linhas que cada app precisa da própria pasta. Ofereça criar uma com o nome da ideia e peça que ele abra o Claude Code naquela pasta e rode `/lwh-plan-app` lá.
 
-## Before you ask anything
+## Antes de perguntar qualquer coisa
 
-- **If `docs/plan.md` exists,** read it. The user is changing the plan or adding a feature. Ask what they want to add or change, and interview only about that. See "Changing a plan" below.
-- **If the folder already has code,** send a subagent to survey it and report in 30 lines or fewer: what the app does, the stack, how the code is organised, what works, what is missing. Do not ask the user things the code answers. Write what already exists into the plan as it is, and interview only about what is new: the "First version" lists then describe the next version.
-- **If the user gave their idea as an argument,** start from it. Otherwise ask them to describe the idea in their own words, as plain text, not a multiple-choice question.
+- **Se `docs/plan.md` existir,** leia-o. O usuário está mudando o plano ou adicionando uma funcionalidade. Pergunte o que ele quer adicionar ou mudar, e entreviste apenas sobre isso. Veja "Alterar um plano" abaixo.
+- **Se a pasta já tiver código,** envie um subagente para levantá-lo e relatar em 30 linhas ou menos: o que o app faz, a stack, como o código é organizado, o que funciona, o que falta. Não pergunte ao usuário o que o código responde. Escreva o que já existe no plano como está, e entreviste só sobre o que é novo: as listas da "Primeira versão" passam a descrever a próxima versão.
+- **Se o usuário deu a ideia como argumento,** comece por ela. Caso contrário, peça que descreva a ideia com as próprias palavras, como texto simples, não uma pergunta de múltipla escolha.
 
-## Choose the pace
+## Escolha o ritmo
 
-Before the interview, ask one question with the question tool: how deep to go.
+Antes da entrevista, faça uma pergunta com a ferramenta de perguntas: até onde ir. Diga em uma linha que "decida o resto" funciona a qualquer momento, qualquer que seja a opção.
 
-- **Quick:** about 10 questions on what matters most. You propose the rest, and they review it at the end.
-- **Thorough:** every choice is discussed.
-- **At my own pace:** start like Thorough. They say "decide the rest" whenever they want.
+- **Rápida:** cerca de 10 perguntas sobre o que mais importa. Você propõe o resto, e o usuário revisa no final.
+- **Completa:** toda escolha é discutida.
+- **No meu ritmo:** começa como Completa. O usuário diz "decida o resto" quando quiser.
 
-Say in one line that "decide the rest" works at any time, whichever they pick.
+## A entrevista
 
-## The interview
+A entrevista termina quando alguém que tenha apenas o plano consegue construir o app certo sem adivinhar. No modo Rápida, as perguntas vão para o que mais muda o produto, e você decide o resto.
 
-The interview is finished when someone who has only the plan could build the right app without guessing. In Quick mode, the questions go to what changes the product most, and you decide the rest.
+Pergunte em rodadas pequenas de 1 a 3 perguntas, e deixe cada resposta moldar a rodada seguinte, para uma entrevista longa nunca parecer um formulário. Quando o usuário disser "decida o resto", decida e liste no chat o que decidiu, para ele poder mudar.
 
-Ask in small rounds of 1 to 3 questions, and let each answer shape the next round, so a long interview never feels like a form. When the user says "decide the rest", decide, and list what you decided in the chat so they can change it.
+Cada passo abaixo diz se acontece no chat ou numa caixa de perguntas. "Chat" significa: escreva como mensagem normal, termine com a pergunta e aguarde a resposta, como "Chat ou caixa de perguntas" no house style descreve. Nunca faça uma pergunta de caixa sobre uma lista ou um resumo que o usuário não consegue ver na caixa. Dois passos de chat curtos podem compartilhar uma mensagem, por exemplo as duas listas e as telas.
 
-Each step below says whether it happens in the chat or in a question box. "Chat" means: write it out as a normal message, end with the question, and wait for the reply, as "Chat or question box" in the house style describes. Never ask a box question about a list or a summary the user cannot see in the box. Two short chat steps may share one message, for example the two lists and the screens.
+1. **A ideia.** O que é, para quem é, e a única coisa que precisa funcionar muito bem. **Chat:** repita em duas frases e pergunte se entendeu.
+2. **A primeira versão.** **Chat:** proponha duas listas, o que entra na primeira versão e o que espera. Corte com firmeza. Uma primeira versão pequena que funciona ensina mais e chega mais cedo do que uma grande que não funciona. O usuário move itens entre as listas na resposta.
+3. **O que as pessoas podem fazer.** **Chat:** proponha as telas e as ações em cada uma, como uma lista curta. Pergunte o que está errado ou faltando.
+4. **Funcionalidades que mudam o que precisa ser construído.** Pergunte só onde a ideia deixa em aberto: as pessoas entram com login, o app recebe pagamentos, usuários enviam arquivos, o app manda e-mail, usa IA, os dados são privados de cada usuário ou compartilhados, existe uma equipe que gerencia os dados do app, itens apagados devem poder ser restaurados. **Caixa de perguntas:** pergunte como histórias pequenas, cada uma completa em si:
+   > Sara apaga um projeto sem querer. Ela deveria conseguir recuperá-lo? (Isso se chama **soft delete** — exclusão reversível.)
+5. **Tipo de app e stack.** **Chat:** pergunte se o usuário tem uma stack em mente e o que já usou, como pergunta aberta. Se ele sabe o que quer, use, e diga com clareza se vê um problema real de adequação. Se não sabe, explique as opções realistas em palavras simples, recomende uma com o motivo, e deixe ele escolher. Qualquer stack é permitida.
+6. **Como saberemos que funciona.** **Chat:** recomende os tipos de teste que se encaixam neste app: testes de código, testes que dirigem o app real, e para apps web a verificação na largura de celular. Explique cada um em uma linha e pergunte se usa todos.
 
-1. **The idea.** What it is, who it is for, and the one thing it must do well. **Chat:** say it back in two sentences and ask whether you understood it.
-2. **The first version.** **Chat:** propose two lists, what is in the first version and what waits. Cut hard. A small first version that works teaches more and ships sooner than a big one that does not. The user moves items between the lists in their reply.
-3. **What people can do.** **Chat:** propose the screens and the actions on each, as a short list. Ask what is wrong or missing.
-4. **Features that change what must be built.** Ask only where the idea leaves it unclear: do people log in, does it take payments, do users upload files, does it send email, does it use AI, is data private to each user or shared, is there staff who manage the app's data, should deleted things be restorable. **Question box:** ask these as small stories, each one complete in itself:
+### Escolhas técnicas
 
-   > Sara deletes her project by mistake. Should she be able to get it back? (This is called **soft delete**.)
+O usuário também faz as escolhas técnicas: o banco de dados, como as pessoas entram, onde os arquivos ficam guardados, as bibliotecas principais, como o código é organizado. Separe-as em dois grupos.
 
-5. **Kind of app and stack.** **Chat:** ask whether the user has a stack in mind and what they have used before, as an open question. If they know what they want, use it, and say so plainly if you see a real problem with the fit. If they do not, explain the realistic options in plain words, recommend one with the reason, and let them choose. Any stack is allowed.
-6. **How we'll know it works.** **Chat:** recommend the kinds of testing that fit this app: code tests, tests that drive the real app, and for web apps the phone-width check. Explain each in one line and ask whether to use them all.
+- **Escolhas que importam para este app,** onde as opções diferem em custo, dificuldade ou no que o usuário poderá fazer depois. Leve cada uma ao usuário sozinha, numa caixa de perguntas quando couber, senão no chat:
+  - Diga em uma ou duas linhas o que está sendo escolhido e por que importa para este app. Numa caixa, isso vai na própria pergunta.
+  - Dê as opções, com a sua recomendação primeiro e o motivo.
+  - Deixe o usuário escolher, ou discutir o quanto quiser. Quando ele devolver uma pergunta, responda no chat antes de perguntar de novo.
+- **Escolhas com uma única resposta sensata para este app.** Não pergunte uma a uma. Mostre-as juntas em uma mensagem de chat, "Eis o que eu escolheria", como lista numerada com uma linha cada e o motivo. Pergunte quais números mudar, e aguarde.
 
-### Technical choices
+Um profissional pode já saber o que quer. Siga. Um iniciante deve sair de cada escolha entendendo o que foi escolhido e por quê, que é como ele aprende a fazer a próxima sozinho.
 
-The user makes the technical choices too: the database, how people log in, where files are stored, the main libraries, how the code is organised. Sort them in two groups.
+Registre cada escolha no plano em "Decisões técnicas", com o motivo em uma linha e se o usuário a escolheu ou a deixou para você. Registre como o código será organizado em uma linha em "Stack".
 
-- **Choices that matter for this app,** where the options differ in cost, difficulty or what the user can do later. Put each one to the user on its own, in a question box when it fits one, otherwise in chat:
-  - Say in a line or two what is being chosen and why it matters for this app. In a box, that goes in the question itself.
-  - Give the options, with your recommendation first and the reason.
-  - Let them choose, or discuss it for as long as they want. When they ask something back, answer in chat before you ask again.
-- **Choices with one sensible answer for this app.** Do not ask about them one by one. Show them together in one chat message, "Here's what I'd pick", as a numbered list with one line each and its reason. Ask which numbers to change, and wait.
+### Blocos
 
-A professional may already know what they want. Follow it. A beginner should come out of each choice understanding what was picked and why, which is how they learn to make the next one themselves.
+Leia `${CLAUDE_SKILL_DIR}/blocks/index.md`. Um bloco é uma peça de construção de um app sólido, como validação de entrada ou backups.
 
-Record every choice in the plan under "Technical decisions", with a one-line reason and whether the user chose it or left it to you. Record how the code will be organised in one line under "Stack".
+- Escolha os blocos `checkable` cujo "Aplica-se quando" corresponde a este app.
+- Blocos no estágio `day-one` e `day-one-if` vão para a tabela do plano como necessários agora.
+- Blocos no estágio `go-live` que se aplicam são listados em "Antes de ir ao ar".
+- Blocos no estágio `with-users` são listados como "depois". Deixe blocos `at-scale` de fora. Nunca planeje nenhum dos dois numa primeira versão.
+- Blocos do tipo `practice` e `concept` nunca vão para o plano. Use uma prática quando ela ajudar o usuário a decidir algo, e um conceito para explicar um termo quando ele aparecer.
+- Traga um bloco à conversa só quando ele mudar o que será construído, e então como uma história pequena com o nome e o significado em uma linha. Não apresente a lista como aula. A tabela do plano é onde a lista completa vive.
 
-### Blocks
+## Escreva o plano
 
-Read `${CLAUDE_SKILL_DIR}/blocks/index.md`. A block is one building piece of a solid app, such as input validation or backups.
+Leia [plan-template.md](plan-template.md) e escreva `docs/plan.md` naquela forma, com status `draft`. Se alguma pergunta continuar em aberto, coloque-a em "Perguntas em aberto" em vez de adivinhar em silêncio.
 
-- Pick the `checkable` blocks whose "applies when" matches this app.
-- Blocks at stage `day-one` and `day-one-if` go in the plan's table as needed now.
-- Blocks at stage `go-live` that apply are listed under "Before going live".
-- Blocks at stage `with-users` are listed as "later". Leave `at-scale` blocks out. Never plan either into a first version.
-- Blocks of kind `practice` and `concept` never go in the plan. Use a practice when it helps the user decide something, and a concept to explain a term when it comes up.
-- Bring a block up in the conversation only when it changes what gets built, and then as a small story with its name and one-line meaning. Do not present the list as a lecture. The table in the plan is where the full list lives.
+Depois mostre ao usuário um resumo de 5 a 8 linhas no chat: o que está sendo construído, a primeira versão, a stack, quantos blocos ele precisa e o que só ele pode fazer. Pergunte o que mudar, e atualize o arquivo até ele ficar satisfeito.
 
-## Write the plan
+## Alterar um plano
 
-Read [plan-template.md](plan-template.md) and write `docs/plan.md` in that shape, with status `draft`. If a question is still open, put it under "Open questions" rather than guessing silently.
+Quando `docs/plan.md` já existir:
 
-Then show the user a summary of 5 to 8 lines in the chat: what is being built, the first version, the stack, how many blocks it needs, and what only they can do. Ask what to change, and update the file until they are happy.
+- Edite apenas as seções que a mudança toca. Nunca esvazie "Notas do desafio", e nunca reescreva o plano a partir do template.
+- Em "Mudanças desde o último desafio", adicione uma linha por mudança: qual seção, e o que mudou.
+- Defina o status como `draft`, para a mudança ser desafiada antes de escrever as tarefas. Se a mudança for só de redação, sem novo comportamento nem comportamento diferente, mantenha o status atual e diga ao usuário por quê.
 
-## Changing a plan
+## Termine
 
-When `docs/plan.md` already exists:
-
-- Edit only the sections the change touches. Never clear "Challenge notes", and never rewrite the plan from the template.
-- Under "Changed since the last challenge", add one line per change: which section, and what changed.
-- Set status to `draft`, so the change is challenged before tasks are written. If the change is only wording, with no new or different behaviour, keep the current status and tell the user why.
-
-## Finish
-
-Tell the user the next step: run `/clear` to start a fresh conversation, then `/lwh-challenge-plan`, which looks for holes in the plan before anything is built. The fresh start matters because the challenge should judge the written plan, not this conversation.
+Diga ao usuário o próximo passo: rodar `/clear` para começar uma conversa nova e depois `/lwh-challenge-plan`, que procura buracos no plano antes de qualquer construção. O começo novo importa porque o desafio deve julgar o plano escrito, não esta conversa.

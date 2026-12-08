@@ -1,72 +1,72 @@
 ---
 name: lwh-challenge-plan
-description: Stress-test the written plan for holes, missing pieces and oversized scope before anything is built, then fix the plan.
+description: "Testa o plano escrito em busca de buracos, peças faltando e escopo grande demais antes de qualquer construção, e então corrige o plano."
 disable-model-invocation: true
 ---
 
-# Challenge the plan
+# Desafie o plano
 
-Find what is wrong with `docs/plan.md` while it is still cheap to fix, and fix it. A hole found here costs a few minutes. The same hole found after the build costs days.
+Encontre o que está errado em `docs/plan.md` enquanto ainda é barato corrigir, e corrija. Um buraco encontrado aqui custa poucos minutos. O mesmo buraco encontrado depois da construção custa dias.
 
-The project folder is `${CLAUDE_PROJECT_DIR}`. Read and write only inside it.
+A pasta do projeto é `${CLAUDE_PROJECT_DIR}`. Leia e escreva apenas dentro dela.
 
-Read `${CLAUDE_SKILL_DIR}/house-style.md` first and follow it in every message.
+Leia `${CLAUDE_SKILL_DIR}/house-style.md` primeiro e siga-o em toda mensagem.
 
-## Start fresh
+## Comece do zero
 
-You should judge the plan as written, the way a builder who was never in the planning conversation would read it. If this conversation is the one that wrote the plan, tell the user to run `/clear` and then `/lwh-challenge-plan`, and continue here only if they prefer to.
+Você deve julgar o plano como escrito, do jeito que um construtor que nunca participou da conversa de planejamento leria. Se esta conversa for a que escreveu o plano, diga ao usuário para rodar `/clear` e depois `/lwh-challenge-plan`, e continue aqui só se ele preferir.
 
-Read `docs/plan.md` and `${CLAUDE_SKILL_DIR}/blocks/index.md`. If there is no plan, say so, name `/lwh-plan-app`, and stop.
+Leia `docs/plan.md` e `${CLAUDE_SKILL_DIR}/blocks/index.md`. Se não houver plano, diga isso, nomeie `/lwh-plan-app` e pare.
 
-## What to review
+## O que revisar
 
-- **If "Changed since the last challenge" lists changes,** review only those changes, plus any part of the plan they touch. Say so to the user in one line.
-- **Otherwise,** review the whole plan.
+- **Se "Mudanças desde o último desafio" listar mudanças,** revise só essas mudanças, mais qualquer parte do plano que elas toquem. Diga isso ao usuário em uma linha.
+- **Caso contrário,** revise o plano inteiro.
 
-## Find the weak spots first
+## Encontre os pontos fracos primeiro
 
-Before asking anything, go through what you are reviewing and list every problem you can find. Look for:
+Antes de perguntar qualquer coisa, percorra o que está revisando e liste todo problema que encontrar. Procure por:
 
-- **Unclear.** A place where two builders would build two different things.
-- **Unhappy paths.** What happens when something goes wrong: wrong input, an empty list, no connection, a forgotten password, a failed payment, a file that is too big.
-- **Who can do what.** Can one user see or change another user's things? Is there an admin, and what can they do?
-- **Missing blocks.** The app has a feature, and a block that feature needs is not in the plan.
-- **Too much.** The first version is too big, or the plan builds `go-live`, `with-users` or `at-scale` blocks now. Move them to the lists for later.
-- **Contradictions.** Two parts of the plan that cannot both be true.
-- **Cannot be checked.** A feature described so loosely that no test could tell whether it works.
-- **Missing human steps.** An account, key or purchase the build will need that is not under "Things only you can do". A paid service needs a spending limit set by the user.
+- **Pouco claro.** Um ponto onde dois construtores construiriam duas coisas diferentes.
+- **Caminhos de erro.** O que acontece quando algo dá errado: entrada errada, lista vazia, sem conexão, senha esquecida, pagamento falho, arquivo grande demais.
+- **Quem pode fazer o quê.** Um usuário consegue ver ou mudar as coisas de outro? Existe um administrador, e o que ele pode fazer?
+- **Blocos faltando.** O app tem uma funcionalidade e um bloco que ela precisa não está no plano.
+- **Escopo grande demais.** A primeira versão é grande demais, ou o plano constrói agora blocos `go-live`, `with-users` ou `at-scale`. Mova-os para as listas de depois.
+- **Contradições.** Duas partes do plano que não podem ser verdadeiras ao mesmo tempo.
+- **Não verificável.** Uma funcionalidade descrita de forma tão vaga que nenhum teste consegue dizer se funciona.
+- **Passos humanos faltando.** Uma conta, chave ou compra que a construção vai precisar e que não está em "Coisas que só você pode fazer". Um serviço pago precisa de um limite de gastos definido pelo usuário.
 
-## Then sort them
+## Depois classifique
 
-- **Fix it yourself** only when there is one sensible answer and no real choice: a contradiction with an obvious resolution, or a missing piece the plan clearly implies. Record the fix in "Challenge notes" so the user sees it.
-- **Ask the user** about everything that involves a real choice, whether it is about the product or the technology. Explain what is at stake, recommend, and let them choose.
+- **Corrija você mesmo** só quando houver uma única resposta sensata e nenhuma escolha real: uma contradição com resolução óbvia, ou uma peça faltando que o plano claramente implica. Registre a correção em "Notas do desafio", para o usuário ver.
+- **Pergunte ao usuário** tudo o que envolve uma escolha real, seja de produto ou de tecnologia. Explique o que está em jogo, recomende, e deixe ele escolher.
 
-There is no fixed number of questions. Work through every weak spot, most serious first. If the user says "decide the rest", decide, and list what you decided.
+Não há um número fixo de perguntas. Trabalhe todos os pontos fracos, do mais sério ao menos sério. Se o usuário disser "decida o resto", decida e liste o que decidiu.
 
-## Ask as small stories
+## Pergunte como pequenas histórias
 
-Ask in rounds of 1 to 3 questions, in a question box. Put each one as a concrete situation with a named person, give the options, and put your recommendation first:
+Pergunte em rodadas de 1 a 3 perguntas, numa caixa de perguntas. Coloque cada uma como uma situação concreta com uma pessoa nomeada, dê as opções, e ponha sua recomendação primeiro:
 
-> Sara typed the wrong password five times. What should happen?
+> Sara digitou a senha errada cinco vezes. O que deve acontecer?
 
-The user does not have the plan open, and sees nothing but the box. So each question carries what it needs: what the plan says now, in a few words, and what goes wrong. If that takes more than two or three sentences, ask it in chat instead, as "Chat or question box" in the house style describes.
+O usuário não está com o plano aberto e não vê nada além da caixa. Então cada pergunta carrega o que precisa: o que o plano diz agora, em poucas palavras, e o que dá errado. Se isso levar mais de duas ou três frases, pergunte no chat, como "Chat ou caixa de perguntas" no house style descreve.
 
-When a question is about a block, name the block and give its one-line meaning. This is where the user learns why the block exists.
+Quando a pergunta for sobre um bloco, nomeie o bloco e dê o significado em uma linha. É aqui que o usuário aprende por que o bloco existe.
 
-Be direct about scope. If the first version is too big, say so in a chat message: list what you would move to "Not yet", one line each, and ask what the user wants to keep. A list like that does not fit in a box.
+Seja direto sobre escopo. Se a primeira versão for grande demais, diga no chat: liste o que você moveria para "Fica para depois", uma linha cada, e pergunte o que o usuário quer manter. Uma lista assim não cabe numa caixa.
 
-## Update the plan
+## Atualize o plano
 
-Rewrite the affected sections of `docs/plan.md` so the plan reads as one clean document, not a plan with patches on top. Then:
+Reescreva as seções afetadas de `docs/plan.md` para o plano ler como um documento limpo, não um plano com remendos por cima. Depois:
 
-- Add to "Challenge notes" what changed and why, one line each, including the fixes you made yourself. Keep the notes from earlier challenges.
-- Empty "Changed since the last challenge".
-- Go through "Open questions" with the user. Each one is answered and written into the plan, or moved to "Not yet" with the user's yes. Never delete a question just to empty the list.
-- Set the status to `challenged`.
+- Adicione a "Notas do desafio" o que mudou e por quê, uma linha cada, incluindo as correções que você fez.
+- Esvazie "Mudanças desde o último desafio".
+- Percorra "Perguntas em aberto" com o usuário. Cada uma é respondida e escrita no plano, ou movida para "Fica para depois" com o sim do usuário. Nunca apague uma pergunta só para esvaziar a lista.
+- Defina o status como `challenged`.
 
-## Finish
+## Termine
 
-Tell the user in a few lines, in the chat, how many things changed and the three that matter most. Then name the next step:
+Diga ao usuário em poucas linhas, no chat, quantas coisas mudaram e as três que mais importam. Depois nomeie o próximo passo:
 
-- **The app has screens and there is no `docs/design.md`:** `/lwh-design`, which builds mockups to choose from and settles how the app looks before it is built. Say in one line that it is recommended, and that `/lwh-make-tasks` skips it for a prototype or when the logic comes first.
-- **Otherwise:** `/lwh-make-tasks`, which splits the plan into small tested tasks.
+- **O app tem telas e não há `docs/design.md`:** `/lwh-design`, que constrói mockups para escolher e resolve a aparência antes da construção. Diga em uma linha que é recomendado, e que o `/lwh-make-tasks` o pula para um protótipo ou quando a lógica vem primeiro.
+- **Caso contrário:** `/lwh-make-tasks`, que divide o plano em tarefas pequenas e testáveis.

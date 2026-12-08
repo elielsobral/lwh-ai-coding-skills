@@ -1,46 +1,46 @@
 ---
 name: lwh-stop
-description: Stop a running /lwh-run cleanly at the nearest safe point, so nothing is left half-done and the run can be resumed later.
-argument-hint: "Leave empty to stop after the current task, or say 'now' to stop sooner"
+description: "Para um /lwh-run em execução de forma limpa no ponto seguro mais próximo, para nada ficar pela metade e a execução poder ser retomada depois."
+argument-hint: "Deixe vazio para parar depois da tarefa atual, ou diga 'now' para parar mais cedo"
 disable-model-invocation: true
 ---
 
-# Stop the run
+# Pare a execução
 
-The user wants a running `/lwh-run` to stop. Your job is to request a clean stop, not to cut anything off. A worker that is killed mid-task can leave work half-applied; a worker that is asked to stop finishes or parks its work first.
+O usuário quer que um `/lwh-run` em execução pare. Seu trabalho é pedir uma parada limpa, não cortar nada. Um worker morto no meio de uma tarefa pode deixar trabalho meio aplicado; um worker que recebe o pedido de parar termina ou estaciona o trabalho primeiro.
 
-The project folder is `${CLAUDE_PROJECT_DIR}`. Look for the run only there, never in another folder this session can see.
+A pasta do projeto é `${CLAUDE_PROJECT_DIR}`. Procure a execução só ali, nunca em outra pasta que esta sessão consiga ver.
 
-Read `${CLAUDE_SKILL_DIR}/house-style.md` first and follow it.
+Leia `${CLAUDE_SKILL_DIR}/house-style.md` primeiro e siga-o.
 
-## 1. Check there is a run
+## 1. Verifique se há uma execução
 
-Read the first line of `.work/RUN.md`.
+Leia a primeira linha de `.work/RUN.md`.
 
-- **No `.work/RUN.md`:** tell the user in one line that no run was found in this folder, and stop.
-- **`state: finished`, `paused` or `stopped`:** nothing is running. Say so in one line, and that `/lwh-run` starts or resumes it. Do not write a stop request.
-- **`state: running`:** go on.
+- **Sem `.work/RUN.md`:** diga ao usuário em uma linha que nenhuma execução foi encontrada nesta pasta, e pare.
+- **`state: finished`, `paused` ou `stopped`:** nada está rodando. Diga isso em uma linha, e que `/lwh-run` começa ou retoma. Não escreva um pedido de parada.
+- **`state: running`:** siga.
 
-## 2. Write the stop request
+## 2. Escreva o pedido de parada
 
-Write the file `.work/STOP` with one word on the first line, and the user's reason on the second line if they gave one:
+Escreva o arquivo `.work/STOP` com uma palavra na primeira linha, e o motivo do usuário na segunda, se ele deu um:
 
-- `after-task` (the default): the worker finishes the task it is on, then stops. Nothing is left partway.
-- `now`: when the user said "now", or asked to stop as soon as possible. The worker brings its current task to the nearest clean point, saves it as unfinished, and stops.
+- `after-task` (o padrão): o worker termina a tarefa em que está e então para. Nada fica pela metade.
+- `now`: quando o usuário disse "now", ou pediu para parar o quanto antes. O worker leva a tarefa atual ao ponto limpo mais próximo, salva-a como inacabada e para.
 
-The running worker and the orchestrator both look for this file. Do not stop, kill or message a worker in any other way, and do not change any other file.
+O worker em execução e o orquestrador procuram este arquivo. Não pare, mate nem envie mensagem a um worker de nenhuma outra forma, e não mude nenhum outro arquivo.
 
-## 3. Then, depending on where you are
+## 3. Depois, dependendo de onde você está
 
-**If this session is the one running `/lwh-run`,** you are the orchestrator. Follow "When the user asks to stop" in that skill: dispatch nothing new, wait for the running worker to return, verify, update the report, set `state: stopped`, delete `.work/STOP`, and tell the user where things stand.
+**Se esta sessão é a que está rodando o `/lwh-run`,** você é o orquestrador. Siga "Quando o usuário pedir para parar" naquela skill: não despache nada novo, espere o worker em execução retornar, verifique, atualize o relatório, defina `state: stopped`, apague `.work/STOP`, e diga ao usuário onde as coisas estão.
 
-**If this is a different session,** you only leave the request. Tell the user in a few lines:
+**Se esta é uma sessão diferente,** você só deixa o pedido. Diga ao usuário em poucas linhas:
 
-- The stop request is placed. The run stops by itself at the next clean point.
-- With `after-task` that is when the current task finishes, which can take a while. With `now` it is sooner.
-- Keep the run's window open until it says it has stopped. Do not press Esc there.
-- Running `/lwh-run` again later continues from where it stopped.
+- O pedido de parada foi colocado. A execução para sozinha no próximo ponto limpo.
+- Com `after-task`, isso é quando a tarefa atual terminar, o que pode levar um tempo. Com `now`, é mais cedo.
+- Mantenha a janela da execução aberta até ela dizer que parou. Não aperte Esc lá.
+- Rodar `/lwh-run` de novo mais tarde continua de onde parou.
 
-## If the user changes their mind
+## Se ele mudar de ideia
 
-If they want the run to carry on after all, and `.work/STOP` is still there, delete the file and tell them the request is withdrawn. If the file is already gone, the run has acted on it: `/lwh-run` resumes it.
+Se ele quiser que a execução continue afinal, e o `.work/STOP` ainda estiver lá, apague o arquivo e diga que o pedido foi retirado. Se o arquivo já tiver sumido, a execução agiu sobre ele: `/lwh-run` a retoma.

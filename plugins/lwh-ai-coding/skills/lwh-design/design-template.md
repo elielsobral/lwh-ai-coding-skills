@@ -1,52 +1,52 @@
-# Design template
+# Template do design
 
-Write `docs/design.md` in exactly this shape. Keep it short. It says what was chosen and how to use it. The values themselves are in `docs/design/design.css`, so do not copy every value here.
+Escreva `docs/design.md` exatamente nesta forma. Mantenha curto. Ele diz o que foi escolhido e como usar. Os valores em si estão em `docs/design/design.css`, então não copie cada valor aqui.
 
-Keep every heading exactly as written here, in English, whatever language the content is in. The other skills find sections by these headings.
+Mantenha todo cabeçalho exatamente como escrito aqui, em português do Brasil. As outras skills encontram as seções por estes cabeçalhos.
 
 ```markdown
-# Design: <App name>
+# Design: <Nome do app>
 
-## Direction
-Three or four lines: how the app should feel, who it is for, and why this look fits it. End with the one thing a person should remember about how it looks.
+## Direção
+Três ou quatro linhas: como o app deve se sentir, para quem é, e por que esta aparência se encaixa nele. Termine com a única coisa que uma pessoa deve lembrar sobre a aparência.
 
-## References
-What the user brought, what was taken from it, and what was chosen without it. "None" when the user brought nothing.
+## Referências
+O que o usuário trouxe, o que foi tirado disso, e o que foi escolhido sem isso. "Nenhuma" quando o usuário não trouxe nada.
 
-## Colours
-| Name | Used for |
+## Cores
+| Nome | Para que serve |
 |---|---|
-| <the name used in design.css> | <its one job> |
+| <o nome usado no design.css> | <o único trabalho dela> |
 
-Say which colours carry a meaning, such as a status, and must not be used for anything else.
+Diga quais cores carregam um significado, como um status, e não devem ser usadas para mais nada.
 
-## Typography
-The fonts, what each is used for, and the fallback. The text sizes and the job of each.
+## Tipografia
+As fontes, para que cada uma serve e o fallback. Os tamanhos de texto e o trabalho de cada um.
 
-## Spacing and shape
-The spacing scale, the radius, borders and shadows, and how dense the screens are.
+## Espaçamento e forma
+A escala de espaçamento, o raio, as bordas e sombras, e quão densas as telas são.
 
-## Components
-| Component | Mockup that shows it | How to use it |
+## Componentes
+| Componente | Mockup que o mostra | Como usá-lo |
 |---|---|---|
 
-The shared pieces more than one screen uses. One line each.
+As peças compartilhadas que mais de uma tela usa. Uma linha cada.
 
-## Screens
-| Screen | Mockup | States shown | Widths |
+## Telas
+| Tela | Mockup | Estados mostrados | Larguras |
 |---|---|---|---|
 
-One line per screen in the plan. A screen with no mockup of its own is listed too: under "Mockup", write "none, follows" and the mockup closest to it, and name the shared components it is built from.
+Uma linha por tela do plano. Uma tela sem mockup próprio também é listada: em "Mockup", escreva "nenhum, segue" e o mockup mais próximo, e nomeie os componentes compartilhados a partir dos quais ela é construída.
 
-## Words
-How the app talks: two or three lines, with the real names of the main actions.
+## Palavras
+Como o app fala: duas ou três linhas, com os nomes reais das ações principais.
 
-## Do and don't
-Up to six lines. What to keep doing, and the mistakes that would break this design.
+## Faça e não faça
+Até seis linhas. O que continuar fazendo, e os erros que quebrariam este design.
 
-## Where the values live
-`docs/design/design.css` holds every colour, size and space as a named value. T00 brings them into the app's own styles, and from then on the app's styles are the source. The mockups are a starting point to reuse, not a picture to match exactly.
+## Onde ficam os valores
+`docs/design/design.css` guarda cada cor, tamanho e espaço como valor nomeado. O T00 os traz para os estilos do próprio app, e daí em diante os estilos do app são a fonte. Os mockups são um ponto de partida para reutilizar, não uma imagem para copiar exatamente.
 
-## Decisions
-One line per decision, with the date: what was chosen, what was turned down, and the user's own words where they gave them.
+## Decisões
+Uma linha por decisão, com a data: o que foi escolhido, o que foi recusado, e as palavras do próprio usuário quando ele as deu.
 ```
